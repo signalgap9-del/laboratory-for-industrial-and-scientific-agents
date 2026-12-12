@@ -17,6 +17,7 @@ python -m practicum inspect --task fixtures/infra-config/dockerfile-latest-no-us
 python -m practicum verify --task fixtures/infra-config/dockerfile-latest-no-user --workspace fixtures/infra-config/dockerfile-latest-no-user/input --format json
 python -m practicum schema list --format json
 python -m practicum run --suite fixtures/infra-config --out .practicum/check
+python -m practicum oracle --suite fixtures/infra-config --out docs/oracle.md --work-root .practicum/oracle-check
 ```
 
 After editable installation, use `practicum` instead of `PYTHONPATH=src python -m practicum`.

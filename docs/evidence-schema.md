@@ -193,6 +193,10 @@ Replay writes `practicum.replay/v1alpha1` with:
 
 A replay pass means the bundle is internally intact and re-verifies to the same status under the current verifier implementation. It does not prove original production impact or future verifier compatibility.
 
+## Generated oracle evidence
+
+`practicum oracle` reruns a fixture suite with the deterministic mock provider, replays each resulting evidence bundle, and writes a deterministic Markdown page. The page records task outcomes, required-check counts, replay status, and every numeric oracle row with reference, tolerance, tolerance reason, observed value, absolute error, frozen regression band, and band reason. The committed `docs/oracle.md` is generated from `fixtures/infra-config`; regenerate it after changing verifier fixtures or contracts. Oracle generation exits nonzero when any fixture is unsolved or any replay fails.
+
 ## Compatibility guidance
 
 Before changing evidence shape:

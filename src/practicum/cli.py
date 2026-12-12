@@ -17,6 +17,7 @@ from .evidence import write_json
 from .hashing import canonical_json
 from .loop.pipeline import run_training_loop
 from .models import Status
+from .oracle import generate_oracle_page
 from .providers.external_cli import ExternalCLIProvider
 from .providers.mock import MockRepairProvider
 from .providers.openai_compatible import OpenAICompatibleProvider
@@ -116,6 +117,12 @@ def build_parser() -> argparse.ArgumentParser:
     replay.add_argument("bundle", type=Path, help="evidence bundle directory or evidence.json")
     replay.add_argument("--out", type=Path, default=None, help="directory for replay.json/report (default: bundle directory)")
     _add_format_argument(replay)
+
+    oracle = subparsers.add_parser("oracle", help="generate a deterministic verification-evidence oracle page")
+    oracle.add_argument("--suite", type=Path, required=True, help="fixture suite directory")
+    oracle.add_argument("--out", type=Path, required=True, help="markdown oracle page path")
+    oracle.add_argument("--work-root", type=Path, default=Path(".practicum/oracle"), help="ephemeral run/replay output root")
+    _add_format_argument(oracle)
 
     loop = subparsers.add_parser(
         "loop",
@@ -398,6 +405,21 @@ def _replay_command(args: argparse.Namespace) -> int:
     )
 
 
+def _oracle_command(args: argparse.Namespace) -> int:
+    output = generate_oracle_page(args.suite, work_root=args.work_root, page_path=args.out)
+    return _emit(
+        args,
+        result=output.to_dict(),
+        ok=output.oracle_passed,
+        exit_code=0 if output.oracle_passed else 1,
+        text_lines=[
+            f"practicum oracle: passed={str(output.oracle_passed).lower()} tasks={output.task_count}",
+            f"numeric_checks={output.numeric_check_count} replay_failures={output.replay_failure_count}",
+            f"page={output.page_path}",
+        ],
+    )
+
+
 def _loop_command(args: argparse.Namespace) -> int:
     training_backend = None
     eval_backend = None
@@ -504,6 +526,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _schema_command(args)
         if args.command == "replay":
             return _replay_command(args)
+        if args.command == "oracle":
+            return _oracle_command(args)
         if args.command == "loop":
             return _loop_command(args)
     except (PracticumError, OSError, ValueError) as exc:

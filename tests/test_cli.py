@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -60,6 +61,30 @@ def test_cli_suite_smoke(repo_root: Path, tmp_path: Path) -> None:
     summary = json.loads((tmp_path / "suite-summary.json").read_text(encoding="utf-8"))
     assert summary["task_count"] == 8
     assert summary["status_counts"] == {"solved": 8}
+
+
+def test_cli_oracle_smoke(repo_root: Path, tmp_path: Path) -> None:
+    suite = tmp_path / "suite"
+    suite.mkdir()
+    shutil.copytree(
+        repo_root / "fixtures" / "infra-config" / "gha-missing-timeout-permissions",
+        suite / "gha-missing-timeout-permissions",
+    )
+    page = tmp_path / "oracle.md"
+    result = run_cli(
+        repo_root,
+        "oracle",
+        "--suite",
+        str(suite),
+        "--out",
+        str(page),
+        "--work-root",
+        str(tmp_path / "work"),
+    )
+    assert result.returncode == 0, result.stderr
+    assert "passed=true tasks=1" in result.stdout
+    assert "numeric_checks=1" in result.stdout
+    assert "gha.test-timeout" in page.read_text(encoding="utf-8")
 
 
 def parse_json_envelope(result: subprocess.CompletedProcess[str]) -> dict:

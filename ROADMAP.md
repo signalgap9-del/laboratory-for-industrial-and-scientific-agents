@@ -81,9 +81,9 @@ These are directions for specialized-agent packs, not current coverage:
 Sequenced build items derived from the verified evidence base (`docs/semiconductor-equipment-ai-evidence.md`, `docs/math-and-literature-map.md`). Rule: literature citations land in the map before implementation starts.
 
 **P0 - verification depth (upgrades existing code)**
-- numeric tolerance + reference + reason-per-tolerance in verifiers, replacing boolean-only verdicts where numeric comparison exists
-- frozen regression bands on evidence re-verification
-- generated verification-evidence document (oracle page) from test/fixture results
+- [x] numeric tolerance + reference + reason-per-tolerance in verifiers, replacing boolean-only verdicts where numeric comparison exists
+- [x] frozen regression bands on evidence re-verification
+- [x] generated verification-evidence document (oracle page) from test/fixture results
 
 **P1 - ontology first slice**
 - object/link type schema over current fixture objects, SHACL shapes as constraints

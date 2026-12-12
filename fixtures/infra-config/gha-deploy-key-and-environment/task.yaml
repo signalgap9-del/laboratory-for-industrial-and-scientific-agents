@@ -33,7 +33,7 @@ verify:
       path: [jobs, deploy, timeout-minutes]
       reference: 15
       tolerance: 0
-      tolerance_reason: deployment timeout-minutes is an exact policy setting in this repair task, not a noisy measurement
+      tolerance_reason: deployment timeout-minutes is an exact deterministic policy setting in this repair task
     - id: gha.deploy-environment
       type: yaml_value
       file: .github/workflows/deploy.yml

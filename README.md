@@ -60,6 +60,7 @@ The depth of the project lives in `docs/` — each document is evidence-backed w
 | [docs/security-model.md](docs/security-model.md) | Trust boundaries, isolation semantics, and what the harness does and does not defend against |
 | [docs/cross-agent-compatibility.md](docs/cross-agent-compatibility.md) | Exact external-agent contract and acceptance checklist |
 | [docs/math-and-literature-map.md](docs/math-and-literature-map.md) | Implementation constitution — every component names its mathematics and verified primary literature |
+| [docs/oracle.md](docs/oracle.md) | Generated fixture oracle evidence — outcomes, replay status, numeric references/tolerances/reasons/errors/regression bands |
 | [docs/semiconductor-equipment-standards.md](docs/semiconductor-equipment-standards.md) | SEMI standards map — SECS/GEM control channel vs EDA data channel, E120/E125/E164 equipment ontology scaffold, precision requirements |
 | [docs/semiconductor-equipment-ai-evidence.md](docs/semiconductor-equipment-ai-evidence.md) | Production evidence map — APC/FDC patents, deployed multivariate SPC, chamber matching, wet-process optimization physics, oracle-grade simulators, RL deployment reality |
 | [ROADMAP.md](ROADMAP.md) | Domain expansion sequence and milestones |
@@ -127,6 +128,14 @@ practicum replay .practicum/demo/<bundle-directory>
 
 Replay validates artifact hashes, recomputes the bundled input hash, reconstructs the embedded task specification, reruns the independent verifier against `artifacts/final`, and checks frozen numeric regression bands when numeric evidence is present. It does not invoke the original solver or provider.
 
+Generate the committed oracle-evidence page from the fixture suite:
+
+```bash
+practicum oracle --suite fixtures/infra-config --out docs/oracle.md
+```
+
+The generated page is deterministic fixture evidence: task outcomes, required-check counts, replay status, and numeric reference/tolerance/reason/error/regression-band rows. Regenerate it with the command above after changing verifier fixtures or contracts.
+
 CLI
 
 ```text
@@ -139,6 +148,7 @@ practicum verify --task TASK_DIR --workspace WORKSPACE [--out DIR] [--format tex
 practicum schema list [--format text|json]
 practicum schema print SCHEMA_ID
 practicum replay EVIDENCE_BUNDLE [--out DIR] [--format text|json]
+practicum oracle --suite SUITE_DIR --out ORACLE_MD [--work-root DIR] [--format text|json]
 ```
 
 `--format json` writes exactly one `practicum.cli-result/v1alpha1` object to stdout; human-readable progress stays in text mode. Exit codes are intentionally small and scriptable:
