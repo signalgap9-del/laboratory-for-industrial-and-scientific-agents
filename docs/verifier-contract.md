@@ -108,10 +108,24 @@ Unsupported features include function calls, conditionals, heredocs, dynamic blo
 
 | Type | Required fields | Meaning |
 |---|---|---|
-| `yaml_value` | `file`, `path` plus `equals`/`pattern` or neither | path exists, equals a strict value, or string fully matches pattern |
+| `yaml_value` | `file`, `path` plus `equals`/`pattern`/numeric contract or neither | path exists, equals a strict value, string fully matches pattern, or numeric value is within tolerance |
 | `yaml_mapping_includes` | `file`, `path`, `entries` | mapping at path includes each key/value exactly |
 
 Strict equality is type-sensitive: boolean `true` is not integer `1`, and lists/mappings compare recursively.
+
+### Numeric value comparisons
+
+`yaml_value`, `k8s_value`, and `tofu_value` accept a numeric comparison contract as an alternative to `equals` or `pattern`:
+
+| Field | Contract |
+|---|---|
+| `reference` | finite numeric reference value |
+| `tolerance` | non-negative finite number, interpreted as a symmetric absolute tolerance |
+| `tolerance_reason` | non-empty explanation of why that tolerance is appropriate |
+
+The three fields must appear together and cannot be combined with `equals` or `pattern`. A candidate passes when `abs(observed - reference) <= tolerance`; zero tolerance is exact numeric equality. When multiple candidate objects match a Kubernetes or OpenTofu selector, the existing disjunctive semantics apply: one in-tolerance candidate is sufficient.
+
+Numeric checks emit `evidence.numeric_comparison` containing the reference, tolerance, reason, comparison formula, per-candidate observed/error/within-tolerance entries, and best absolute error. `reference` here means the numeric reference value, not a literature citation. The reason is mandatory even for zero tolerance so exactness is an explicit engineering decision rather than an unstated default. For physical measurement packs, measurement uncertainty accompanies conformance decisions as required by the QIF/GUM evidence model; `tolerance_reason` is the minimum provenance contract for exact machine-readable configuration values.
 
 ### Dockerfile checks
 
@@ -124,7 +138,7 @@ Strict equality is type-sensitive: boolean `true` is not integer `1`, and lists/
 
 | Type | Required fields | Meaning |
 |---|---|---|
-| `k8s_value` | `path`; optional `kind`, `equals`/`pattern` | path exists/matches in first applicable object set |
+| `k8s_value` | `path`; optional `kind`, `equals`/`pattern`/numeric contract | path exists/matches in first applicable object set or numeric value is within tolerance |
 | `k8s_no_latest_tag` | none | no workload image uses implicit/explicit latest |
 | `k8s_resources` | none | every container/initContainer has cpu and memory requests and limits |
 | `k8s_container_security` | none | containers enforce runAsNonRoot, no privilege escalation, and drop ALL capabilities |
@@ -137,7 +151,7 @@ Strict equality is type-sensitive: boolean `true` is not integer `1`, and lists/
 | Type | Required fields | Meaning |
 |---|---|---|
 | `tofu_block_present` | `block_type`; optional `labels`, `min_count` | matching top-level block exists |
-| `tofu_value` | `block_type`; optional `labels`, `path`, `equals`/`pattern` | value exists/matches below the selected block |
+| `tofu_value` | `block_type`; optional `labels`, `path`, `equals`/`pattern`/numeric contract | value exists/matches below the selected block or numeric value is within tolerance |
 
 Nested block lookup is intentionally first-match in v0.1. Use fixture IDs and small fixtures that make the intended object unambiguous.
 

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project intends to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with limited pre-1.0 compatibility guarantees.
 
+## [Unreleased]
+
+### Added
+
+- Numeric tolerance contracts for `yaml_value`, `k8s_value`, and `tofu_value` verifier expectations, with explicit reference value, absolute tolerance, and per-tolerance reason.
+- Machine-readable `numeric_comparison` check evidence and matching `verification-result` JSON Schema definition.
+- Literature anchor for QIF/NIST measurement-conformance evidence requirements in the math-and-literature map.
+
 ## [0.1.0] - 2026-12-05
 
 Initial local maintainer-grade scaffold. This is an alpha-quality working slice, not a public production release.

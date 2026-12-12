@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ..models import CheckResult
+from .numeric import evaluate_numeric_tolerance, numeric_tolerance_spec
 
 _IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
 _NUMBER_RE = re.compile(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?")
@@ -371,7 +372,18 @@ def evaluate_tofu_expectation(expectation: Mapping[str, Any], body: HclBody | No
             raise ValueError(f"expectation {check_id!r} path must be a list")
         values = [lookup_body_path(block.body, path) for block in blocks]
         values = [value for value in values if value is not _MISSING]
-        if "equals" in expectation:
+        numeric_spec = numeric_tolerance_spec(expectation, check_id)
+        evidence: dict[str, Any] = {
+            "block_type": block_type,
+            "labels": labels,
+            "path": path,
+            "observed_values": values[:5],
+        }
+        if numeric_spec is not None:
+            passed, numeric_evidence = evaluate_numeric_tolerance(values, numeric_spec)
+            evidence["numeric_comparison"] = numeric_evidence
+            requirement = f"within absolute tolerance {numeric_spec.tolerance!r} of reference {numeric_spec.reference!r}"
+        elif "equals" in expectation:
             expected = expectation["equals"]
             passed = any(_strict_equal(value, expected) for value in values)
             requirement = f"equals {expected!r}"
@@ -385,16 +397,23 @@ def evaluate_tofu_expectation(expectation: Mapping[str, Any], body: HclBody | No
         else:
             passed = bool(values)
             requirement = "exists"
+        if numeric_spec is not None:
+            message = (
+                f"OpenTofu path {path!r} is {requirement}"
+                if passed
+                else f"OpenTofu expectation failed: path {path!r} must be {requirement}"
+            )
+        else:
+            message = (
+                f"OpenTofu path {path!r} {requirement}"
+                if passed
+                else f"OpenTofu expectation failed: path {path!r} must {requirement}"
+            )
         return CheckResult(
             check_id,
             passed,
-            f"OpenTofu path {path!r} {requirement}" if passed else f"OpenTofu expectation failed: path {path!r} must {requirement}",
-            evidence={
-                "block_type": block_type,
-                "labels": labels,
-                "path": path,
-                "observed_values": values[:5],
-            },
+            message,
+            evidence=evidence,
         )
 
     raise ValueError(f"unsupported OpenTofu expectation type {check_type!r}")

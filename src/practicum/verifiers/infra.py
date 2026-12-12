@@ -13,6 +13,7 @@ from ..safety import resolve_inside_workspace, validate_relative_path
 from .dockerfile import dockerfile_structural_checks, evaluate_docker_expectation
 from .github_actions import load_workflow, workflow_structural_checks
 from .kubernetes import evaluate_kubernetes_expectation, manifest_structural_checks
+from .numeric import evaluate_numeric_tolerance, numeric_tolerance_spec
 from .opentofu import evaluate_tofu_expectation, tofu_structural_checks
 
 _MISSING = object()
@@ -193,6 +194,27 @@ class InfrastructureConfigVerifier:
         actual = _get_path(document, path_value)
 
         if check_type == "yaml_value":
+            numeric_spec = numeric_tolerance_spec(expectation, check_id)
+            if numeric_spec is not None:
+                values = [] if actual is _MISSING else [actual]
+                passed, numeric_evidence = evaluate_numeric_tolerance(values, numeric_spec)
+                requirement = (
+                    f"within absolute tolerance {numeric_spec.tolerance!r} of reference {numeric_spec.reference!r}"
+                )
+                return CheckResult(
+                    check_id,
+                    passed,
+                    f"YAML path {path_value!r} in {rel} is {requirement}"
+                    if passed
+                    else f"YAML expectation failed: path {path_value!r} in {rel} must be {requirement}",
+                    evidence={
+                        "file": rel,
+                        "path": path_value,
+                        "observed": None if actual is _MISSING else actual,
+                        "missing": actual is _MISSING,
+                        "numeric_comparison": numeric_evidence,
+                    },
+                )
             if "equals" in expectation:
                 expected = expectation["equals"]
                 passed = actual is not _MISSING and _strict_equal(actual, expected)

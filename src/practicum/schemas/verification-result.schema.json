@@ -8,6 +8,11 @@
         "additionalProperties": false,
         "properties": {
           "evidence": {
+            "properties": {
+              "numeric_comparison": {
+                "$ref": "#/$defs/numericComparison"
+              }
+            },
             "type": "object"
           },
           "id": {
@@ -69,6 +74,73 @@
     "verifier": {
       "minLength": 1,
       "type": "string"
+    }
+  },
+  "$defs": {
+    "numericComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "best_absolute_error": {
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "candidates": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "absolute_error": {
+                "minimum": 0,
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "is_numeric": {
+                "type": "boolean"
+              },
+              "observed": {},
+              "within_tolerance": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "observed",
+              "is_numeric",
+              "absolute_error",
+              "within_tolerance"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "comparison": {
+          "const": "abs(observed - reference) <= tolerance"
+        },
+        "reference": {
+          "type": "number"
+        },
+        "tolerance": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "tolerance_reason": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "tolerance",
+        "tolerance_reason",
+        "comparison",
+        "candidates",
+        "best_absolute_error"
+      ],
+      "type": "object"
     }
   },
   "required": [

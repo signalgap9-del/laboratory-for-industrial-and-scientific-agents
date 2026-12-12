@@ -108,6 +108,30 @@ Provider metadata keys containing token/secret/password/api-key-like names are r
 
 `score` is passed required checks divided by total required checks. It is diagnostic detail, not a benchmark metric.
 
+### Numeric comparison evidence
+
+Checks using the numeric value contract carry a `numeric_comparison` object inside their structured `evidence` mapping:
+
+```json
+{
+  "reference": 10,
+  "tolerance": 0,
+  "tolerance_reason": "CI timeout-minutes is an exact policy setting in this repair task, not a noisy measurement",
+  "comparison": "abs(observed - reference) <= tolerance",
+  "candidates": [
+    {
+      "observed": 10,
+      "is_numeric": true,
+      "absolute_error": 0,
+      "within_tolerance": true
+    }
+  ],
+  "best_absolute_error": 0
+}
+```
+
+The object makes the numeric reference value, symmetric absolute tolerance, and reason for that tolerance explicit. `candidates` is capped at five entries; `best_absolute_error` is computed over all numeric candidates and is null when no numeric candidate exists. The versioned `verification-result` JSON Schema validates this shape when `numeric_comparison` is present.
+
 ## Outcome object
 
 ```json

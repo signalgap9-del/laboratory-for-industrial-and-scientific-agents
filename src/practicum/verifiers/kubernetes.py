@@ -9,6 +9,7 @@ from typing import Any
 from ..models import CheckResult
 from ..yamlutil import load_yaml_all
 from .dockerfile import image_uses_latest
+from .numeric import evaluate_numeric_tolerance, numeric_tolerance_spec
 
 _WORKLOAD_KINDS = {"Pod", "Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "Job", "CronJob"}
 _MISSING = object()
@@ -188,7 +189,16 @@ def evaluate_kubernetes_expectation(expectation: Mapping[str, Any], documents: l
         candidates = _documents_of_kind(documents, kind)
         values = [get_path(document, path) for document in candidates]
         values = [value for value in values if value is not _MISSING]
-        if "equals" in expectation:
+        numeric_spec = numeric_tolerance_spec(expectation, check_id)
+        evidence: dict[str, Any] = {"kind": kind, "path": path, "observed_values": values[:5]}
+        if numeric_spec is not None:
+            passed, numeric_evidence = evaluate_numeric_tolerance(values, numeric_spec)
+            evidence["numeric_comparison"] = numeric_evidence
+            message_suffix = (
+                f"path {path!r} within absolute tolerance {numeric_spec.tolerance!r} "
+                f"of reference {numeric_spec.reference!r}"
+            )
+        elif "equals" in expectation:
             expected = expectation["equals"]
             passed = any(_strict_equal(value, expected) for value in values)
             message_suffix = f"path {path!r} equals {expected!r}"
@@ -206,7 +216,7 @@ def evaluate_kubernetes_expectation(expectation: Mapping[str, Any], documents: l
             check_id,
             passed,
             f"Kubernetes {message_suffix}" if passed else f"Kubernetes expectation failed: {message_suffix}",
-            evidence={"kind": kind, "path": path, "observed_values": values[:5]},
+            evidence=evidence,
         )
 
     if check_type == "k8s_no_latest_tag":

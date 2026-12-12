@@ -27,7 +27,9 @@ verify:
       type: yaml_value
       file: .github/workflows/ci.yml
       path: [jobs, test, timeout-minutes]
-      equals: 10
+      reference: 10
+      tolerance: 0
+      tolerance_reason: CI timeout-minutes is an exact policy setting in this repair task, not a noisy measurement
     - id: gha.test-runner-preserved
       type: yaml_value
       file: .github/workflows/ci.yml

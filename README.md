@@ -212,7 +212,7 @@ practicum verify \
 
 The solver-role inspection omits verifier expectations. This is protocol hygiene, not a sandbox: a process that can read the original fixture can also read `task.yaml`. True evaluation isolation requires the host to mount only solver-visible inputs into the solver environment and run verification elsewhere.
 
-Versioned JSON Schemas live in `schemas/` and are also packaged with the wheel. `practicum schema list` shows identifiers; `practicum schema print cli-result` prints a raw schema for a consumer. The current schemas are alpha contracts: required keys and version markers are stable, while some nested objects remain intentionally permissive until the v0.2 hardening milestone. See `docs/cross-agent-compatibility.md` for the exact external-agent contract and acceptance checklist.
+Versioned JSON Schemas live in `schemas/` and are also packaged with the wheel. `practicum schema list` shows identifiers; `practicum schema print cli-result` prints a raw schema for a consumer. The current schemas are alpha contracts: required keys and version markers are stable, while some nested objects remain intentionally permissive until the v0.2 hardening milestone. Numeric verifier comparisons carry explicit reference value, absolute tolerance, and tolerance reason in machine-readable evidence; see `docs/verifier-contract.md` for the expectation contract. See `docs/cross-agent-compatibility.md` for the exact external-agent contract and acceptance checklist.
 
 Architecture
 
