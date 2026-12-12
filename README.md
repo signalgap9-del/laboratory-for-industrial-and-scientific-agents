@@ -125,7 +125,7 @@ Replay a bundle:
 practicum replay .practicum/demo/<bundle-directory>
 ```
 
-Replay validates artifact hashes, recomputes the bundled input hash, reconstructs the embedded task specification, and reruns the independent verifier against `artifacts/final`. It does not invoke the original solver or provider.
+Replay validates artifact hashes, recomputes the bundled input hash, reconstructs the embedded task specification, reruns the independent verifier against `artifacts/final`, and checks frozen numeric regression bands when numeric evidence is present. It does not invoke the original solver or provider.
 
 CLI
 

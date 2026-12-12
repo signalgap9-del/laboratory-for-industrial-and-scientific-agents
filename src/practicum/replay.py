@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -42,6 +44,117 @@ class ReplayOutput:
             "reverified_status": self.reverified_status,
             "verification": self.verification.to_dict(),
         }
+
+
+def _finite_json_number(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return not isinstance(value, float) or math.isfinite(value)
+
+
+def _numeric_comparisons_by_check(verification: Mapping[str, Any]) -> dict[str, Mapping[str, Any]]:
+    comparisons: dict[str, Mapping[str, Any]] = {}
+    checks = verification.get("checks")
+    if not isinstance(checks, list):
+        return comparisons
+    for check in checks:
+        if not isinstance(check, Mapping):
+            continue
+        check_id = check.get("id")
+        evidence = check.get("evidence")
+        if not isinstance(check_id, str) or not isinstance(evidence, Mapping):
+            continue
+        numeric = evidence.get("numeric_comparison")
+        if isinstance(numeric, Mapping):
+            comparisons[check_id] = numeric
+    return comparisons
+
+
+def compare_numeric_regression_bands(
+    original_verification: Mapping[str, Any],
+    reverified_verification: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Compare frozen numeric fixtures between original and replay verification."""
+
+    original = _numeric_comparisons_by_check(original_verification)
+    reverified = _numeric_comparisons_by_check(reverified_verification)
+    failures: list[dict[str, Any]] = []
+    checked_count = 0
+    skipped_count = 0
+
+    for check_id, original_numeric in sorted(original.items()):
+        if "regression_fixture" not in original_numeric:
+            checked_count += 1
+            failures.append({"check_id": check_id, "reason": "missing original regression fixture"})
+            continue
+        original_fixture = original_numeric["regression_fixture"]
+        if original_fixture is None:
+            skipped_count += 1
+            continue
+        checked_count += 1
+        if not isinstance(original_fixture, Mapping):
+            failures.append({"check_id": check_id, "reason": "original regression fixture is not an object"})
+            continue
+        expected_value = original_fixture.get("value")
+        band = original_fixture.get("band")
+        if not _finite_json_number(expected_value) or not _finite_json_number(band) or band < 0:
+            failures.append({"check_id": check_id, "reason": "original regression fixture has invalid value or band"})
+            continue
+
+        reverified_numeric = reverified.get(check_id)
+        if reverified_numeric is None:
+            failures.append({"check_id": check_id, "reason": "missing re-verified numeric comparison"})
+            continue
+        contract_mismatches = [
+            field
+            for field in ("reference", "tolerance", "tolerance_reason")
+            if reverified_numeric.get(field) != original_numeric.get(field)
+        ]
+        if contract_mismatches:
+            failures.append(
+                {
+                    "check_id": check_id,
+                    "reason": "numeric comparison contract mismatch",
+                    "fields": contract_mismatches,
+                }
+            )
+            continue
+        reverified_fixture = reverified_numeric.get("regression_fixture")
+        if not isinstance(reverified_fixture, Mapping):
+            failures.append({"check_id": check_id, "reason": "missing re-verified regression fixture"})
+            continue
+        actual_value = reverified_fixture.get("value")
+        if not _finite_json_number(actual_value):
+            failures.append({"check_id": check_id, "reason": "re-verified regression fixture has invalid value"})
+            continue
+
+        absolute_drift = abs(actual_value - expected_value)
+        if absolute_drift > band:
+            failures.append(
+                {
+                    "check_id": check_id,
+                    "reason": "numeric regression fixture drift exceeds band",
+                    "expected_value": expected_value,
+                    "actual_value": actual_value,
+                    "absolute_drift": absolute_drift,
+                    "band": band,
+                }
+            )
+
+    passed = not failures
+    if failures:
+        detail = "one or more numeric regression bands failed"
+    elif checked_count:
+        detail = f"{checked_count} numeric regression bands within fixture bands"
+    else:
+        detail = "no frozen numeric regression fixtures present"
+    return {
+        "passed": passed,
+        "checked_count": checked_count,
+        "skipped_count": skipped_count,
+        "failures": failures,
+        "detail": detail,
+    }
 
 
 def _utc_iso() -> str:
@@ -172,6 +285,10 @@ def replay_bundle(reference: str | Path, *, out_dir: str | Path | None = None) -
             "actual_status": reverified_status.value,
             "detail": reverified_reason,
         },
+        "numeric_regression_bands": compare_numeric_regression_bands(
+            evidence.get("verification") if isinstance(evidence.get("verification"), Mapping) else {},
+            verification.to_dict(),
+        ),
     }
     replay_passed = all(check["passed"] for check in checks.values())
     result = {

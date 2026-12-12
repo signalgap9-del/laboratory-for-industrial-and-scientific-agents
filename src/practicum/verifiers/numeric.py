@@ -65,6 +65,18 @@ def numeric_tolerance_spec(expectation: Mapping[str, Any], check_id: str) -> Num
     return NumericToleranceSpec(reference=reference, tolerance=tolerance, tolerance_reason=reason.strip())
 
 
+def _regression_band(value: float, reference: float, tolerance: float) -> float:
+    if reference == 0:
+        return float(tolerance)
+    return 1e-9 * float(max(abs(value), abs(reference))) + 1e-3 * float(tolerance)
+
+
+def _regression_band_reason(reference: float) -> str:
+    if reference == 0:
+        return "reference is zero, so the declared comparison tolerance is retained as the regression band; relative scaling would collapse"
+    return "deterministic artifact extraction; band is 1e-9 of the larger reference/observed magnitude plus 0.1% of the comparison tolerance, absorbing only last-digit numeric drift"
+
+
 def evaluate_numeric_tolerance(
     values: Sequence[Any],
     spec: NumericToleranceSpec,
@@ -73,6 +85,7 @@ def evaluate_numeric_tolerance(
 
     passed = False
     best_absolute_error: int | float | None = None
+    best_observed: int | float | None = None
     candidates: list[dict[str, Any]] = []
     for value in values:
         is_numeric = _is_finite_number(value)
@@ -83,6 +96,7 @@ def evaluate_numeric_tolerance(
             best_absolute_error is None or absolute_error < best_absolute_error
         ):
             best_absolute_error = absolute_error
+            best_observed = value
         candidates.append(
             {
                 "observed": value,
@@ -92,6 +106,15 @@ def evaluate_numeric_tolerance(
             }
         )
 
+    regression_fixture = None
+    if best_observed is not None:
+        regression_fixture = {
+            "value": best_observed,
+            "band": _regression_band(best_observed, spec.reference, spec.tolerance),
+            "band_reason": _regression_band_reason(spec.reference),
+            "selection": "best_absolute_error",
+        }
+
     return passed, {
         "reference": spec.reference,
         "tolerance": spec.tolerance,
@@ -99,4 +122,5 @@ def evaluate_numeric_tolerance(
         "comparison": "abs(observed - reference) <= tolerance",
         "candidates": candidates[:5],
         "best_absolute_error": best_absolute_error,
+        "regression_fixture": regression_fixture,
     }

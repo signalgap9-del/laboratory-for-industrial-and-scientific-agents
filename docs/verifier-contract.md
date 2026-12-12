@@ -127,6 +127,8 @@ The three fields must appear together and cannot be combined with `equals` or `p
 
 Numeric checks emit `evidence.numeric_comparison` containing the reference, tolerance, reason, comparison formula, per-candidate observed/error/within-tolerance entries, and best absolute error. `reference` here means the numeric reference value, not a literature citation. The reason is mandatory even for zero tolerance so exactness is an explicit engineering decision rather than an unstated default. For physical measurement packs, measurement uncertainty accompanies conformance decisions as required by the QIF/GUM evidence model; `tolerance_reason` is the minimum provenance contract for exact machine-readable configuration values.
 
+The best-absolute-error numeric candidate is also frozen as `regression_fixture` whenever one exists. Its band follows the FieldCraft oracle pattern: `1e-9 * max(abs(value), abs(reference)) + 1e-3 * tolerance`; when the reference is zero, the comparison tolerance itself is the band because relative scaling collapses. Evidence replay compares the re-verified best candidate against that frozen value and fails the numeric regression check when drift exceeds the band, even if the task-level reference tolerance still passes. The band exists to absorb last-digit numeric/platform drift, not to widen the engineering tolerance.
+
 ### Dockerfile checks
 
 | Type | Required fields | Meaning |

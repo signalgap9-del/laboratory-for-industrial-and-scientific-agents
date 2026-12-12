@@ -126,11 +126,17 @@ Checks using the numeric value contract carry a `numeric_comparison` object insi
       "within_tolerance": true
     }
   ],
-  "best_absolute_error": 0
+  "best_absolute_error": 0,
+  "regression_fixture": {
+    "value": 10,
+    "band": 1e-8,
+    "band_reason": "deterministic artifact extraction; band is 1e-9 of the larger reference/observed magnitude plus 0.1% of the comparison tolerance, absorbing only last-digit numeric drift",
+    "selection": "best_absolute_error"
+  }
 }
 ```
 
-The object makes the numeric reference value, symmetric absolute tolerance, and reason for that tolerance explicit. `candidates` is capped at five entries; `best_absolute_error` is computed over all numeric candidates and is null when no numeric candidate exists. The versioned `verification-result` JSON Schema validates this shape when `numeric_comparison` is present.
+The object makes the numeric reference value, symmetric absolute tolerance, and reason for that tolerance explicit. `candidates` is capped at five entries; `best_absolute_error` is computed over all numeric candidates and is null when no numeric candidate exists. `regression_fixture` freezes the best-absolute-error numeric candidate for replay drift detection; it is null when no numeric candidate exists. The versioned `verification-result` JSON Schema validates this shape when `numeric_comparison` is present.
 
 ## Outcome object
 
@@ -181,6 +187,7 @@ Replay writes `practicum.replay/v1alpha1` with:
 - recomputed input hash result;
 - independent verification completion result;
 - re-derived status and consistency with the original outcome;
+- numeric regression-band comparison for every frozen numeric fixture in the original final verification;
 - full verification detail;
 - explicit `solver_invoked: false` and `provider_invoked: false`.
 

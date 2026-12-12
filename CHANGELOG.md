@@ -10,7 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Numeric tolerance contracts for `yaml_value`, `k8s_value`, and `tofu_value` verifier expectations, with explicit reference value, absolute tolerance, and per-tolerance reason.
 - Machine-readable `numeric_comparison` check evidence and matching `verification-result` JSON Schema definition.
-- Literature anchor for QIF/NIST measurement-conformance evidence requirements in the math-and-literature map.
+- Frozen numeric regression fixtures in evidence replay, using narrow FieldCraft-style bands to detect verifier drift independently of task-level tolerance pass/fail.
+- Literature anchors for QIF/NIST measurement-conformance evidence requirements and the frozen-oracle regression pattern in the math-and-literature map.
 
 ## [0.1.0] - 2026-12-05
 

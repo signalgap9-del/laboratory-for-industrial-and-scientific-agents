@@ -192,6 +192,7 @@ def test_verification_schema_defines_numeric_comparison_evidence(repo_root: Path
         "comparison",
         "candidates",
         "best_absolute_error",
+        "regression_fixture",
     } <= set(numeric_schema["required"])
 
 
@@ -216,6 +217,11 @@ def test_numeric_yaml_expectation_emits_reference_tolerance_reason(repo_root: Pa
             "within_tolerance": True,
         }
     ]
+    fixture = numeric["regression_fixture"]
+    assert fixture["value"] == 11
+    assert fixture["band"] == pytest.approx(1e-9 * 11 + 1e-3 * 1)
+    assert fixture["selection"] == "best_absolute_error"
+    assert "last-digit" in fixture["band_reason"]
     jsonschema.validate(result.to_dict(), _verification_schema(repo_root))
 
 
@@ -285,6 +291,24 @@ def test_numeric_zero_tolerance_compares_numeric_value_not_yaml_type(tmp_path: P
     assert check.evidence["numeric_comparison"]["candidates"][0]["absolute_error"] == 0
 
 
+def test_numeric_zero_reference_uses_tolerance_as_regression_band(tmp_path: Path) -> None:
+    _write_timeout_workflow(tmp_path, "0.2")
+    task = _timeout_task(
+        _numeric_yaml_expectation(
+            reference=0,
+            tolerance=0.5,
+            tolerance_reason="test zero-reference boundary uses the declared tolerance as the regression band",
+        )
+    )
+    result = InfrastructureConfigVerifier().verify(task, tmp_path)
+    check = next(item for item in result.checks if item.check_id == "gha.test-timeout")
+
+    assert check.passed
+    fixture = check.evidence["numeric_comparison"]["regression_fixture"]
+    assert fixture["value"] == 0.2
+    assert fixture["band"] == 0.5
+
+
 def test_numeric_fixture_expectation_uses_explicit_zero_tolerance(fixture_suite: Path) -> None:
     task = load_task(fixture_suite / "gha-missing-timeout-permissions")
     timeout_expectation = next(item for item in task.expectations if item["id"] == "gha.test-timeout")
@@ -301,6 +325,7 @@ def test_numeric_fixture_expectation_uses_explicit_zero_tolerance(fixture_suite:
     assert numeric["tolerance_reason"] == timeout_expectation["tolerance_reason"]
     assert numeric["candidates"] == []
     assert numeric["best_absolute_error"] is None
+    assert numeric["regression_fixture"] is None
 
 
 def test_numeric_kubernetes_expectation_emits_numeric_evidence() -> None:

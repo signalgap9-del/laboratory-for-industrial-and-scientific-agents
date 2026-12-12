@@ -77,6 +77,32 @@
     }
   },
   "$defs": {
+    "regressionFixture": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "band_reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "selection": {
+          "const": "best_absolute_error"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "band",
+        "band_reason",
+        "selection"
+      ],
+      "type": "object"
+    },
     "numericComparison": {
       "additionalProperties": false,
       "properties": {
@@ -123,6 +149,16 @@
         "reference": {
           "type": "number"
         },
+        "regression_fixture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/regressionFixture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "tolerance": {
           "minimum": 0,
           "type": "number"
@@ -138,7 +174,8 @@
         "tolerance_reason",
         "comparison",
         "candidates",
-        "best_absolute_error"
+        "best_absolute_error",
+        "regression_fixture"
       ],
       "type": "object"
     }
