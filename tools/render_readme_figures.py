@@ -353,10 +353,44 @@ def render_hero() -> str:
             f'viewBox="0 0 {width} {height}">\n{inner}\n</svg>\n')
 
 
+
+def render_ecosystem_tree() -> str:
+    """Color-coded integration tree: how agents, models, oracles, and the
+    post-training loop compose around the control plane."""
+    rows = [
+        ("practicum control plane", INK, "700", 0),
+        ("├─ solvers — bring your own agent", BLUE, "700", 0),
+        ("│  ├─ Claude Code · Codex · OpenHands SDK · deepagents-style runtimes", INK, "normal", 0),
+        ("│  │     managed adapters: workspace-scoped execution, budget caps, diff conversion", MUTED, "normal", 0),
+        ("│  └─ any OpenAI-compatible endpoint — the provider seam", INK, "normal", 0),
+        ("├─ models — bring your own model", TEAL, "700", 0),
+        ("│  ├─ PolyStrata / Strata — frontier MoE on one consumer GPU, OpenAI API on localhost", INK, "normal", 0),
+        ("│  ├─ vLLM · SGLang · Ollama — the serving layer for open weights", INK, "normal", 0),
+        ("│  └─ hosted endpoints — experimental adapter, never required", MUTED, "normal", 0),
+        ("├─ oracles — bring your own oracle", GREEN, "700", 0),
+        ("│  ├─ shipped: GitHub Actions · Dockerfile · Kubernetes · OpenTofu structural verifiers", INK, "normal", 0),
+        ("│  └─ next: SHACL shape constraints · solver-backed checks · domain simulators", MUTED, "normal", 0),
+        ("└─ post-training loop", AMBER, "700", 0),
+        ("   ├─ verifier-filtered SFT · correction-pair DPO · pass^k promotion gates", INK, "normal", 0),
+        ("   └─ NVIDIA ecosystem — NeMo Fabric (agent-harness interface) · NeMo Helix (evaluation,", INK, "normal", 0),
+        ("         optimization, hardening) · NeMo Relay (observability, governance)", MUTED, "normal", 0),
+    ]
+    width = 1024.0
+    lh = 24.0
+    pad = 20.0
+    height = pad * 2 + lh * len(rows) + 6
+    body = [rrect(0.5, 0.5, width - 1, height - 1, CARD, BORDER, rx=10)]
+    y = pad + 14
+    for content, color, weight, _ in rows:
+        body.append(text(pad + 6, y, content, size=12.5, fill=color, weight=weight, family=MONO))
+        y += lh
+    return svg(width, height, body)
+
 def main() -> None:
     MEDIA.mkdir(parents=True, exist_ok=True)
     figures = {
         "hero.svg": render_hero(),
+        "ecosystem-tree.svg": render_ecosystem_tree(),
         "control-plane.svg": render_control_plane(),
         "research-program.svg": render_research_program(),
         "terminal-demo.svg": render_terminal(),

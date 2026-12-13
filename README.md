@@ -18,6 +18,18 @@ Domains: infrastructure configuration is the current executable wedge; the targe
 
 > **Boundary:** patch generation and offline validation only. Practicum does not mutate production systems, apply cloud changes, contact a cluster, push branches, or execute generated shell commands.
 
+## Integration workflow
+
+![Integration tree: solvers, models, oracles, and the post-training loop composing around the control plane](docs/media/ecosystem-tree.svg)
+
+The control plane is designed so a user with any coding agent can wire a verified solver loop without vendor glue:
+
+1. **Install** — `pip install -e .` (Python 3.11+, no network or API keys needed for the offline path).
+2. **Pick the solver path** — managed adapters run Claude Code, Codex, or a trusted external CLI inside a disposable workspace copy (`--provider claude-code|codex|external`); any other agent drives the manual `inspect → edit → verify` loop over JSON. OpenHands SDK / deepagents-style runtimes fit the same contract: the agent proposes edits, the verifier decides.
+3. **Optional: a local open model as solver** — install [PolyStrata](https://github.com/simplexai-labs/PolyStrata) (one-click, Windows/Linux; serves an OpenAI-compatible API on localhost for frontier-class open MoE models on a single consumer GPU) and point the provider at it: `--provider openai-compatible --openai-base-url <localhost-endpoint> --openai-model <model>`. Verified solver experiments then cost nothing per run.
+4. **Run and replay** — `practicum run --suite`, `practicum replay`, `practicum oracle`; every decision is reproducible offline.
+5. **Scale out** — serve open weights with vLLM/SGLang when consumer hardware is outgrown; the NVIDIA ecosystem (NeMo Fabric for harness interfaces, NeMo Helix for evaluation/hardening, NeMo Relay for observability) converges on the same environment–oracle–evidence separation this control plane is built on.
+
 ## How it works
 
 ![The control plane: the solver proposes, the independent oracle decides, evidence replays without a provider, and verified outcomes re-enter as post-training signal](docs/media/control-plane.svg)
