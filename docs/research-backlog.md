@@ -72,3 +72,15 @@ User directive 2026-12-13: before implementing the ontology slice, learn — at 
 - Map user's demonstrated evidence against each requirement; write the practicum positioning so the repo demonstrably fills the honest gaps.
 
 Rules: every claim dated + primary-sourced into docs/math-and-literature-map.md or the evidence docs before use in any public artifact. Output artifacts: update docs/semiconductor-equipment-ai-evidence.md (R1), new or updated ontology docs (R2), blog article candidates (R1/R2 synthesis), resume revision guidance (R3).
+
+## DECIDED — rename to LISA (2026-12-13, user decision, execute first in next session)
+
+**LISA — Laboratory for Industrial and Scientific Agents.** Rejected: practicum (junior sound), crucible (taken: codepawl/crucible), verified-agents, SAFE (user chose LISA over it). Rationale: plain descriptive acronym in the terminal-bench/harbor ecosystem naming family; carries applied-research-lab identity for industrial + scientific agent domains; discoverable by FDE/applied-AI/research-engineer audiences and hiring CTOs.
+
+Execution scope (do in order):
+1. `gh repo rename lisa` (GitHub auto-redirects old URL).
+2. Display-name sweep: README, docs/, pyproject description, AGENTS.md — "Practicum" → "LISA".
+3. Package rename `src/practicum` → `src/lisa` including CLI entry point, all imports, tests, schema identifiers where contractual (careful: `practicum.cli-result/v1alpha1` schema IDs are contracts — decide versioning before touching).
+4. Absorb vericad as the CAD domain pack of LISA (consolidation rule: one integrated repo).
+5. Update resume + blog links everywhere.
+Then proceed to R1 conference-grade research above.
