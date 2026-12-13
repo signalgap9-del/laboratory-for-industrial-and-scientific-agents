@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024.0" height="264.0" viewBox="0 0 1024.0 264.0">
+<defs><marker id="arrowhead" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#818c98"/></marker></defs>
+<rect x="0.5" y="0.5" width="1023.0" height="296.0" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<rect x="32.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="112.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">DomainPack</text>
+<text x="112.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">fixture tasks +</text>
+<text x="112.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">expectations + oracles</text>
+<rect x="232.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="312.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Isolated workspace</text>
+<text x="312.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">copied inputs only;</text>
+<text x="312.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">originals hash-locked</text>
+<rect x="432.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="512.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">AgentAdapter</text>
+<text x="512.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">mock / endpoint /</text>
+<text x="512.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">external coding CLI</text>
+<rect x="632.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="712.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Independent oracle</text>
+<text x="712.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">domain verifiers decide</text>
+<text x="712.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">correctness</text>
+<rect x="832.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="912.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">EvidenceBundle</text>
+<text x="912.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">hashes, diffs,</text>
+<text x="912.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">replay spec, oracle page</text>
+<line x1="197.0" y1="63.0" x2="227.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<line x1="397.0" y1="63.0" x2="427.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<line x1="597.0" y1="63.0" x2="627.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<line x1="797.0" y1="63.0" x2="827.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<rect x="32.0" y="150.0" width="960.0" height="56.0" rx="8" fill="#ddf4e4" stroke="#1a7f37" stroke-width="1"/>
+<text x="512.0" y="172.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1a7f37" text-anchor="middle" font-weight="600">Post-training loop — verified outcomes become training signal</text>
+<text x="512.0" y="192.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="11" fill="#2da44e" text-anchor="middle" font-weight="normal">trajectory capture → verification-filtered SFT → correction-pair DPO → pass^k promotion gates</text>
+<line x1="912.0" y1="98.0" x2="912.0" y2="148.0" stroke="#1a7f37" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="898.0" y="126.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#1a7f37" text-anchor="end" font-weight="normal">verified outcomes</text>
+<line x1="512.0" y1="148.0" x2="512.0" y2="98.0" stroke="#1a7f37" stroke-width="1.6" marker-end="url(#arrowhead)" stroke-dasharray="5 4"/>
+<text x="526.0" y="126.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#1a7f37" text-anchor="start" font-weight="normal">promoted checkpoints re-enter as solvers</text>
+<rect x="32.0" y="220.0" width="960.0" height="30.0" rx="6" fill="#fff8f0" stroke="#d4a72c" stroke-width="1"/>
+<text x="512.0" y="239.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#9a6700" text-anchor="middle" font-weight="normal">the solver never sees verifier expectations · patches are confined to the workspace copy · original fixtures are hash-locked · the verifier is the only correctness oracle</text>
+</svg>
