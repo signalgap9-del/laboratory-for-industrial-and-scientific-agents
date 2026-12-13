@@ -36,4 +36,6 @@ jobs:
           python -m pip install -e .[dev,test] pip-audit
 
       - name: Audit installed dependencies for known vulnerabilities
-        run: python -m pip_audit --strict --progress-spinner off --skip-editable
+        run: |
+          python -m pip freeze --exclude-editable --all > audit-requirements.txt
+          python -m pip_audit --strict --progress-spinner off --requirement audit-requirements.txt
