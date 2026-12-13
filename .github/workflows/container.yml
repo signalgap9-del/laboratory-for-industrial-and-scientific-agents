@@ -1,0 +1,37 @@
+name: container
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/container.yml
+      - pyproject.toml
+      - src/**
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a51357546aee293f6f1431d5c95a6bc3d # v4
+      - name: Build image
+        run: docker build -t lisa-ci .
+      - name: Smoke test — offline demo inside container
+        run: |
+          docker run --rm lisa-ci validate --task fixtures/infra-config/dockerfile-latest-no-user --format json | grep -q '"ok"'
+          docker run --rm lisa-ci demo | tail -5
+      - name: Push to ghcr (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          IMAGE=ghcr.io/signalgap9-del/laboratory-for-industrial-and-scientific-agents/lisa
+          docker tag lisa-ci "$IMAGE:latest"
+          docker tag lisa-ci "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:${{ github.sha }}"

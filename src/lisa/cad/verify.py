@@ -9,19 +9,18 @@ feedback should be able to act on it without human translation.
 from __future__ import annotations
 
 import math
-from typing import Callable
+from collections.abc import Callable
 
 from .kernel import (
     AssemblyGeometry,
+    _dot,
+    _sub,
     axis_angle_deg,
     axis_offset_mm,
     intersection_volume_mm3,
     min_distance_mm,
     normalize,
     sweep_insertion_collision,
-    _dot,
-    _norm,
-    _sub,
 )
 from .types import (
     Constraint,
@@ -52,7 +51,7 @@ def check_interference_free(asm: AssemblyGeometry, c: Constraint) -> ConstraintR
     for other_name in names[:-1]:
         other = asm.require_part(other_name)
         vol = intersection_volume_mm3(target, other)
-        if vol == vol and vol > worst_overlap:  # nan-safe
+        if not math.isnan(vol) and vol > worst_overlap:
             worst_overlap, worst_with = vol, other_name
     tol = c.params.get("tol_mm3", DEFAULT_INTERFERENCE_TOL_MM3)
     if math.isnan(worst_overlap):

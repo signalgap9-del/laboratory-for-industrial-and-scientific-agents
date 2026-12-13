@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 Vec3 = tuple[float, float, float]
 
@@ -119,6 +119,7 @@ def execute_candidate(source: str, allowed_imports: tuple[str, ...] = ("build123
     try:
         exec(compile(source, "<candidate>", "exec"), namespace)  # noqa: S102 — documented above
     except Exception as e:
+        # candidate code can raise anything — every failure becomes a verdict input, re-raised chained
         raise CandidateExecutionError(f"{type(e).__name__}: {e}") from e
 
     parts = namespace.get("parts")
@@ -147,7 +148,7 @@ def intersection_volume_mm3(shape_a: Any, shape_b: Any) -> float:
     same space, which is physically impossible for rigid bodies."""
     try:
         common = shape_a & shape_b
-    except Exception:
+    except (ValueError, RuntimeError, TypeError, ArithmeticError):
         # degenerate geometry — treat as unverifiable, not as pass
         return float("nan")
     vol = getattr(common, "volume", 0.0)
@@ -195,12 +196,12 @@ def sweep_insertion_collision(
         try:
             from build123d import Pos  # deferred: only needed on this path
             placed = moving.moved(Pos(*offset))
-        except Exception as e:
+        except (ValueError, RuntimeError, TypeError, ArithmeticError, AttributeError) as e:
             raise RuntimeError(f"kernel transform failed during sweep: {e}") from e
         step_overlap = 0.0
         for obs in obstacles:
             v = intersection_volume_mm3(placed, obs)
-            if v == v:  # not nan
+            if not math.isnan(v):
                 step_overlap += v
         max_overlap = max(max_overlap, step_overlap)
         if step_overlap > interference_tol_mm3 and first_collision is None:

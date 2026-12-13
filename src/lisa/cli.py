@@ -147,6 +147,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="JSON file selecting real backends: keys training_command (list), serving (object), eval (object with model)",
     )
     _add_format_argument(loop)
+
+    sync = subparsers.add_parser(
+        "sync",
+        help="replicate a sealed evidence bundle to portable artifact storage (local, s3://, s3-compatible)",
+    )
+    sync.add_argument("--bundle", type=Path, required=True, help="sealed evidence bundle directory (must contain evidence.json)")
+    sync.add_argument(
+        "--store",
+        required=True,
+        help="artifact store URI: bare path or file:/// for local, s3://bucket/prefix for S3-compatible (endpoint_url query option for SeaweedFS/MinIO/GCS-interop)",
+    )
+    sync.add_argument("--prefix", default="", help="optional key prefix inside the store")
+    _add_format_argument(sync)
     return parser
 
 
@@ -405,6 +418,22 @@ def _replay_command(args: argparse.Namespace) -> int:
     )
 
 
+def _sync_command(args: argparse.Namespace) -> int:
+    from .sync import sync_bundle_to_uri
+
+    manifest = sync_bundle_to_uri(args.bundle, args.store, prefix=args.prefix)
+    return _emit(
+        args,
+        result=manifest,
+        ok=True,
+        exit_code=0,
+        text_lines=[
+            f"lisa sync: files={manifest['file_count']} bytes={manifest['total_bytes']}",
+            f"store={manifest['store_uri']} root_key={manifest['root_key']}",
+        ],
+    )
+
+
 def _oracle_command(args: argparse.Namespace) -> int:
     output = generate_oracle_page(args.suite, work_root=args.work_root, page_path=args.out)
     return _emit(
@@ -530,6 +559,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _oracle_command(args)
         if args.command == "loop":
             return _loop_command(args)
+        if args.command == "sync":
+            return _sync_command(args)
     except (LISAError, OSError, ValueError) as exc:
         if getattr(args, "format", "text") == "json":
             sys.stdout.write(canonical_json(_error_payload(args.command, exc), pretty=True))

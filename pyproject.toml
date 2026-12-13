@@ -41,9 +41,16 @@ dev = [
 cad = [
   "build123d>=0.9",
 ]
+s3 = [
+  "boto3>=1.28,<2",
+]
+hub = [
+  "huggingface-hub>=0.24,<1",
+]
 
 [project.scripts]
 lisa = "lisa.cli:main"
+lisa-mcp = "lisa.mcp.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

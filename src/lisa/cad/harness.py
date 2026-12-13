@@ -12,7 +12,8 @@ mock for testing.
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from .kernel import CandidateExecutionError, execute_candidate
 from .types import Constraint, Verdict
@@ -50,7 +51,7 @@ def evaluate_source(task: dict, source: str) -> Verdict:
         asm = execute_candidate(source)
     except CandidateExecutionError as e:
         return Verdict.error(task_id, str(e))
-    except Exception as e:  # kernel-level failures must also become verdicts
+    except (ValueError, RuntimeError, TypeError, ArithmeticError, AttributeError) as e:  # kernel-level failures must also become verdicts
         return Verdict.error(task_id, f"kernel: {type(e).__name__}: {e}")
     return verify(task_id, constraints, asm)
 

@@ -13,7 +13,7 @@ lives in kernel.py; these types are the stable contract.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
 
@@ -118,5 +118,5 @@ class Verdict:
         return json.dumps(asdict(self), default=_ser, indent=2)
 
     @classmethod
-    def error(cls, task_id: str, message: str) -> "Verdict":
+    def error(cls, task_id: str, message: str) -> Verdict:
         return cls(task_id=task_id, solved=False, score=0.0, results=[], execution_error=message)

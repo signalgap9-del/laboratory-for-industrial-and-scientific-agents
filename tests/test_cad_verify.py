@@ -10,8 +10,8 @@ pin down verifier behavior against assemblies whose correct verdict is known
 with certainty by construction.
 """
 
-import sys
 import os
+import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -152,7 +152,7 @@ if __name__ == "__main__":
         except AssertionError as e:
             failed += 1
             print(f"FAIL {name}: {e}")
-        except Exception as e:
+        except (ValueError, RuntimeError, TypeError, AttributeError, KeyError, OSError) as e:
             failed += 1
             print(f"ERROR {name}: {type(e).__name__}: {e}")
     print(f"\n{len(tests) - failed}/{len(tests)} passed")

@@ -60,7 +60,9 @@ def verl_reward_fn(data_source: str, solution_str: str, ground_truth: dict, extr
     carries the task spec: {"task_id": ..., "constraints": [...serialized...]}.
     Kept thin on purpose — all logic lives in the verifier, this is only plumbing.
     """
-    from .harness import evaluate_source  # deferred to avoid circular import at module load
+    from .harness import (
+        evaluate_source,  # deferred to avoid circular import at module load
+    )
 
     verdict = evaluate_source(ground_truth["task"], solution_str)
     reward, info = compute_reward(verdict)
