@@ -1,8 +1,8 @@
-"""Core type system for vericad — machine-checkable verdicts for CAD agent output.
+"""Core type system for lisa.cad — machine-checkable verdicts for CAD agent output.
 
 The oracle problem: coding agents became production-viable because compilers and
 test suites provide machine-checkable feedback. Physical engineering has no such
-oracle by default. vericad is that oracle: given a candidate CAD artifact and a
+oracle by default. lisa.cad is that oracle: given a candidate CAD artifact and a
 task specification, produce a structured, machine-parseable verdict that an agent
 harness or RLVR trainer can consume directly.
 
@@ -19,7 +19,7 @@ from typing import Any
 
 
 class ConstraintKind(str, Enum):
-    """Engineering constraint families vericad can check.
+    """Engineering constraint families lisa.cad can check.
 
     These mirror how assembly constraints are expressed in production CAD
     systems (mates in SolidWorks/Onshape, joints in Fusion), reduced to what

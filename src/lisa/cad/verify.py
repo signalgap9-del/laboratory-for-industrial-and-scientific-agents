@@ -1,4 +1,4 @@
-"""The verification engine — vericad's oracle core.
+"""The verification engine — the lisa.cad oracle core.
 
 Each checker consumes geometry + datums and produces a ConstraintResult whose
 diagnosis is written for a machine consumer first: precise measured values,

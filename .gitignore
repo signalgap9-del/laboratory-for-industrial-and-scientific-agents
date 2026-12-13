@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.pyo
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 *.egg-info/
@@ -11,10 +12,11 @@ dist/
 .tmp-*/
 
 # Virtual environments
-.venv/
+.venv*/
 venv/
 
 # Local runtime evidence and solver output
+.lisa/
 .practicum/
 .proofline/
 results/

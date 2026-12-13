@@ -77,7 +77,7 @@ Rules: every claim dated + primary-sourced into docs/math-and-literature-map.md 
 
 **LISA — Laboratory for Industrial and Scientific Agents.** Rejected: the original repo name (junior sound), crucible (taken: codepawl/crucible), verified-agents, SAFE (user chose LISA over it). Rationale: plain descriptive acronym in the terminal-bench/harbor ecosystem naming family; carries applied-research-lab identity for industrial + scientific agent domains; discoverable by FDE/applied-AI/research-engineer audiences and hiring CTOs.
 
-Status: executed — repository, package, CLI, and schema IDs renamed; vericad absorbed as src/lisa/cad; vericad standalone repo deleted.
+Status: executed — repository, package, CLI, and schema IDs renamed; the standalone CAD verifier was absorbed as src/lisa/cad and its original repository was removed.
 
 ### R4. Physical AI — belief-state estimation under partial observability (queued 2026-12-13, user directive)
 

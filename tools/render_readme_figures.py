@@ -555,18 +555,18 @@ def render_hero() -> str:
         ),
     )
     frame(fig)
-    header(fig, "LISA / domain topology", "independent oracles · replayable evidence")
+    header(fig, "LISA / domain topology", "implemented domains · research directions")
 
     cx, cy = 600.0, 315.0
     card_x, card_y, card_w, card_h = 450.0, 246.0, 300.0, 138.0
 
     nodes = [
-        ("infrastructure", "configuration repair · current wedge", 600.0, 129.0, "top", True),
-        ("finance", "market simulation", 916.0, 221.0, "right", False),
-        ("semiconductors", "process + equipment oracles", 916.0, 407.0, "right", False),
-        ("optics", "computational lithography", 600.0, 499.0, "bottom", False),
-        ("materials", "inverse design", 284.0, 407.0, "left", False),
-        ("biology", "biomanufacturing control", 284.0, 221.0, "left", False),
+        ("infrastructure", "executable fixture suite", 600.0, 129.0, "top", True),
+        ("manufacturing design", "geometric oracle library", 916.0, 221.0, "right", True),
+        ("semiconductors", "process + equipment research", 916.0, 407.0, "right", False),
+        ("optics", "computational lithography research", 600.0, 499.0, "bottom", False),
+        ("materials", "inverse-design research", 284.0, 407.0, "left", False),
+        ("biology", "biomanufacturing-control research", 284.0, 221.0, "left", False),
     ]
 
     # Hairline radial connectors first; type and nodes sit above them.
@@ -678,7 +678,7 @@ def render_control_plane() -> str:
         120,
         "05",
         "evidence bundle",
-        ["hash-pinned artifacts", "provider-independent replay"],
+        ["SHA-256 artifact hashes", "provider-independent replay"],
     )
 
     boundary_x = 547.5
@@ -745,7 +745,7 @@ def render_control_plane() -> str:
     columns = [
         (48, "solver isolation", "Verifier expectations remain confined to the oracle."),
         (408, "patch confinement", "Writes stay inside the copied workspace."),
-        (768, "correctness authority", "The independent verifier is the only oracle."),
+        (768, "correctness authority", "Only verifier output records correctness."),
     ]
     for x, label, body in columns:
         fig.micro(x, 478, label, fill=INK, size=9.6)
@@ -805,7 +805,7 @@ def render_research_program() -> str:
             "title": ["Verification depth"],
             "evidence": "verifier-contract · oracle",
             "mechanism": [
-                "independent domain oracles · numeric tolerance provenance",
+                "infrastructure fixture oracles · numeric tolerance provenance",
                 "frozen regression bands · provider-independent evidence replay",
             ],
             "status_index": 0,
@@ -914,7 +914,7 @@ def render_ecosystem_tree() -> str:
         ),
     )
     frame(fig)
-    header(fig, "LISA / composition matrix", "external substrates → contracts → outputs")
+    header(fig, "LISA / composition matrix", "external systems → contracts → outputs")
 
     x0 = 48
     widths = [150, 370, 340, 164]
@@ -941,42 +941,42 @@ def render_ecosystem_tree() -> str:
         (
             "01",
             "solvers",
-            ["Claude Code · Codex CLI · OpenHands SDK", "custom harnesses and science solvers"],
-            ["Managed adapters or manual inspect → edit → verify;", "unified diffs against the workspace only"],
+            ["deterministic mock · Claude Code · Codex CLI", "custom commands through the external provider"],
+            ["managed adapters or manual inspect → edit → verify;", "unified diffs against the workspace only"],
             "trajectories",
         ),
         (
             "02",
             "models",
-            ["Open-weight models · vLLM / SGLang / PolyStrata", "weights pulled and published through Hugging Face"],
-            ["OpenAI-compatible provider seam;", "endpoint and key remain explicit"],
+            ["OpenAI-compatible endpoints", "Hugging Face pinned-revision snapshots"],
+            ["explicit base URL and model;", "one response shaped as a unified diff"],
             "proposals",
         ),
         (
             "03",
             "oracles",
-            ["test suites · simulators · static analyzers", "SHACL engines · CAD kernels · domain tools"],
-            ["independent verifier contract;", "oracle execution assigns verdicts"],
+            ["Dockerfile · GitHub Actions · Kubernetes · OpenTofu", "build123d + OpenCASCADE CAD constraints"],
+            ["independent verifier contract;", "measured evidence supports each verdict"],
             "verdicts",
         ),
         (
             "04",
             "evidence",
-            ["JSON schemas · hashes · exit codes", "local or S3-compatible artifact stores"],
-            ["sealed, hash-pinned bundles;", "provider-independent replay"],
+            ["JSON schemas · SHA-256 manifests", "local filesystem · S3-compatible stores"],
+            ["sealed bundles with SHA-256 manifests;", "provider-independent replay"],
             "audit trail",
         ),
         (
             "05",
             "post-training",
-            ["TRL / PEFT · Harbor-class rollouts", "vLLM serving · rented or on-prem GPUs"],
+            ["TRL + PEFT reference trainers", "vLLM serving · pass^k evaluation backends"],
             ["oracle-filtered datasets;", "strict pass^k promotion gates"],
             "checkpoints",
         ),
         (
             "06",
             "domains",
-            ["infrastructure configuration · manufacturing design", "semiconductor · optics · materials · biology · finance"],
+            ["infrastructure configuration · manufacturing design", "ontology and scientific research lanes in docs/"],
             ["domain packs bind task fixtures,", "workspaces, and executable oracles"],
             "fixtures + evidence",
         ),
@@ -1012,7 +1012,7 @@ def render_ecosystem_tree() -> str:
     fig.text(
         x0 + 120,
         foot_y,
-        "An integration is claimed only where it has been exercised end to end.",
+        "Implemented rows name code paths in src/lisa. Research lanes are labeled in docs/.",
         size=10.8,
         fill=MUTED,
         max_width=x3 - x0 - 120,

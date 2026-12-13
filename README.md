@@ -1,163 +1,172 @@
-# LISA — Laboratory for Industrial and Scientific Agents
+# LISA
 
-![One verification layer, many sciences: biology, materials science, optics, semiconductors, finance, infrastructure around a verification control plane](docs/media/hero.svg)
+LISA is an offline-first verification control plane for engineers and researchers building industrial or scientific agents. Bring your own model or agent runtime, let independent domain verifiers decide correctness, and use the resulting replayable evidence to post-train the model.
 
-**Bring an open-weight model. Post-train it into an industrial or scientific agent whose work is machine-checked.** Independent oracles — never the solver — decide correctness. Verified outcomes feed the post-training loop, so the machinery that grades the agent also manufactures its training data.
+[Quickstart](#quickstart) · [How it works](#how-it-works) · [Interfaces](#interfaces) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
-[Documentation](#documentation-map) · [Oracle evidence](docs/oracle.md) · [Roadmap](ROADMAP.md) · [Literature map](docs/math-and-literature-map.md) · Apache-2.0
+[![ci](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/actions/workflows/ci.yml)
 
-**Status: alpha — working end to end offline.** First executable wedge: infrastructure-configuration repair. Next: SHACL shapes as first-class verifiers — the operational-ontology wedge into the scientific domains.
-
-## The loop
-
-```
-open-weight model → agent attempts real tasks → independent oracle verifies
-        ↑                                                     |
-        └── SFT/QLoRA/DPO ← verifier-filtered datasets ← evidence bundles
-```
-
-Every run produces replayable evidence. Every dataset row is oracle-filtered. Every promotion is gated on pass^k regression. This is the full post-training stack — deep learning, RLVR, evaluation — built around verification rather than bolted onto it.
-
-**Why this exists:** Palantir's published AutoResearch system runs this loop inside Foundry — ontology-structured workflow episodes become training mixtures, recipes are searched, models are promoted through evaluation gates, and every experiment lands back in the ontology as the institution's owned asset. It is the right architecture, and it is closed. LISA implements the same loop as an open control plane: episodes are evidence bundles, mixtures are verifier-filtered datasets, recipes are training configurations with lineage, promotion is pass^k-gated, and the institution's assets are files it owns — no platform required. The correspondence is structural, not marketing: read the loop above against the AutoResearch workflow and the mapping is one-to-one.
-
-> **Boundary:** patch generation and offline validation only. LISA does not mutate production systems, apply cloud changes, contact a cluster, or execute generated shell commands.
+Status: alpha. The executable fixture suite covers infrastructure-configuration repair. `lisa.cad` implements geometric CAD constraint verification through the Python API. Operational ontologies and additional scientific domain packs are active research directions documented in `docs/`.
 
 ## Quickstart
 
-```bash
-python -m pip install -e .[test]   # Python 3.11+, no API keys needed offline
-python -m pytest                   # regression floor
-lisa demo                          # one fixture end to end
-lisa run --suite fixtures/infra-config   # full suite, evidence in .lisa/
-lisa replay .lisa/<bundle>         # provider-free, network-free verification replay
-lisa sync --bundle .lisa/<bundle> --store s3://bucket/prefix   # replicate evidence to object storage
-```
-
-**AI agents:** this repo ships `llms.txt` and a pure-stdlib MCP server — one line and verification becomes a native tool inside your harness:
+Requires Python 3.11 or newer.
 
 ```bash
-claude mcp add lisa -- python -m lisa.mcp    # Claude Code
-codex mcp add lisa -- python -m lisa.mcp     # Codex
+python -m pip install -e .
+lisa demo --out .lisa/demo
 ```
 
-## Bring a model, train it here
+Example output, with the run id abbreviated:
 
-Open-weight candidates for solver experiments and post-training — verified live, never recalled from memory. Date-stamped December 2026 ([Artificial Analysis](https://artificialanalysis.ai/models/open-source)):
+```text
+lisa demo: status=solved
+task=dockerfile-latest-no-user iterations=1
+evidence=.lisa/demo/dockerfile-latest-no-user-…/evidence.json
+report=.lisa/demo/dockerfile-latest-no-user-…/report.md
+The deterministic mock proposed a patch; the independent verifier decided the result.
+```
 
-| Model | Intelligence Index | Scale | Role in the loop |
-|---|---|---|---|
-| Kimi K3.1 Pro | 47 | 2.8T / 104B active | Frontier solver — rented/cloud GPUs |
-| Amazon Ergo | 38 | 1.1T / 55B active | Large-scale solver experiments |
-| DeepSeek V4.1 Flash | 32 | 552B / 16B active | Cost-efficient solver fleet |
-| Inkling 2 Small | 31 | 594B / 17B active | Solver + post-training candidate |
-| Inkling 2 Mini, Qwen4 35B-class, Gemma 4-class | — | consumer-scale | **Post-training substrate** — SFT/QLoRA/DPO on consumer or single-pod GPUs |
+Run the offline fixture suite:
 
-## Composition matrix
+```bash
+lisa run --suite fixtures/infra-config --out .lisa/suite
+```
 
-LISA is one control plane in a real ecosystem — these are the concrete systems it composes with, and the exact integration mechanism. An integration is claimed only where it has been exercised end to end.
+```text
+lisa suite: tasks=8 solved=8
+summary=.lisa/suite/suite-summary.json
+report=.lisa/suite/suite-report.md
+```
 
-| Layer | System | Mechanism | State |
-|---|---|---|---|
-| **Agent harnesses** | Claude Code | Managed provider adapter + MCP server (verification as a native tool) | **Shipped** |
-| | Codex CLI | Managed provider adapter + MCP server | **Shipped** |
-| | [prime-agent](https://github.com/PrimeIntellect-ai/prime-agent) | Harness aligned with verifiers/prime-rl; composes through the external-provider contract — evidence envelopes are the interop layer | Contract-verified |
-| | deepagents, OpenHands SDK | External-provider contract: any process emitting unified diffs | Contract-verified |
-| **Eval/training frameworks** | [Harbor](https://github.com/laude-institute/harbor) | Task fixtures map onto Harbor-style eval structure; evidence bundles carry what eval frameworks cannot grade | Contract-compatible |
-| | [verifiers](https://github.com/primeintellect-ai/verifiers) + Environments Hub (Prime Intellect) | LISA domain wedges package as verifiers-format environments — industrial/scientific oracles the hub does not have | Tracked — interop design |
-| | TRL / PEFT | The post-training spine's actual training libraries (SFT/QLoRA/DPO) | Implemented, mock-backed |
-| **Serving** | vLLM, SGLang | OpenAI-compatible endpoints — `--provider openai-compatible` | Exercised on RunPod |
-| | [PolyStrata](https://github.com/simplexai-labs/PolyStrata) | One-click consumer-GPU serving | Documented path |
-| **Model/data hub** | Hugging Face | `lisa.hub` — pinned-revision pulls, dataset publish with verification-provenance cards | **Shipped** |
-| **Object storage** | AWS S3, GCS (S3-interop), SeaweedFS, MinIO | `lisa sync` + `lisa.storage` — one interface, local FS default | **Shipped** (live-service verification pending) |
-| **Orchestration** | Temporal-class durable execution | Candidate substrate for multi-hour training/eval loops | Tracked |
-| **Experiment substrates** | build123d/OpenCASCADE | `lisa.cad` geometric oracle — real kernel, not mocks | **Shipped** |
-| | SolidCraft/CADCraft/FieldCraft-class CAE, qiskit | Oracle-wrapped as domain packs so experiments produce evidence | Design — [#18](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/issues/18) |
-| **Ontology toolchain** | SHACL engines (pySHACL), RDF/OWL tooling | Operational ontologies as executable verifiers — typed objects/actions | Active research |
+Each run writes one evidence bundle per task under `.lisa/suite/bundles/`. In a Bash-compatible shell, select the first bundle and pass it to the replay and sync commands:
 
-## Where it runs
+```bash
+bundle=$(find .lisa/suite/bundles -mindepth 1 -maxdepth 1 -type d | sort | head -n 1)
+lisa replay "$bundle" --out .lisa/replay
+lisa sync --bundle "$bundle" --store .lisa/store
+```
 
-| Environment | What runs there | Notes |
-|---|---|---|
-| Local machine | Full control plane, offline mock, replay, tests | Pure Python + PyYAML; no network, no keys |
-| Consumer GPU | Solver experiments via PolyStrata or vLLM localhost endpoint | Zero cost per run |
-| AWS / GCP / on-prem object storage | S3-compatible artifact storage — one interface, local FS default | SeaweedFS/MinIO for air-gapped |
-| RunPod-class GPU rental | Post-training loop — see `runpod/RUNBOOK.md` | Executable runbook, copy-pasteable |
-| Blackwell GPUs | Verification tracked in [#13](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/issues/13) | sm_120/CUDA 12.8+ — verified live, not assumed |
-| Air-gapped on-premise | First-class target — offline-first is the architecture, not a feature | Customer NVIDIA GPUs |
+`lisa replay` rechecks bundled artifacts with the installed verifier code. The replay path is provider-free and offline. `lisa sync` copies a sealed bundle to local storage. With the `s3` extra, the same command writes to `s3://` artifact stores.
+
+## What a run records
+
+![Terminal capture of the offline demo, eight-fixture suite run, oracle generation, and provider-free replay](docs/media/terminal-demo.svg)
+
+An evidence bundle is a directory of inspectable artifacts. It contains:
+
+- the embedded task specification and input manifest;
+- original inputs, final files, and unified diffs for iterations that produced patches;
+- verifier checks, measured evidence, final status, timing, provider metadata, and runtime environment metadata;
+- SHA-256 hashes for declared artifacts and replay instructions.
+
+Replay validates those hashes, reconstructs the embedded task, and verifies `artifacts/final` again. Schema identifiers are versioned under `schemas/` and printed by `lisa schema list`.
 
 ## How it works
 
-![The control plane: the solver proposes, the independent oracle decides, evidence replays without a provider, and verified outcomes re-enter as post-training signal](docs/media/control-plane.svg)
+![LISA control plane: solver proposal, independent verification, replayable evidence, and post-training feedback](docs/media/control-plane.svg)
 
-![Real captured output: offline demo, suite run, oracle generation, and provider-free replay](docs/media/terminal-demo.svg)
+1. `task.yaml` declares the goal, input files, verifier expectations, and iteration budget. Solver-facing inspection omits verifier expectations.
+2. A provider returns a unified diff. The built-in provider paths are the deterministic offline mock, an OpenAI-compatible endpoint, and external coding-agent CLIs.
+3. The runner validates the patch, applies it inside the copied workspace, and runs the independent verifier against the resulting files.
+4. The runner writes the evidence bundle. Replay validates artifact integrity and recomputes the verdict from bundled files.
 
-*Real output from the offline fixture suite — a harness regression floor, not a model benchmark. Every figure is regenerated by `python tools/render_readme_figures.py`.*
+The verifier is the oracle: code outside the solver produces the correctness verdict.
 
-## Research areas
+### Repository map
 
-| Area | Question | State | Evidence |
-|---|---|---|---|
-| **Verification depth** | What makes an oracle independent enough that its verdicts can train the solver? | Shipped | [verifier-contract](docs/verifier-contract.md) · [oracle](docs/oracle.md) |
-| **Post-training spine** | Evidence → verifier-filtered datasets → SFT/QLoRA/DPO → pass^k promotion gates — the open counterpart of the AutoResearch loop | Implemented, mock-backed | [training-loop](docs/training-loop-architecture.md) · `runpod/` |
-| **Operational ontologies** | Can typed objects/actions + SHACL shapes serve as executable verifiers for industrial software? — the open counterpart of the Fine-Tuning Ontology | Active research | [ontology-grounded-env](docs/ontology-grounded-environments.md) · [foundations](docs/ontology-engineering-foundations.md) |
-| **Physical AI / belief-state estimation** | How do oracle-verified evidence and POMDP-style belief updating compose? | Research direction | [research-backlog](docs/research-backlog.md) |
-| **Autonomous agents** | Proactive always-on agents (Reflexion lineage): which autonomy classes admit verification before execution, and does reflexive memory train better than it prompts? | Research direction | [curation set](docs/autonomous-agents-curation.md) |
-| **Scientific domain wedges** | Which consequential domains admit offline oracles strong enough to follow infrastructure? | Direction | [landscape](docs/scientific-industrial-ai-landscape.md) |
+| Path | Responsibility |
+|---|---|
+| `src/lisa/runner.py` | Bounded proposal, patch, verification, and evidence loop |
+| `src/lisa/providers/` | Mock, OpenAI-compatible, Claude Code, Codex, and custom-command provider adapters |
+| `src/lisa/patch.py` | Conservative unified-diff parsing, path safety, and patch application |
+| `src/lisa/verifiers/` | Dockerfile, GitHub Actions, Kubernetes, OpenTofu, and numeric verifier implementations |
+| `src/lisa/evidence.py`, `src/lisa/replay.py` | Evidence construction, artifact integrity, and provider-free replay |
+| `src/lisa/loop/` | Dataset construction, backend ports, train/eval separation, and pass^k promotion logic |
+| `src/lisa/mcp/` | Standard-library MCP server over stdio |
+| `src/lisa/storage/`, `src/lisa/sync.py` | Local and S3-compatible artifact-store adapters |
+| `src/lisa/hub/` | Hugging Face snapshot, dataset, and provenance-card helpers |
+| `src/lisa/cad/` | Geometric CAD verification oracle built on build123d and OpenCASCADE |
 
-LISA does not rebuild what exists — gym-class RL environments, physics simulators, training frameworks, and harnesses are composed as substrates. What they lack is what LISA adds: independent oracles, executable evidence, and the data-manufacturing loop for consequential industrial and scientific domains.
+## Bring your own model or agent runtime
 
-### Domain wedges
+Model choice is explicit. To use an OpenAI-compatible endpoint, provide both the base URL and the model:
 
-| Domain | Oracle substrate | State |
+```bash
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user \
+  --provider openai-compatible \
+  --openai-base-url http://127.0.0.1:8000/v1 \
+  --openai-model <model-name>
+```
+
+The adapter sends the solver-visible task and workspace files, then accepts one unified diff as the proposal. Claude Code, Codex, and custom external commands use the same runner and verifier path through `ExternalCLIProvider`. See [examples/README.md](examples/README.md) for runnable provider examples.
+
+## Post-training loop
+
+`lisa loop` turns evidence into training artifacts. It collects verifier-passed final patches as positive examples, pairs failed attempts with verified corrections, writes a provenance-hashed dataset, checks train/eval separation at task granularity, and records checkpoint, evaluation, configuration, and artifact digests in loop evidence.
+
+A candidate endpoint is promoted only when measured pass^k strictly improves over the supplied baseline. Offline mock backends exercise the pipeline locally. Real backends are supplied through `--backend-config`; `runpod/` contains reference training scripts that use TRL and PEFT for SFT, a 4-bit QLoRA option, and optional DPO, plus serving and evaluation configuration for vLLM.
+
+See [docs/training-loop-architecture.md](docs/training-loop-architecture.md) and [runpod/RUNBOOK.md](runpod/RUNBOOK.md).
+
+## Implemented verification domains
+
+| Domain | Implementation | Evidence |
 |---|---|---|
-| Infrastructure configuration | Structural + fixture-specific verifiers (GHA, Dockerfile, Kubernetes, OpenTofu) | **Shipped** — 8-fixture suite |
-| Manufacturing design (CAD) | `lisa.cad` — geometric verification on a real OpenCASCADE kernel: interference, coaxiality, clearance, face-mate, dimension, insertion | **Shipped** |
-| Semiconductor process/equipment | SEMI standards map, APC/FDC evidence base, virtual metrology — the operational layer, adjacent to where computational-lithography and metrology-control research (ASML/TU Delft-lineage surrogate models, anomaly detection) meets production | Research — [standards](docs/semiconductor-equipment-standards.md) · [evidence](docs/semiconductor-equipment-ai-evidence.md) |
-| Optics / computational lithography, materials inverse design, biology/biomanufacturing control, finance/market simulation | Simulator and analyzer substrates per literature | Direction — evidence first in `docs/` |
+| Infrastructure configuration | Eight repair fixtures across Dockerfile, GitHub Actions, Kubernetes, and OpenTofu | `fixtures/infra-config/` · [tests/test_verifiers.py](tests/test_verifiers.py) · [docs/oracle.md](docs/oracle.md) |
+| Manufacturing design geometry | `lisa.cad` checks interference, clearance, coaxiality, face mating, dimensions, and insertion paths | [tests/test_cad_verify.py](tests/test_cad_verify.py) |
+
+Install the CAD dependency set with `python -m pip install -e ".[cad]"`.
+
+![Domain map: implemented infrastructure and manufacturing-design verification beside semiconductor, optics, materials, and biology research directions](docs/media/hero.svg)
+
+Blue nodes mark implemented verification domains. White nodes mark research directions.
 
 ## Research program
 
-![Research program lanes: verification depth (shipped), post-training spine (implemented, mock-backed), operational ontologies (active research), domain expansion (direction)](docs/media/research-program.svg)
+![Research program maturity across verification depth, post-training, operational ontologies, and physical AI](docs/media/research-program.svg)
 
-Every implemented mechanism names its mathematics and primary literature in [docs/math-and-literature-map.md](docs/math-and-literature-map.md) — licenses audited before opening anyone's code — and every numeric claim ships with a reference value, a tolerance, and a reason for the tolerance.
+Current research lanes cover SHACL shapes as executable verifiers, operational ontologies for industrial systems, semiconductor process and equipment oracles, belief-state estimation, and verification for autonomous agents. Design work starts from dated primary sources. [docs/math-and-literature-map.md](docs/math-and-literature-map.md) records the literature behind implemented mechanisms, and [docs/research-backlog.md](docs/research-backlog.md) tracks active questions.
 
-## Integration workflow
+## Interfaces
 
-![Integration tree: solvers, models, oracles, and the post-training loop composing around the control plane](docs/media/ecosystem-tree.svg)
+![Composition matrix for solvers, models, oracles, evidence, post-training infrastructure, and domains](docs/media/ecosystem-tree.svg)
 
-1. **Install** — `pip install -e .`
-2. **Pick the solver path** — managed adapter (`claude-code`/`codex`/`external`), MCP tools, manual JSON loop, or your own harness
-3. **Optional local model** — PolyStrata one-click install → `--provider openai-compatible --openai-base-url <localhost-endpoint>`
-4. **Run and replay** — `lisa run`, `lisa replay`, `lisa oracle`
-5. **Replicate and publish** — `lisa sync` to object storage; `lisa.hub` pushes datasets with evidence-provenance cards
-6. **Scale out** — vLLM/SGLang serving; NeMo Fabric/Helix/Relay converge on the same environment–oracle–evidence separation
+- **CLI.** Subcommands cover demo, validation, inspection, runs, verification, replay, oracle generation, training loops, sync, and schema inspection. JSON mode uses the `lisa.cli-result/v1alpha1` envelope. `schema print` emits the schema document itself.
+- **Python API.** `lisa.run_task`, `lisa.run_suite`, `lisa.verify_workspace`, and `lisa.replay_bundle` expose the core paths.
+- **MCP.** `python -m lisa.mcp` exposes validate, inspect, verify, and run tools over stdio. Installation examples for Claude Code, Codex, and generic clients live in [src/lisa/mcp/install.md](src/lisa/mcp/install.md).
+- **Artifact storage.** `lisa sync` writes to the local filesystem or `s3://` URIs. Install the S3 dependency set with `python -m pip install -e ".[s3]"`.
+- **Hugging Face.** `lisa.hub` resolves pinned revisions, downloads snapshots, and publishes datasets with verification-provenance cards. Install the dependency set with `python -m pip install -e ".[hub]"`.
+- **Container.** The root `Dockerfile` builds an OCI image with an offline smoke gate. The container workflow builds and exercises that image in CI.
 
-## Documentation map
+## Documentation
 
 | Document | Contents |
 |---|---|
-| [docs/c4-architecture.md](docs/c4-architecture.md) | Visual architecture: system context, container, component views |
-| [docs/training-loop-architecture.md](docs/training-loop-architecture.md) | Evidence → datasets → training → pass^k promotion |
-| [docs/agent-posttraining-applied.md](docs/agent-posttraining-applied.md) | Verification-filtered SFT, correction-pair DPO, RLVR mechanics |
-| [docs/autonomous-agents-curation.md](docs/autonomous-agents-curation.md) | Reflexion-lineage curation, harness substrates, R5 research charter |
-| [docs/industrial-ontology-agent-design.md](docs/industrial-ontology-agent-design.md) | Ontology-as-typed-tools design base, Palantir patent primary sources, ASML-lineage ML literature, CAD/PLM object/link/action mapping |
-| [docs/ontology-grounded-environments.md](docs/ontology-grounded-environments.md) | NIST OntoSTEP/QIF, SHACL-as-oracle, Palantir action-type pattern |
-| [docs/ontology-engineering-foundations.md](docs/ontology-engineering-foundations.md) | Existential rules, OMQA, provenance/uncertainty modeling |
-| [docs/scientific-industrial-ai-landscape.md](docs/scientific-industrial-ai-landscape.md) | Primary-source landscape across the scientific domains |
-| [docs/semiconductor-equipment-standards.md](docs/semiconductor-equipment-standards.md) | SEMI SECS/GEM + EDA E120/E125/E164 standards map |
-| [docs/semiconductor-equipment-ai-evidence.md](docs/semiconductor-equipment-ai-evidence.md) | Production evidence: APC/FDC, chamber matching, virtual metrology |
-| [docs/research-backlog.md](docs/research-backlog.md) | Active research charter (R1–R4) |
-| [docs/cross-agent-compatibility.md](docs/cross-agent-compatibility.md) | Exact external-agent contract and acceptance checklist |
+| [docs/architecture.md](docs/architecture.md) | Control-loop components, boundaries, and status derivation |
+| [docs/c4-architecture.md](docs/c4-architecture.md) | System context, container, and component views |
+| [docs/verifier-contract.md](docs/verifier-contract.md) | Oracle independence and verifier semantics |
+| [docs/evidence-schema.md](docs/evidence-schema.md) | Evidence-bundle structure and replay contract |
+| [docs/agent-posttraining-applied.md](docs/agent-posttraining-applied.md) | Verification-filtered SFT, correction-pair DPO, and RLVR mechanics |
+| [docs/domain-pack-authoring.md](docs/domain-pack-authoring.md) | Fixture and domain-pack authoring contract |
+| [docs/cross-agent-compatibility.md](docs/cross-agent-compatibility.md) | External-agent contract and acceptance checklist |
 | [docs/security-model.md](docs/security-model.md) | Trust boundaries and isolation semantics |
-| [docs/math-and-literature-map.md](docs/math-and-literature-map.md) | Implementation constitution — every component names its literature |
-| [docs/oracle.md](docs/oracle.md) | Generated oracle evidence with references/tolerances/regression bands |
-| [ROADMAP.md](ROADMAP.md) | Milestones + platform/ecosystem compatibility track |
-| [src/lisa/mcp/install.md](src/lisa/mcp/install.md) | MCP install for Claude Code, Codex, generic clients |
+| [ROADMAP.md](ROADMAP.md) | Milestones and compatibility work |
 
-## Maintainer and contact
+## Development
 
-Built and maintained by **Yunseop Im** — applied AI engineer. Evaluating this work or want to use it: [linkedin.com/in/yunseop-im-207a7215a](https://www.linkedin.com/in/yunseop-im-207a7215a/) · [tristayunsub@gmail.com](mailto:tristayunsub@gmail.com).
+```bash
+python -m pip install -e ".[dev,test]"
+python -m pytest
+ruff check --no-cache src tests runpod examples/fake_external_agent.py
+python -m compileall -q src/lisa
+python tools/render_readme_figures.py
+```
 
-## Contributing
+The test suite, deterministic mock provider, fixture suite, and replay paths run offline. Generated `.lisa/` output is local evidence and belongs outside commits.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) — issues and PRs, proposal tiering for contract changes, verification evidence as the merge bar. Apache-2.0. `SECURITY.md` for vulnerability reporting.
+Contributions are welcome through [CONTRIBUTING.md](CONTRIBUTING.md). Contract-sensitive changes use the documented proposal process, and verifier changes require demonstrated verdicts. Report security issues through [SECURITY.md](SECURITY.md).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE). Citation metadata lives in [CITATION.cff](CITATION.cff).

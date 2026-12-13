@@ -1,6 +1,6 @@
-"""Geometry kernel layer — wraps build123d/OCP (OpenCASCADE) for vericad.
+"""Geometry kernel layer — wraps build123d/OCP (OpenCASCADE) for lisa.cad.
 
-Design decision worth reading: vericad does not attempt deep feature recognition
+Design decision worth reading: lisa.cad does not attempt deep feature recognition
 on raw B-rep geometry. Feature recognition from shapes (which face is 'the pin
 axis') is a research-grade problem that production CAD systems themselves leave
 to humans. Instead, candidate solutions must export *named datums* alongside
@@ -115,7 +115,7 @@ def execute_candidate(source: str, allowed_imports: tuple[str, ...] = ("build123
     except ImportError as e:
         raise RuntimeError("build123d kernel not available") from e
 
-    namespace: dict[str, Any] = {"__name__": "__vericad_candidate__"}
+    namespace: dict[str, Any] = {"__name__": "__lisa_cad_candidate__"}
     try:
         exec(compile(source, "<candidate>", "exec"), namespace)  # noqa: S102 — documented above
     except Exception as e:

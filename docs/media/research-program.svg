@@ -22,7 +22,7 @@
 <text x="64" y="163" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">01</text>
 <text x="94" y="163" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#111418" text-anchor="start" font-weight="600">Verification depth</text>
 <text x="64" y="209" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#626d7d" text-anchor="start" font-weight="normal">verifier-contract · oracle</text>
-<text x="324" y="166" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">independent domain oracles · numeric tolerance provenance</text>
+<text x="324" y="166" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">infrastructure fixture oracles · numeric tolerance provenance</text>
 <text x="324" y="187" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">frozen regression bands · provider-independent evidence replay</text>
 <line x1="726" y1="183" x2="1064" y2="183" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
 <line x1="762.2" y1="180" x2="762.2" y2="186" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>

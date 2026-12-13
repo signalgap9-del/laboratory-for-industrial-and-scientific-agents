@@ -2,6 +2,11 @@
 .github
 .lisa
 .practicum
+.proofline
+.venv*
+.pytest_cache
+.ruff_cache
+results
 **/__pycache__
 **/*.pyc
 tests
