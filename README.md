@@ -404,6 +404,10 @@ Important v0.1 limitations:
 
 Near-term milestones are documented in `ROADMAP.md`: stronger patch compatibility, external verifier adapters, process isolation, solver-pack schema hardening, replay fixtures, and release infrastructure. The roadmap intentionally excludes autonomous production mutation.
 
+## Maintainer and contact
+
+Built and maintained by **Yunseop Im** — applied AI engineer. If your team is evaluating this work or wants to use it: [linkedin.com/in/yunseop-im-207a7215a](https://www.linkedin.com/in/yunseop-im-207a7215a/) · [tristayunsub@gmail.com](mailto:tristayunsub@gmail.com).
+
 ## Contributing and governance
 
 See `CONTRIBUTING.md`, `GOVERNANCE.md`, `MAINTAINERS.md`, and `SECURITY.md`. The project uses Apache-2.0 (`LICENSE`). Changes should include tests and documentation when they alter contracts; verifier or evidence schema changes require particular care because they affect replay compatibility.
