@@ -173,9 +173,10 @@ def render_research_program() -> str:
             "SHACL shapes as first-class verifiers", "typed objects, actions, constraints",
             "NIST QIF + OntoSTEP anchors", "existential-rules / certain-answer foundations",
         ]),
-        ("Domain expansion", "direction", SLATE, [
-            "infra-config repair — current wedge", "CAD/PLM design-change verification",
-            "semiconductor equipment operations", "scientific + biomedical workflows",
+        ("Science + engineering domains", "direction", SLATE, [
+            "infra-config repair — current wedge", "semiconductor process engineering",
+            "optics / computational lithography", "materials inverse design",
+            "biology / biomanufacturing control", "finance / market simulation",
         ]),
     ]
 
@@ -269,7 +270,102 @@ def render_terminal() -> str:
     return svg(width, height, body)
 
 
+def render_hero() -> str:
+    """Hub-and-spoke hero: one verification layer, many sciences.
+
+    Dark research-poster aesthetic built from radial gradients and a
+    Gaussian-blur glow filter — no raster assets.
+    """
+    width, height = 1200.0, 430.0
+    cx, cy = 600.0, 205.0
+
+    defs_extra = (
+        '<defs>'
+        '<radialGradient id="coreglow" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#7ee7ff" stop-opacity="0.95"/>'
+        '<stop offset="35%" stop-color="#39a0e8" stop-opacity="0.55"/>'
+        '<stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<radialGradient id="nodeglow" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#9ecbff" stop-opacity="0.42"/>'
+        '<stop offset="100%" stop-color="#9ecbff" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<filter id="soft" x="-80%" y="-80%" width="260%" height="260%">'
+        '<feGaussianBlur stdDeviation="3.2"/>'
+        '</filter>'
+        '<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0%" stop-color="#39a0e8" stop-opacity="0.55"/>'
+        '<stop offset="100%" stop-color="#39a0e8" stop-opacity="0.10"/>'
+        '</linearGradient>'
+        + '<marker id="arrowhead" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">'
+        '<polygon points="0 0, 8 3.5, 0 7" fill="#818c98"/></marker>'
+        '</defs>'
+    )
+
+    # (label, sublabel, x, y, label side) — ellipse around the core
+    nodes = [
+        ("biology", "biomanufacturing control", 210.0, 92.0, "above"),
+        ("materials science", "inverse design", 220.0, 322.0, "below"),
+        ("optics", "computational lithography", 600.0, 356.0, "below"),
+        ("semiconductors", "process + equipment oracles", 982.0, 322.0, "below"),
+        ("finance", "market simulation", 990.0, 92.0, "above"),
+        ("infrastructure", "config repair — current wedge", 600.0, 48.0, "right"),
+    ]
+
+    parts: list[str] = []
+    parts.append(f'<rect width="{width}" height="{height}" fill="#0b1020" rx="12"/>')
+    # faint grid dots for poster texture
+    dots = []
+    for gx in range(40, 1200, 80):
+        for gy in range(30, 430, 80):
+            dots.append(f'<circle cx="{gx}" cy="{gy}" r="1" fill="#1c2b4a"/>')
+    parts.append("".join(dots))
+
+    # edges first so nodes sit on top
+    for label, sub, nx, ny, _mode in nodes:
+        parts.append(f'<line x1="{cx}" y1="{cy}" x2="{nx}" y2="{ny}" stroke="url(#edge)" stroke-width="1.4"/>')
+
+    # core glow + rings
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="150" fill="url(#coreglow)"/>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="58" fill="none" stroke="#7ee7ff" stroke-opacity="0.8" stroke-width="1.6"/>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="70" fill="none" stroke="#7ee7ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 5"/>')
+    parts.append(text(cx, cy - 6, "verification", size=17, fill="#eaf7ff", anchor="middle", weight="600"))
+    parts.append(text(cx, cy + 15, "control plane", size=17, fill="#eaf7ff", anchor="middle", weight="600"))
+    parts.append(text(cx, cy + 34, "the solver proposes · the oracle disposes", size=9.5, fill="#8fb8d8", anchor="middle", family=MONO))
+
+    # domain nodes
+    for label, sub, nx, ny, mode in nodes:
+        parts.append(f'<circle cx="{nx}" cy="{ny}" r="27" fill="url(#nodeglow)"/>')
+        parts.append(f'<circle cx="{nx}" cy="{ny}" r="6.5" fill="#9ecbff" filter="url(#soft)"/>')
+        parts.append(f'<circle cx="{nx}" cy="{ny}" r="4" fill="#eaf4ff"/>')
+        if mode == "above":
+            lx, ly, anchor = nx, ny - 46, "middle"
+        elif mode == "below":
+            lx, ly, anchor = nx, ny + 44, "middle"
+        else:
+            lx, ly, anchor = nx + 30, ny - 4, "start"
+        parts.append(text(lx, ly, label, size=14.5, fill="#d8e8ff", anchor=anchor, weight="600"))
+        parts.append(text(lx, ly + 14, sub, size=9.5, fill="#7d94b8", anchor=anchor, family=MONO))
+
+    body = [defs_extra, *parts]
+    inner = "\n".join(body)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}">\n{inner}\n</svg>\n')
+
+
 def main() -> None:
+    MEDIA.mkdir(parents=True, exist_ok=True)
+    figures = {
+        "hero.svg": render_hero(),
+        "control-plane.svg": render_control_plane(),
+        "research-program.svg": render_research_program(),
+        "terminal-demo.svg": render_terminal(),
+    }
+    for name, content in figures.items():
+        path = MEDIA / name
+        path.write_text(content, encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)} ({len(content)} bytes)")
+
     MEDIA.mkdir(parents=True, exist_ok=True)
     figures = {
         "control-plane.svg": render_control_plane(),
