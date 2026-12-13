@@ -140,6 +140,7 @@ Every implemented mechanism names its mathematics and primary literature in [doc
 | [docs/training-loop-architecture.md](docs/training-loop-architecture.md) | Evidence → datasets → training → pass^k promotion |
 | [docs/agent-posttraining-applied.md](docs/agent-posttraining-applied.md) | Verification-filtered SFT, correction-pair DPO, RLVR mechanics |
 | [docs/autonomous-agents-curation.md](docs/autonomous-agents-curation.md) | Reflexion-lineage curation, harness substrates, R5 research charter |
+| [docs/industrial-ontology-agent-design.md](docs/industrial-ontology-agent-design.md) | Ontology-as-typed-tools design base, Palantir patent primary sources, ASML-lineage ML literature, CAD/PLM object/link/action mapping |
 | [docs/ontology-grounded-environments.md](docs/ontology-grounded-environments.md) | NIST OntoSTEP/QIF, SHACL-as-oracle, Palantir action-type pattern |
 | [docs/ontology-engineering-foundations.md](docs/ontology-engineering-foundations.md) | Existential rules, OMQA, provenance/uncertainty modeling |
 | [docs/scientific-industrial-ai-landscape.md](docs/scientific-industrial-ai-landscape.md) | Primary-source landscape across the scientific domains |
