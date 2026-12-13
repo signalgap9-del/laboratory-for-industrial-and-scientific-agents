@@ -42,3 +42,4 @@ After editable installation, use `practicum` instead of `PYTHONPATH=src python -
 - Do not weaken verifier, schema, path-safety, or test gates to obtain a green run.
 - Contract changes (`task`, statuses, evidence, verifier behavior, replay) require docs and focused tests.
 - Use conventional commits in normal development; do not commit directly to protected branches.
+- User directive (2026-12-13, overrides solo-repo commit-to-main default for THIS repo): work is tracked in GitHub issues and lands through pull requests, including maintainer work. Non-trivial work starts as an issue with acceptance criteria; contract-sensitive changes need a proposal doc per CONTRIBUTING.md before implementation.
