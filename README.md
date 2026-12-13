@@ -18,6 +18,8 @@ open-weight model → agent attempts real tasks → independent oracle verifies
 
 Every run produces replayable evidence. Every dataset row is oracle-filtered. Every promotion is gated on pass^k regression. This is the full post-training stack — deep learning, RLVR, evaluation — built around verification rather than bolted onto it.
 
+**Why this exists:** Palantir's published AutoResearch system runs this loop inside Foundry — ontology-structured workflow episodes become training mixtures, recipes are searched, models are promoted through evaluation gates, and every experiment lands back in the ontology as the institution's owned asset. It is the right architecture, and it is closed. LISA implements the same loop as an open control plane: episodes are evidence bundles, mixtures are verifier-filtered datasets, recipes are training configurations with lineage, promotion is pass^k-gated, and the institution's assets are files it owns — no platform required. The correspondence is structural, not marketing: read the loop above against the AutoResearch workflow and the mapping is one-to-one.
+
 > **Boundary:** patch generation and offline validation only. LISA does not mutate production systems, apply cloud changes, contact a cluster, or execute generated shell commands.
 
 ## Quickstart
@@ -28,9 +30,15 @@ python -m pytest                   # regression floor
 lisa demo                          # one fixture end to end
 lisa run --suite fixtures/infra-config   # full suite, evidence in .lisa/
 lisa replay .lisa/<bundle>         # provider-free, network-free verification replay
+lisa sync --bundle .lisa/<bundle> --store s3://bucket/prefix   # replicate evidence to object storage
 ```
 
-**AI agents:** this repo ships `llms.txt` and an MCP server — point Claude Code or Codex at it and the verify/run/inspect tools attach directly. See [integration](#compose-with-the-agent-ecosystem).
+**AI agents:** this repo ships `llms.txt` and a pure-stdlib MCP server — one line and verification becomes a native tool inside your harness:
+
+```bash
+claude mcp add lisa -- python -m lisa.mcp    # Claude Code
+codex mcp add lisa -- python -m lisa.mcp     # Codex
+```
 
 ## Bring a model, train it here
 
@@ -44,32 +52,38 @@ Open-weight candidates for solver experiments and post-training — verified liv
 | Inkling 2 Small | 31 | 594B / 17B active | Solver + post-training candidate |
 | Inkling 2 Mini, Qwen4 35B-class, Gemma 4-class | — | consumer-scale | **Post-training substrate** — SFT/QLoRA/DPO on consumer or single-pod GPUs |
 
-Pull any of them from Hugging Face, serve on vLLM/SGLang/PolyStrata, point the solver at the endpoint, and the loop manufactures your training data.
+## Composition matrix
+
+LISA is one control plane in a real ecosystem — these are the concrete systems it composes with, and the exact integration mechanism. An integration is claimed only where it has been exercised end to end.
+
+| Layer | System | Mechanism | State |
+|---|---|---|---|
+| **Agent harnesses** | Claude Code | Managed provider adapter + MCP server (verification as a native tool) | **Shipped** |
+| | Codex CLI | Managed provider adapter + MCP server | **Shipped** |
+| | [prime-agent](https://github.com/PrimeIntellect-ai/prime-agent) | Harness aligned with verifiers/prime-rl; composes through the external-provider contract — evidence envelopes are the interop layer | Contract-verified |
+| | deepagents, OpenHands SDK | External-provider contract: any process emitting unified diffs | Contract-verified |
+| **Eval/training frameworks** | [Harbor](https://github.com/laude-institute/harbor) | Task fixtures map onto Harbor-style eval structure; evidence bundles carry what eval frameworks cannot grade | Contract-compatible |
+| | [verifiers](https://github.com/primeintellect-ai/verifiers) + Environments Hub (Prime Intellect) | LISA domain wedges package as verifiers-format environments — industrial/scientific oracles the hub does not have | Tracked — interop design |
+| | TRL / PEFT | The post-training spine's actual training libraries (SFT/QLoRA/DPO) | Implemented, mock-backed |
+| **Serving** | vLLM, SGLang | OpenAI-compatible endpoints — `--provider openai-compatible` | Exercised on RunPod |
+| | [PolyStrata](https://github.com/simplexai-labs/PolyStrata) | One-click consumer-GPU serving | Documented path |
+| **Model/data hub** | Hugging Face | `lisa.hub` — pinned-revision pulls, dataset publish with verification-provenance cards | **Shipped** |
+| **Object storage** | AWS S3, GCS (S3-interop), SeaweedFS, MinIO | `lisa sync` + `lisa.storage` — one interface, local FS default | **Shipped** (live-service verification pending) |
+| **Orchestration** | Temporal-class durable execution | Candidate substrate for multi-hour training/eval loops | Tracked |
+| **Experiment substrates** | build123d/OpenCASCADE | `lisa.cad` geometric oracle — real kernel, not mocks | **Shipped** |
+| | SolidCraft/CADCraft/FieldCraft-class CAE, qiskit | Oracle-wrapped as domain packs so experiments produce evidence | Design — [#18](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/issues/18) |
+| **Ontology toolchain** | SHACL engines (pySHACL), RDF/OWL tooling | Operational ontologies as executable verifiers — typed objects/actions | Active research |
 
 ## Where it runs
 
 | Environment | What runs there | Notes |
 |---|---|---|
 | Local machine | Full control plane, offline mock, replay, tests | Pure Python + PyYAML; no network, no keys |
-| Consumer GPU | Solver experiments via [PolyStrata](https://github.com/simplexai-labs/PolyStrata) or vLLM localhost endpoint | `--provider openai-compatible`; zero cost per run |
-| AWS / GCP / on-prem object storage | S3-compatible artifact storage — one interface, local FS default | SeaweedFS/MinIO for air-gapped; same API everywhere |
+| Consumer GPU | Solver experiments via PolyStrata or vLLM localhost endpoint | Zero cost per run |
+| AWS / GCP / on-prem object storage | S3-compatible artifact storage — one interface, local FS default | SeaweedFS/MinIO for air-gapped |
 | RunPod-class GPU rental | Post-training loop — see `runpod/RUNBOOK.md` | Executable runbook, copy-pasteable |
 | Blackwell GPUs | Verification tracked in [#13](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/issues/13) | sm_120/CUDA 12.8+ — verified live, not assumed |
 | Air-gapped on-premise | First-class target — offline-first is the architecture, not a feature | Customer NVIDIA GPUs |
-
-## Compose with the agent ecosystem
-
-The solver proposes; the oracle disposes. Anything that can propose a patch can be a solver — including harnesses you build yourself.
-
-| Layer | Bring your own | How it connects |
-|---|---|---|
-| **Agent runtimes** | Claude Code, Codex CLI, OpenHands SDK, deepagents-style runtimes, [Harbor](https://github.com/laude-institute/harbor)-class eval frameworks | Managed adapters (`--provider claude-code\|codex\|external`), the MCP server, or the manual `inspect → edit → verify` JSON loop — same contract |
-| **Custom harnesses** | Multi-agent orchestration you build — science harnesses, domain solvers | Any process emitting unified diffs against the workspace; your harness then also attaches to Claude Code/Codex as a tool |
-| **Models** | Any open-weight model — frontier MoE down to consumer scale | OpenAI-compatible serving; Hugging Face pull/publish with evidence-carrying dataset cards |
-| **Oracles** | Real tools: test suites, simulators, static analyzers, CAD kernels, SHACL engines | Domain packs wrap ground-truth tooling — models never grade themselves |
-| **Evidence** | JSON schemas, exit codes, hash-pinned replayable bundles | The interoperability layer — MCP servers, dashboards, HF datasets are thin adapters over it |
-
-Integrations here are contract-first: an integration is claimed only where it has been exercised end to end.
 
 ## How it works
 
@@ -84,12 +98,13 @@ Integrations here are contract-first: an integration is claimed only where it ha
 | Area | Question | State | Evidence |
 |---|---|---|---|
 | **Verification depth** | What makes an oracle independent enough that its verdicts can train the solver? | Shipped | [verifier-contract](docs/verifier-contract.md) · [oracle](docs/oracle.md) |
-| **Post-training spine** | Evidence → verifier-filtered datasets → SFT/QLoRA/DPO → pass^k promotion gates | Implemented, mock-backed | [training-loop](docs/training-loop-architecture.md) · `runpod/` |
-| **Operational ontologies** | Can typed objects/actions + SHACL shapes serve as executable verifiers for industrial software? | Active research | [ontology-grounded-env](docs/ontology-grounded-environments.md) · [foundations](docs/ontology-engineering-foundations.md) |
-| **Physical AI / belief-state estimation** | Agents acting under partial observability need belief models (POMDP-style prediction–correction over world models) — how do oracle-verified evidence and belief updating compose? | Research direction | [research-backlog](docs/research-backlog.md) |
+| **Post-training spine** | Evidence → verifier-filtered datasets → SFT/QLoRA/DPO → pass^k promotion gates — the open counterpart of the AutoResearch loop | Implemented, mock-backed | [training-loop](docs/training-loop-architecture.md) · `runpod/` |
+| **Operational ontologies** | Can typed objects/actions + SHACL shapes serve as executable verifiers for industrial software? — the open counterpart of the Fine-Tuning Ontology | Active research | [ontology-grounded-env](docs/ontology-grounded-environments.md) · [foundations](docs/ontology-engineering-foundations.md) |
+| **Physical AI / belief-state estimation** | How do oracle-verified evidence and POMDP-style belief updating compose? | Research direction | [research-backlog](docs/research-backlog.md) |
+| **Autonomous agents** | Proactive always-on agents (Reflexion lineage): which autonomy classes admit verification before execution, and does reflexive memory train better than it prompts? | Research direction | [curation set](docs/autonomous-agents-curation.md) |
 | **Scientific domain wedges** | Which consequential domains admit offline oracles strong enough to follow infrastructure? | Direction | [landscape](docs/scientific-industrial-ai-landscape.md) |
 
-LISA does not rebuild what exists — gym-class RL environments, physics simulators, and training frameworks are composed as substrates. What they lack is what LISA adds: independent oracles, executable evidence, and the data-manufacturing loop for consequential industrial and scientific domains.
+LISA does not rebuild what exists — gym-class RL environments, physics simulators, training frameworks, and harnesses are composed as substrates. What they lack is what LISA adds: independent oracles, executable evidence, and the data-manufacturing loop for consequential industrial and scientific domains.
 
 ### Domain wedges
 
@@ -97,7 +112,7 @@ LISA does not rebuild what exists — gym-class RL environments, physics simulat
 |---|---|---|
 | Infrastructure configuration | Structural + fixture-specific verifiers (GHA, Dockerfile, Kubernetes, OpenTofu) | **Shipped** — 8-fixture suite |
 | Manufacturing design (CAD) | `lisa.cad` — geometric verification on a real OpenCASCADE kernel: interference, coaxiality, clearance, face-mate, dimension, insertion | **Shipped** |
-| Semiconductor process/equipment | SEMI standards map, APC/FDC evidence base, virtual metrology | Research — [standards](docs/semiconductor-equipment-standards.md) · [evidence](docs/semiconductor-equipment-ai-evidence.md) |
+| Semiconductor process/equipment | SEMI standards map, APC/FDC evidence base, virtual metrology — the operational layer, adjacent to where computational-lithography and metrology-control research (ASML/TU Delft-lineage surrogate models, anomaly detection) meets production | Research — [standards](docs/semiconductor-equipment-standards.md) · [evidence](docs/semiconductor-equipment-ai-evidence.md) |
 | Optics / computational lithography, materials inverse design, biology/biomanufacturing control, finance/market simulation | Simulator and analyzer substrates per literature | Direction — evidence first in `docs/` |
 
 ## Research program
@@ -114,7 +129,8 @@ Every implemented mechanism names its mathematics and primary literature in [doc
 2. **Pick the solver path** — managed adapter (`claude-code`/`codex`/`external`), MCP tools, manual JSON loop, or your own harness
 3. **Optional local model** — PolyStrata one-click install → `--provider openai-compatible --openai-base-url <localhost-endpoint>`
 4. **Run and replay** — `lisa run`, `lisa replay`, `lisa oracle`
-5. **Scale out** — vLLM/SGLang serving; NeMo Fabric/Helix/Relay converge on the same environment–oracle–evidence separation
+5. **Replicate and publish** — `lisa sync` to object storage; `lisa.hub` pushes datasets with evidence-provenance cards
+6. **Scale out** — vLLM/SGLang serving; NeMo Fabric/Helix/Relay converge on the same environment–oracle–evidence separation
 
 ## Documentation map
 
@@ -123,6 +139,7 @@ Every implemented mechanism names its mathematics and primary literature in [doc
 | [docs/c4-architecture.md](docs/c4-architecture.md) | Visual architecture: system context, container, component views |
 | [docs/training-loop-architecture.md](docs/training-loop-architecture.md) | Evidence → datasets → training → pass^k promotion |
 | [docs/agent-posttraining-applied.md](docs/agent-posttraining-applied.md) | Verification-filtered SFT, correction-pair DPO, RLVR mechanics |
+| [docs/autonomous-agents-curation.md](docs/autonomous-agents-curation.md) | Reflexion-lineage curation, harness substrates, R5 research charter |
 | [docs/ontology-grounded-environments.md](docs/ontology-grounded-environments.md) | NIST OntoSTEP/QIF, SHACL-as-oracle, Palantir action-type pattern |
 | [docs/ontology-engineering-foundations.md](docs/ontology-engineering-foundations.md) | Existential rules, OMQA, provenance/uncertainty modeling |
 | [docs/scientific-industrial-ai-landscape.md](docs/scientific-industrial-ai-landscape.md) | Primary-source landscape across the scientific domains |
@@ -134,6 +151,7 @@ Every implemented mechanism names its mathematics and primary literature in [doc
 | [docs/math-and-literature-map.md](docs/math-and-literature-map.md) | Implementation constitution — every component names its literature |
 | [docs/oracle.md](docs/oracle.md) | Generated oracle evidence with references/tolerances/regression bands |
 | [ROADMAP.md](ROADMAP.md) | Milestones + platform/ecosystem compatibility track |
+| [src/lisa/mcp/install.md](src/lisa/mcp/install.md) | MCP install for Claude Code, Codex, generic clients |
 
 ## Maintainer and contact
 

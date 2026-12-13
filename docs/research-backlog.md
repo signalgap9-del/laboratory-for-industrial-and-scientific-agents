@@ -90,3 +90,19 @@ Why it belongs in LISA's research program:
 - Open question: how do oracle-verified evidence bundles compose with probabilistic belief updating — can verification verdicts serve as the correction step's observations with calibrated confidence, and can belief states become first-class citizens in the evidence schema?
 
 Literature anchors to establish before implementation per repo rules: POMDP planning lineage, world-model literature, Bayesian filtering (Kalman/particle), plus the physical-AI agent frameworks now emerging. Live-verify current frameworks before citing — the field moves monthly.
+
+## R5 — Autonomous agents (charter)
+
+Proactive, always-on agents in the Reflexion lineage — persistent runtimes with
+episodic memory, guardrail layers, and self-correcting loops. Core questions and
+the curated primary-source set live in
+[autonomous-agents-curation.md](autonomous-agents-curation.md). Reference
+substrates studied, not rebuilt: prime-agent, deepagents, Claude Code/Codex
+harnesses. The load-bearing hypothesis: oracle-verified corrections are the
+machine-checkable counterpart of reflexive feedback, and verification decides
+which autonomy classes are safe to train.
+
+**Positioning note (December 2026):** Palantir's published AutoResearch +
+Fine-Tuning Ontology runs the evidence→mixture→recipe→promotion loop inside
+Foundry. LISA is the open control plane for the same loop — structural
+correspondence, composable open substrates, institution-owned artifacts.
