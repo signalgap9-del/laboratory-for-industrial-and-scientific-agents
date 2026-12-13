@@ -132,3 +132,41 @@ researchers (Timo Deist). These are the competence archetypes, not a contact lis
   cheap operational data predicting expensive measurements, verified against
   measured references with stated tolerances. This is the FieldCraft rule applied
   to equipment data.
+
+## Authorization and access design for agent platforms
+
+Permission design is not a feature layered onto agent platforms — it is the control
+structure that makes enterprise agents deployable at all. Design principle:
+**permissions must be structural, not prompt-level.** A system-prompt instruction
+("do not access X") is a suggestion the model can violate under pressure, injection,
+or long-context degradation; enforcement at the tool/data layer is an actual boundary.
+
+### The four enforcement points
+
+| Point | Design | Failure it prevents |
+|---|---|---|
+| **Tool surface scoping** | Each agent role receives only the typed tools its operation class requires — read tools, propose tools, execute tools are separate grants. Skill/tool scoping follows the agentskills-style lifecycle: global (platform-wide), project/domain, session/task — narrower scope always wins on conflict | An exploration-phase agent mutating state; a solver invoking verifier-grade tools |
+| **Data access design** | Object-level and attribute-level permissions in the ontology layer — the same security policy governs objects, links, actions, and memory. Retrieval is permission-aware server-side; clients never supply their own filters (same tenant-isolation rule as multi-tenant RAG) | Cross-tenant leakage; export-controlled or customer-confidential data reaching unauthorized sessions |
+| **Action gating** | Write actions execute only through validated action types: schema validation, invariant checks, lifecycle-state preconditions, optional human approval for high-consequence classes. Actions stage as scenarios before writeback | PLM-state corruption: revision/lifecycle violations, unapproved change propagation |
+| **Process/execution scoping** | The harness itself runs with least privilege — filesystem jails, network policy, no ambient credentials. Provider/solver code is untrusted by default | In-process malicious or broken code reaching production systems |
+
+### Why this is a research area, not just engineering
+
+1. **Verifiability of permission semantics** — permission policies and action
+   invariants are themselves machine-checkable specifications. The oracle discipline
+   applies: invariant violations in action traces are detectable, evidence-producing
+   events. This is the concrete shape of "verification decides which autonomy
+   classes are safe to train" (R5).
+2. **Permission-aware training data** — traces captured for post-training must carry
+   the permission context they were produced under, or the trained model learns
+   behavior valid only for over-privileged sessions. Verifier-filtered datasets
+   need permission metadata as a first-class column.
+3. **Skill surface consistency** — as skill libraries grow (Voyager-style),
+   contradicting skill preconditions/permissions silently corrupt each other.
+   Consistency validation of skill surfaces against the permission model is an
+   open problem with direct production consequences (the PLM work-logic failure
+   mode).
+4. **Substrate alignment** — ReBAC/policy engines (OpenFGA/OPA-class), dynamic
+   security in the ontology layer, and ABAC over object attributes are mature
+   substrates; the research question is their composition with agent tool surfaces
+   and evidence, not their reinvention.

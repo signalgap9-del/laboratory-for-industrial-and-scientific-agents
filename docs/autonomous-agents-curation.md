@@ -39,3 +39,5 @@ LISA's research program — not a reading list dump.
    contradiction checking produces skill surfaces that corrupt each other
    (the production failure mode in agentic PLM work). SHACL-shape validation of
    skill preconditions/effects is the candidate oracle.
+
+**Authorization as autonomy research:** permission semantics, action gating, and skill-surface consistency are the verification surface for safe autonomy — see the authorization section of [industrial-ontology-agent-design.md](industrial-ontology-agent-design.md).
