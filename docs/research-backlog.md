@@ -51,3 +51,24 @@ Coverage hole found on audit: prior passes covered process equipment/etch/clean 
 - [ ] F2. Scatterometry inverse reconstruction — regression schemes, sensitivity analysis, phase retrieval literature (TU Delft optics group lineage)
 - [ ] F3. Model calibration loop architecture — how YieldStar-style metrology closes the loop with scanner/computational-litho models (the calibration-feedback pattern relevant to oracle design)
 
+
+## Conference-grade research charter — equipment sensors + AI, and ontology maturity (queued, supersedes P1 ontology slice)
+
+User directive 2026-12-13: before implementing the ontology slice, learn — at "attended the conference" depth — what the semiconductor-equipment world actually does with sensors + AI, and how mature their ontology work really is. Output feeds resume gap analysis (vs ASML/Tesla-tier industrial AI roles), blog artifacts, and the practicum domain-wedge sequence. No surface-level search summaries; primary sources only, dated, per the verified-literature rule.
+
+### R1. What equipment makers actually do with sensors + AI (state of practice, not marketing)
+- FDC/APC as deployed: sensor topology on etch/deposition/litho tools (what signals: RF, OES, pressure, temperature, vibration, endpoint interferometry), sampling rates, trace-data infrastructure (SEMI EDA/E120/E125/E164 freeze-frame and trace collection), who runs what in production.
+- Virtual metrology: deployed VM architectures, accuracy evidence, drift handling, which use cases survived contact with production vs died in pilot.
+- Chamber matching / predictive maintenance / RL process control: what is real in production (evidence-grade) vs vendor keynote. ASML/AMAT/Lam/KLA/TEL public engineering sources, SPIE/ASMC/SEMICON proceedings, patents.
+- Where the failures are: unlabeled fault data scarcity, recipe/chamber drift, unverifiable model outputs — the openings where verification-first agent infrastructure is the missing layer.
+
+### R2. Ontology maturity in the equipment/manufacturing world
+- Do equipment makers run ontology programs at all? Levels: (0) none/flat tags, (1) taxonomies/data dictionaries (SEMI EDA models), (2) formal ontologies (OntoSTEP, IOF/BFO, QIF), (3) operational ontologies driving actions (Palantir-pattern). Who is at which level — evidence.
+- Academic/NIST state: IOF Core, MSDL, OntoSTEP maintenance status; SEMI E164 EDA ontology-ish models; whether anyone couples SHACL-style constraint checking to equipment data.
+- The gap thesis: if the industry sits at level 1-2 with static models, then "operational ontologies as verifiers for agents" (level 3) is genuinely uncontested territory — validate or refute this before writing the P1 slice.
+
+### R3. Resume gap analysis vs ASML/Tesla-tier industrial-AI roles
+- Pull actual senior/staff industrial-AI job specs (ASML, Applied Materials, Lam, KLA, Tesla manufacturing AI, plus Flow Engineering/Palantir-grade) — required depth in inverse problems, numerical optimization, simulation, large-scale training.
+- Map user's demonstrated evidence against each requirement; write the practicum positioning so the repo demonstrably fills the honest gaps.
+
+Rules: every claim dated + primary-sourced into docs/math-and-literature-map.md or the evidence docs before use in any public artifact. Output artifacts: update docs/semiconductor-equipment-ai-evidence.md (R1), new or updated ontology docs (R2), blog article candidates (R1/R2 synthesis), resume revision guidance (R3).
