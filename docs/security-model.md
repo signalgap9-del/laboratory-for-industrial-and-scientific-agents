@@ -1,6 +1,6 @@
 # Security model
 
-Practicum is designed around constrained offline repair. The most important security fact is also the simplest: **the core runtime never applies configuration to production systems.**
+LISA is designed around constrained offline repair. The most important security fact is also the simplest: **the core runtime never applies configuration to production systems.**
 
 ## Security boundary
 
@@ -96,7 +96,7 @@ Even a technically correct patch can be harmful if the declared goal is wrong. E
 - adding security controls to one container but missing a second workload;
 - treating offline validation as proof of production safety.
 
-Human review remains necessary for high-impact infrastructure. Practicum output should be evidence for review, not an autonomous deployment decision.
+Human review remains necessary for high-impact infrastructure. LISA output should be evidence for review, not an autonomous deployment decision.
 
 ## Secure usage recommendations
 

@@ -5,7 +5,7 @@ This adapter is optional and experimental. The default demo, tests, fixtures, an
 For a local OpenAI-compatible server:
 
 ```bash
-practicum run \
+lisa run \
   --task fixtures/infra-config/dockerfile-latest-no-user \
   --provider openai-compatible \
   --openai-base-url http://127.0.0.1:11434/v1 \
@@ -15,13 +15,13 @@ practicum run \
 If the endpoint requires a bearer token, put it in an environment variable and pass only the variable name:
 
 ```bash
-export PRACTICUM_PROVIDER_KEY='redacted-local-value'
-practicum run \
+export LISA_PROVIDER_KEY='redacted-local-value'
+lisa run \
   --task fixtures/infra-config/dockerfile-latest-no-user \
   --provider openai-compatible \
   --openai-base-url http://127.0.0.1:11434/v1 \
   --openai-model your-local-model \
-  --openai-api-key-env PRACTICUM_PROVIDER_KEY
+  --openai-api-key-env LISA_PROVIDER_KEY
 ```
 
 The prompt includes fixture file contents. Use synthetic/redacted fixtures unless the endpoint is authorized for the data. The adapter does not execute tools and the runner still independently verifies any returned diff.

@@ -1,10 +1,10 @@
 # Scientific and Industrial AI Research Landscape for Domain Packs
 
-*Research synthesis for Practicum domain-pack direction. Primary sources are linked inline. This document is a map of evidence, not a claim that Practicum currently implements these domains.*
+*Research synthesis for LISA domain-pack direction. Primary sources are linked inline. This document is a map of evidence, not a claim that LISA currently implements these domains.*
 
 ## 1. Why this map exists
 
-The first implemented Practicum slice is infrastructure configuration repair because it has cheap offline oracles. The longer-term opportunity is broader: domains where an experiment, simulation, solver, instrument, or workflow can independently check what an agent did.
+The first implemented LISA slice is infrastructure configuration repair because it has cheap offline oracles. The longer-term opportunity is broader: domains where an experiment, simulation, solver, instrument, or workflow can independently check what an agent did.
 
 Semiconductor manufacturing, aerospace manufacturing, materials science, and biomanufacturing share the same structural constraints:
 
@@ -52,13 +52,13 @@ Evidence:
 - [Gaussian-process optimization for sputtering deposition](https://doi.org/10.1109/tsm.2021.3132562) uses limited experimental data and physics-informed priors to optimize process and equipment parameters.
 - The systematic review [Exploring Machine Learning for Semiconductor Process Optimization](https://doi.org/10.1109/tai.2024.3429479) identifies advanced process control, virtual metrology, and quality control as recurring application areas.
 
-Implication: the research object is sequential decision-making under expensive experiments. Bayesian optimization, Gaussian-process surrogates, active learning, uncertainty quantification, and constraint handling are central. This is a better fit for Practicum than generic predictive maintenance.
+Implication: the research object is sequential decision-making under expensive experiments. Bayesian optimization, Gaussian-process surrogates, active learning, uncertainty quantification, and constraint handling are central. This is a better fit for LISA than generic predictive maintenance.
 
 ### 2.4 Reinforcement learning: real but bounded
 
 The [reinforcement-learning literature review for semiconductor manufacturing](https://web.engr.oregonstate.edu/~jonesm25/writing/RL%20in%20Semiconductor%20Manufacturing.pdf) identifies production scheduling and process control as major opportunities. The practical boundary is that direct fab control requires simulation, constrained actions, offline evaluation, safe fallback controllers, and human approval before deployment.
 
-Implication for Practicum: do not start with “RL controls the fab.” Start with a controlled virtual process environment in which every proposed experiment or control move is constraint-checked and measured.
+Implication for LISA: do not start with “RL controls the fab.” Start with a controlled virtual process environment in which every proposed experiment or control move is constraint-checked and measured.
 
 ## 3. Aerospace manufacturing: ontology, digital thread, and certifiable AI
 
@@ -111,7 +111,7 @@ Benchmarks show that end-to-end scientific agents remain unreliable.
 - [SciToolAgent](https://www.nature.com/articles/s43588-025-00849-y) uses a scientific tool knowledge graph to select and execute tools across biology, chemistry, and materials workflows.
 - [Autonomous Science Bench](https://asb.open-ssi.org/paper.pdf) evaluates budgeted design-build-test-learn campaigns in biology, chemistry, and materials science. Agents must choose experiments under a budget, learn from measurements, and satisfy separate discovery and learning gates.
 
-Implication: the bottleneck is not only model intelligence. It is the reliability of tools, environment state, experiment selection, evidence, evaluation, and repair. That is exactly the layer Practicum is meant to own.
+Implication: the bottleneck is not only model intelligence. It is the reliability of tools, environment state, experiment selection, evidence, evaluation, and repair. That is exactly the layer LISA is meant to own.
 
 ## 7. What frontier models can currently do
 
@@ -153,7 +153,7 @@ The domain-specific model matters, but the reusable control-plane problems are c
 5. measure repeated reliability rather than single-pass success;
 6. convert verified outcomes into training signal.
 
-## 9. Consequences for Practicum domain packs
+## 9. Consequences for LISA domain packs
 
 ### Priority A: virtual process optimization pack
 
@@ -231,7 +231,7 @@ This supports the same post-training stages described in [agent-posttraining-app
 
 ## 11. Boundaries
 
-- This document does not claim Practicum currently implements semiconductor, materials, aerospace, or biomanufacturing packs.
+- This document does not claim LISA currently implements semiconductor, materials, aerospace, or biomanufacturing packs.
 - References to companies and papers are evidence of research direction, not endorsements or indications of access to proprietary data.
 - Synthetic simulators are useful for controlled evaluation, but they are not evidence of performance on real tools or production processes.
 - The first measurable milestone should be a small virtual process optimization pack with deterministic replay and baseline comparisons, not a broad “scientific discovery agent.”

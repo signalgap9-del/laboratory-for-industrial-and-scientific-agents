@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from practicum.replay import replay_bundle
-from practicum.runner import run_task
+from lisa.replay import replay_bundle
+from lisa.runner import run_task
 
 
 def _verification_with_numeric_fixture(value: float) -> dict[str, Any]:
@@ -74,7 +74,7 @@ def test_replay_detects_undeclared_extra_artifact(fixture_suite: Path, tmp_path:
 
 
 def test_numeric_regression_bands_accept_drift_inside_band() -> None:
-    from practicum.replay import compare_numeric_regression_bands
+    from lisa.replay import compare_numeric_regression_bands
 
     result = compare_numeric_regression_bands(
         _verification_with_numeric_fixture(10.0),
@@ -87,7 +87,7 @@ def test_numeric_regression_bands_accept_drift_inside_band() -> None:
 
 
 def test_numeric_regression_bands_reject_drift_outside_band() -> None:
-    from practicum.replay import compare_numeric_regression_bands
+    from lisa.replay import compare_numeric_regression_bands
 
     result = compare_numeric_regression_bands(
         _verification_with_numeric_fixture(10.0),
@@ -101,7 +101,7 @@ def test_numeric_regression_bands_reject_drift_outside_band() -> None:
 
 
 def test_numeric_regression_bands_reject_missing_reverified_fixture() -> None:
-    from practicum.replay import compare_numeric_regression_bands
+    from lisa.replay import compare_numeric_regression_bands
 
     result = compare_numeric_regression_bands(_verification_with_numeric_fixture(10.0), {"checks": []})
 

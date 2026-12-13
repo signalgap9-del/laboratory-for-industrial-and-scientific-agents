@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lisa.dev/schemas/oracle-result.schema.json",
+  "title": "LISA Oracle Result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "lisa.oracle/v1alpha1"
+    },
+    "page_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "numeric_check_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replay_failure_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "oracle_passed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "page_path",
+    "task_count",
+    "numeric_check_count",
+    "replay_failure_count",
+    "oracle_passed"
+  ]
+}

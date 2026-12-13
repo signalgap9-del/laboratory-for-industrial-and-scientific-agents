@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/loop-eval-report.schema.json",
+  "$id": "https://lisa.dev/schemas/loop-eval-report.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
@@ -47,7 +47,7 @@
       "type": "object"
     },
     "schema_version": {
-      "const": "practicum.loop-eval-report/v1alpha1"
+      "const": "lisa.loop-eval-report/v1alpha1"
     }
   },
   "required": [

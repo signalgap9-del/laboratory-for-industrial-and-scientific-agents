@@ -7,12 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from practicum.errors import ProviderError
-from practicum.providers.base import SolverContext
-from practicum.providers.external_cli import ExternalCLIProvider
-from practicum.providers.openai_compatible import OpenAICompatibleProvider
-from practicum.runner import run_task
-from practicum.task import load_task
+from lisa.errors import ProviderError
+from lisa.providers.base import SolverContext
+from lisa.providers.external_cli import ExternalCLIProvider
+from lisa.providers.openai_compatible import OpenAICompatibleProvider
+from lisa.runner import run_task
+from lisa.task import load_task
 
 
 def test_openai_adapter_requires_explicit_endpoint_and_model(tmp_path: Path, fixture_suite: Path) -> None:

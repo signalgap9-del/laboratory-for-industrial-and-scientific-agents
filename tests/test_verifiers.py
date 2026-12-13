@@ -7,27 +7,27 @@ from typing import Any
 import jsonschema
 import pytest
 
-from practicum.models import TaskSpec
-from practicum.task import load_task
-from practicum.verifiers.dockerfile import (
+from lisa.models import TaskSpec
+from lisa.task import load_task
+from lisa.verifiers.dockerfile import (
     dockerfile_structural_checks,
     image_uses_latest,
 )
-from practicum.verifiers.github_actions import (
+from lisa.verifiers.github_actions import (
     load_workflow,
     workflow_structural_checks,
 )
-from practicum.verifiers.infra import InfrastructureConfigVerifier
-from practicum.verifiers.kubernetes import (
+from lisa.verifiers.infra import InfrastructureConfigVerifier
+from lisa.verifiers.kubernetes import (
     evaluate_kubernetes_expectation,
     load_manifest_documents,
 )
-from practicum.verifiers.opentofu import (
+from lisa.verifiers.opentofu import (
     evaluate_tofu_expectation,
     lookup_body_path,
     parse_hcl,
 )
-from practicum.yamlutil import load_yaml_all
+from lisa.yamlutil import load_yaml_all
 
 
 def _verification_schema(repo_root: Path) -> dict[str, Any]:
@@ -51,7 +51,7 @@ def _write_timeout_workflow(workspace: Path, timeout_yaml: str) -> None:
 
 def _timeout_task(expectation: dict[str, Any]) -> TaskSpec:
     return TaskSpec(
-        schema_version="practicum.task/v1alpha1",
+        schema_version="lisa.task/v1alpha1",
         task_id="numeric-timeout-test",
         kind="github-actions",
         title="Numeric timeout test",

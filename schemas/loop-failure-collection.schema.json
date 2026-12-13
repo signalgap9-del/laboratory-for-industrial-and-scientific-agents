@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/loop-failure-collection.schema.json",
+  "$id": "https://lisa.dev/schemas/loop-failure-collection.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
@@ -14,7 +14,7 @@
       "type": "array"
     },
     "schema_version": {
-      "const": "practicum.loop-failure-collection/v1alpha1"
+      "const": "lisa.loop-failure-collection/v1alpha1"
     }
   },
   "required": [

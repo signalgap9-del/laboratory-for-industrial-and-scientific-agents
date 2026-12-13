@@ -2,7 +2,7 @@
 
 ## Scope
 
-Practicum handles untrusted solver proposals and infrastructure configuration text. Security-relevant defects include, but are not limited to:
+LISA handles untrusted solver proposals and infrastructure configuration text. Security-relevant defects include, but are not limited to:
 
 - patch path traversal or symlink escape from the isolated workspace;
 - evidence that silently omits solver actions or verifier failures;

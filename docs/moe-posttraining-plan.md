@@ -6,7 +6,7 @@ invariant: profiles are data, not dependencies.
 
 ## Decision: what are we building?
 
-An **infra-config patch-generation specialist**, trained by Practicum's own loop.
+An **infra-config patch-generation specialist**, trained by LISA's own loop.
 The loop from slice 1 already produces verification-filtered positive rows and
 correction pairs from real solver failures. Slice 2 points that dataset at two
 parallel tracks and lets the eval gate arbitrate:

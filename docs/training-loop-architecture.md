@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Extend Practicum from patch verification into the full machinery around the model:
+Extend LISA from patch verification into the full machinery around the model:
 run tasks, collect failures, post-train, gate on evals, serve, measure improvement.
 The product is not any single backend. The product is the **data contract between stages**.
 
@@ -41,7 +41,7 @@ run tasks (existing runner)
   -> measure delta on golden suite, hash everything into evidence
 ```
 
-## Backend ports (see src/practicum/loop/ports.py)
+## Backend ports (see src/lisa/loop/ports.py)
 
 - `SandboxBackend` — isolated execution. Reference impl: local subprocess/docker.
   Optional shims: microsandbox, e2b. One exec interface; no vendor marriage.
@@ -101,7 +101,7 @@ console output.
 Minimal API shape:
 
 ```python
-from practicum.loop import MockEvalBackend, run_training_loop
+from lisa.loop import MockEvalBackend, run_training_loop
 
 result = run_training_loop(
     evidence_paths=["/path/to/run/evidence.json"],
@@ -118,7 +118,7 @@ they are not eval results and must never be quoted as model performance.
 
 ## Real backend adapters (implemented)
 
-`practicum.loop.backends` ships the production-side implementations behind the
+`lisa.loop.backends` ships the production-side implementations behind the
 same narrow ports, stdlib-only in the core package:
 
 - `OpenAISuiteEvalBackend` — the real eval gate. Runs the golden suite through
@@ -132,7 +132,7 @@ same narrow ports, stdlib-only in the core package:
   (torch/trl live in the pod environment, never in this package) and digests
   the output directory into a content-addressed `CheckpointRef`.
 
-The `practicum loop` CLI runs the whole control plane offline with mocks by
+The `lisa loop` CLI runs the whole control plane offline with mocks by
 default, or real backends with `--backend-config runpod/loop-backend-config.json`.
 The RunPod executable bundle (trainers, serve script, pinned environment,
 step-by-step runbook) lives in `runpod/`; component rationale lives in
@@ -142,5 +142,5 @@ step-by-step runbook) lives in `runpod/`; component rationale lives in
 
 1. Slice 1: spine schemas + one full mock path through the loop, offline, in CI. **Implemented.**
 2. Slice 2: real local path — TRL/unsloth fine-tune of a small open-weight model,
-   inspect_ai gate, vllm serving, wired as a Practicum solver provider.
+   inspect_ai gate, vllm serving, wired as a LISA solver provider.
 3. Slice 3: cloud variants (RunPod serving, remote sandboxes) as config-only diffs.

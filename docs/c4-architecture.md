@@ -1,4 +1,4 @@
-# C4 Architecture — Practicum
+# C4 Architecture — LISA
 
 C4 views of the system: context, containers, and components. Code-level detail
 lives in the linked module docs; this file is the map.
@@ -11,7 +11,7 @@ Related: [architecture.md](architecture.md) ·
 
 ## Level 1 — System Context
 
-Practicum is a control plane that sits between three kinds of actors: the
+LISA is a control plane that sits between three kinds of actors: the
 engineer operating it, the agents/models attempting tasks, and the independent
 tools that decide correctness. It never mutates production systems.
 
@@ -21,14 +21,14 @@ flowchart TB
     agent["External coding agents<br/>Claude Code · Codex · custom CLI"]
     endpoint["OpenAI-compatible endpoints<br/>vLLM · SGLang · cloud APIs"]
     gpu["GPU training infrastructure<br/>RunPod pod · TRL/PEFT"]
-    practicum["<b>Practicum</b><br/>control plane: tasks, isolation,<br/>oracles, evidence, post-training loop"]
+    lisa["<b>LISA</b><br/>control plane: tasks, isolation,<br/>oracles, evidence, post-training loop"]
 
-    eng -->|runs CLI, reads evidence bundles| practicum
-    practicum -->|solver-role tasks in isolated copies| agent
-    practicum -->|chat completions / eval traffic| endpoint
-    practicum -->|verified datasets, training configs| gpu
+    eng -->|runs CLI, reads evidence bundles| lisa
+    lisa -->|solver-role tasks in isolated copies| agent
+    lisa -->|chat completions / eval traffic| endpoint
+    lisa -->|verified datasets, training configs| gpu
     gpu -->|checkpoints| endpoint
-    endpoint -->|serves fine-tuned checkpoints| practicum
+    endpoint -->|serves fine-tuned checkpoints| lisa
 ```
 
 Key context-level rules:
@@ -44,14 +44,14 @@ Key context-level rules:
 ```mermaid
 flowchart TB
     subgraph host["Engineer's machine / CI"]
-        cli["<b>CLI</b><br/>practicum run · replay · loop<br/>src/practicum/cli.py"]
+        cli["<b>CLI</b><br/>lisa run · replay · loop<br/>src/lisa/cli.py"]
         packs["<b>Domain packs</b><br/>tasks, fixtures, oracle wiring<br/>fixtures/"]
-        runner["<b>Runner core</b><br/>bounded solver/verifier loop,<br/>transactional patch apply<br/>src/practicum/"]
-        adapters["<b>Agent adapters</b><br/>mock · openai-compatible ·<br/>claude-code · codex · external<br/>src/practicum/providers/"]
-        oracles["<b>Verifier layer</b><br/>independent domain oracles<br/>src/practicum/verifiers/"]
-        store[("<b>Evidence store</b><br/>hashed, replayable bundles<br/>.practicum/")]
-        spine["<b>Loop spine</b><br/>failure taxonomy → datasets →<br/>promotion gates<br/>src/practicum/loop/"]
-        backends["<b>Backend adapters</b><br/>eval_openai · vllm_serving ·<br/>subprocess_training<br/>src/practicum/loop/backends/"]
+        runner["<b>Runner core</b><br/>bounded solver/verifier loop,<br/>transactional patch apply<br/>src/lisa/"]
+        adapters["<b>Agent adapters</b><br/>mock · openai-compatible ·<br/>claude-code · codex · external<br/>src/lisa/providers/"]
+        oracles["<b>Verifier layer</b><br/>independent domain oracles<br/>src/lisa/verifiers/"]
+        store[("<b>Evidence store</b><br/>hashed, replayable bundles<br/>.lisa/")]
+        spine["<b>Loop spine</b><br/>failure taxonomy → datasets →<br/>promotion gates<br/>src/lisa/loop/"]
+        backends["<b>Backend adapters</b><br/>eval_openai · vllm_serving ·<br/>subprocess_training<br/>src/lisa/loop/backends/"]
     end
 
     cli --> runner

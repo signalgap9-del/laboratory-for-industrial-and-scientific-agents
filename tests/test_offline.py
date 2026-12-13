@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from practicum.models import Status
-from practicum.runner import run_task
+from lisa.models import Status
+from lisa.runner import run_task
 
 
 def test_mock_path_needs_no_api_key_or_network(fixture_suite: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

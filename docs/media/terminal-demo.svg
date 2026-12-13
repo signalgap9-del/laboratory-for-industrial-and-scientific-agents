@@ -6,27 +6,27 @@
 <circle cx="62" cy="17.5" r="6" fill="#28c840"/>
 <text x="460.0" y="22.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#9198a1" text-anchor="middle" font-weight="normal">offline run — no API keys, no network</text>
 <text x="18.0" y="54.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">$ </text>
-<text x="33.0" y="54.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">practicum demo</text>
-<text x="18.0" y="73.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">practicum demo: </text>
+<text x="33.0" y="54.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">lisa demo</text>
+<text x="18.0" y="73.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">lisa demo: </text>
 <text x="138.4" y="73.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">status=solved</text>
 <text x="18.0" y="93.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">task=dockerfile-latest-no-user iterations=1</text>
-<text x="18.0" y="112.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">evidence=.practicum/demo/dockerfile-latest-no-user-…/evidence.json</text>
+<text x="18.0" y="112.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">evidence=.lisa/demo/dockerfile-latest-no-user-…/evidence.json</text>
 <text x="18.0" y="132.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">The deterministic mock proposed a patch; the independent verifier decided the result.</text>
 <text x="18.0" y="171.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">$ </text>
-<text x="33.0" y="171.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">practicum run --suite fixtures/infra-config --out .practicum/check</text>
-<text x="18.0" y="190.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">practicum suite: </text>
+<text x="33.0" y="171.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">lisa run --suite fixtures/infra-config --out .lisa/check</text>
+<text x="18.0" y="190.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">lisa suite: </text>
 <text x="145.9" y="190.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">tasks=8 solved=8</text>
-<text x="18.0" y="210.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">summary=.practicum/check/suite-summary.json</text>
+<text x="18.0" y="210.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">summary=.lisa/check/suite-summary.json</text>
 <text x="18.0" y="249.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">$ </text>
-<text x="33.0" y="249.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">practicum oracle --suite fixtures/infra-config --out docs/oracle.md</text>
-<text x="18.0" y="268.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">practicum oracle: </text>
+<text x="33.0" y="249.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">lisa oracle --suite fixtures/infra-config --out docs/oracle.md</text>
+<text x="18.0" y="268.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">lisa oracle: </text>
 <text x="153.4" y="268.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">passed=true </text>
 <text x="243.8" y="268.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">tasks=8</text>
 <text x="18.0" y="288.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">numeric_checks=2 replay_failures=0</text>
 <text x="18.0" y="307.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">page=docs/oracle.md</text>
 <text x="18.0" y="346.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">$ </text>
-<text x="33.0" y="346.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">practicum replay --bundle .practicum/check/…/evidence.json</text>
-<text x="18.0" y="366.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">practicum replay: </text>
+<text x="33.0" y="346.5" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#e6edf3">lisa replay --bundle .lisa/check/…/evidence.json</text>
+<text x="18.0" y="366.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">lisa replay: </text>
 <text x="153.4" y="366.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#3fb950">passed=true</text>
 <text x="236.2" y="366.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#9198a1">  — re-verified with no provider, no API key, no network</text>
 </svg>

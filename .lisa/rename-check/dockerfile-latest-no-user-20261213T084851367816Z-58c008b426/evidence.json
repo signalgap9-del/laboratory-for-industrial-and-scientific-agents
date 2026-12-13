@@ -1,0 +1,457 @@
+{
+  "artifacts": [
+    {
+      "path": "artifacts/final/Dockerfile",
+      "sha256": "dce0c41910e046fbbd10a7debde0ecf018eec43f537e5d64935f161b0744994f",
+      "size_bytes": 208
+    },
+    {
+      "path": "artifacts/input/Dockerfile",
+      "sha256": "97c71c6a1c551c1791f3e3230d646f4ce03915ffc92edb322debb002646a6dc7",
+      "size_bytes": 184
+    },
+    {
+      "path": "artifacts/iterations/001.patch",
+      "sha256": "22ec805940b0f1717b6bb0f3388100861ec58c3f176bbbe4038237a958160a77",
+      "size_bytes": 458
+    }
+  ],
+  "bundle_id": "dockerfile-latest-no-user-20261213T084851367816Z-58c008b426",
+  "cost": {
+    "currency": "USD",
+    "input_tokens": null,
+    "model": "placeholder/v1",
+    "note": "v0.1 records provider-reported cost when available and otherwise leaves cost null; no vendor pricing is estimated",
+    "output_tokens": null,
+    "pricing_version": null,
+    "provider": "mock-rulebased/v0.1",
+    "total_usd": 0.0
+  },
+  "created_at": "2026-12-13T08:48:51.403Z",
+  "environment": {
+    "lisa_version": "0.1.0",
+    "os_name": "nt",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "python_implementation": "CPython",
+    "python_version": "3.13.15"
+  },
+  "input": {
+    "manifest": [
+      {
+        "path": "Dockerfile",
+        "sha256": "97c71c6a1c551c1791f3e3230d646f4ce03915ffc92edb322debb002646a6dc7",
+        "size_bytes": 184
+      }
+    ],
+    "sha256": "58c008b42656fe5c7a145d60434921e3e596275fee1cf2aac405c6ce4b213f94",
+    "source_sha256_after": "58c008b42656fe5c7a145d60434921e3e596275fee1cf2aac405c6ce4b213f94",
+    "source_unchanged": true
+  },
+  "iterations": [
+    {
+      "apply_error": null,
+      "apply_status": "applied",
+      "changed_files": [
+        "Dockerfile"
+      ],
+      "duration_ms": 10.721,
+      "iteration": 1,
+      "patch_artifact": "artifacts/iterations/001.patch",
+      "patch_sha256": "22ec805940b0f1717b6bb0f3388100861ec58c3f176bbbe4038237a958160a77",
+      "patch_unified_diff": "--- a/Dockerfile\n+++ b/Dockerfile\n@@ -1,7 +1,9 @@\n-FROM python:latest\n-WORKDIR /app\n-RUN useradd --system --create-home app\n-COPY requirements.txt .\n-RUN pip install --no-cache-dir -r requirements.txt\n-COPY app.py .\n-CMD [\"python\",\"app.py\"]\n+FROM python:3.12-slim\n+WORKDIR /app\n+RUN useradd --system --create-home app\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+COPY app.py .\n+EXPOSE 8080\n+USER app\n+CMD [\"python\",\"app.py\"]\n",
+      "proposal": {
+        "cost_usd": 0.0,
+        "metadata": {
+          "cost_model": "zero-cost local placeholder; not provider pricing",
+          "deterministic": true,
+          "offline": true,
+          "repair_actions": [
+            "pin base image",
+            "add EXPOSE port",
+            "add non-root USER"
+          ],
+          "uses_verifier_expectations": false
+        },
+        "model": null,
+        "provider": "mock-rulebased/v0.1",
+        "rationale": "deterministic offline repair rules: pin base image, add EXPOSE port, add non-root USER"
+      },
+      "proposal_error": null,
+      "verification": {
+        "checks": [
+          {
+            "evidence": {
+              "file": "Dockerfile"
+            },
+            "id": "input.file_exists.Dockerfile",
+            "message": "declared input file Dockerfile is present",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "error": null,
+              "file": "Dockerfile"
+            },
+            "id": "input.utf8.Dockerfile",
+            "message": "Dockerfile is valid UTF-8",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "errors": [],
+              "file": "Dockerfile"
+            },
+            "id": "structure.dockerfile.parse",
+            "message": "Dockerfile instructions parsed",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "file": "Dockerfile"
+            },
+            "id": "structure.dockerfile.first_instruction_from",
+            "message": "first instruction is FROM",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "file": "Dockerfile"
+            },
+            "id": "structure.dockerfile.execution_instruction",
+            "message": "CMD or ENTRYPOINT is present",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "file": "Dockerfile",
+              "lines": []
+            },
+            "id": "lint.dockerfile.no_latest_base_image",
+            "message": "no base image uses implicit or explicit latest",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "file": "Dockerfile",
+              "lines": []
+            },
+            "id": "lint.dockerfile.no_add_instruction",
+            "message": "ADD is not used",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "file": "Dockerfile",
+              "user": "app"
+            },
+            "id": "lint.dockerfile.nonroot_user",
+            "message": "final USER is a named non-root user",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "argument_pattern": "python:3\\.12-slim",
+              "instruction": "FROM",
+              "matches": [
+                "FROM python:3.12-slim"
+              ]
+            },
+            "id": "docker.base-image-pinned",
+            "message": "FROM instruction requirement satisfied",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "argument_pattern": "8080",
+              "instruction": "EXPOSE",
+              "matches": [
+                "EXPOSE 8080"
+              ]
+            },
+            "id": "docker.port-exposed",
+            "message": "EXPOSE instruction requirement satisfied",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "argument_pattern": "app",
+              "instruction": "USER",
+              "matches": [
+                "USER app"
+              ]
+            },
+            "id": "docker.user-is-app",
+            "message": "USER instruction requirement satisfied",
+            "passed": true,
+            "severity": "error"
+          },
+          {
+            "evidence": {
+              "argument_pattern": "\\[\"python\",\"app\\.py\"\\]",
+              "instruction": "CMD",
+              "matches": [
+                "CMD [\"python\",\"app.py\"]"
+              ]
+            },
+            "id": "docker.cmd-present",
+            "message": "CMD instruction requirement satisfied",
+            "passed": true,
+            "severity": "error"
+          }
+        ],
+        "completed": true,
+        "error": null,
+        "failed_checks": 0,
+        "passed": true,
+        "passed_checks": 12,
+        "required_checks": 12,
+        "score": 1.0,
+        "verifier": "infra-config-verifier/v0.1"
+      }
+    }
+  ],
+  "outcome": {
+    "changed_files": [
+      "Dockerfile"
+    ],
+    "final_fileset_sha256": "f955f7b0215f68ab3e08cf28fbc31140621d152c61673473e292322d8be9f56f",
+    "iterations_used": 1,
+    "reason": "all applicable verifier checks passed",
+    "status": "solved"
+  },
+  "replay": {
+    "command": "lisa replay <this-bundle-directory>",
+    "embedded_task_spec": true,
+    "final_artifact_root": "artifacts/final",
+    "input_artifact_root": "artifacts/input"
+  },
+  "schema_version": "lisa.evidence/v1alpha1",
+  "solver": {
+    "boundary": "patch generation plus offline validation only; no production mutation or network access is performed by the local mock runtime",
+    "iterations_used": 1,
+    "max_iterations": 2,
+    "provider": "mock-rulebased/v0.1",
+    "provider_received_verifier_expectations": false
+  },
+  "task": {
+    "id": "dockerfile-latest-no-user",
+    "kind": "dockerfile",
+    "spec": {
+      "explanation": "The image used an unpinned `latest` tag and continued running as root. The repair intent is deterministic dependency selection plus explicit runtime privilege reduction. The independent verifier checks both the desired instructions and baseline Dockerfile shape/lint rules; it does not trust the solver rationale.\n",
+      "goal": {
+        "desired": {
+          "base_image": "python:3.12-slim",
+          "port": 8080,
+          "user": "app"
+        },
+        "summary": "Produce a reproducible service image that uses the requested pinned base, documents the application port, and runs as the application user."
+      },
+      "id": "dockerfile-latest-no-user",
+      "input": {
+        "directory": "input",
+        "files": [
+          "Dockerfile"
+        ]
+      },
+      "kind": "dockerfile",
+      "metadata": {
+        "difficulty": "small",
+        "pack": "infra-config"
+      },
+      "schema_version": "lisa.task/v1alpha1",
+      "solver": {
+        "max_iterations": 2
+      },
+      "summary": "Repair a small application Dockerfile that uses python:latest, exposes no application port, and never drops privileges.",
+      "title": "Pin the Python base image and run as a non-root user",
+      "verify": {
+        "expectations": [
+          {
+            "argument_pattern": "python:3\\.12-slim",
+            "id": "docker.base-image-pinned",
+            "instruction": "FROM",
+            "type": "docker_instruction_present"
+          },
+          {
+            "argument_pattern": "8080",
+            "id": "docker.port-exposed",
+            "instruction": "EXPOSE",
+            "type": "docker_instruction_present"
+          },
+          {
+            "argument_pattern": "app",
+            "id": "docker.user-is-app",
+            "instruction": "USER",
+            "type": "docker_instruction_present"
+          },
+          {
+            "argument_pattern": "\\[\"python\",\"app\\.py\"\\]",
+            "id": "docker.cmd-present",
+            "instruction": "CMD",
+            "type": "docker_instruction_present"
+          }
+        ]
+      }
+    },
+    "summary": "Repair a small application Dockerfile that uses python:latest, exposes no application port, and never drops privileges.",
+    "title": "Pin the Python base image and run as a non-root user"
+  },
+  "timing": {
+    "ended_at": "2026-12-13T08:48:51.403Z",
+    "note": "wall-clock orchestration timing for diagnosis only; not a solver quality metric",
+    "started_at": "2026-12-13T08:48:51.392Z",
+    "total_duration_ms": 10.744
+  },
+  "verification": {
+    "checks": [
+      {
+        "evidence": {
+          "file": "Dockerfile"
+        },
+        "id": "input.file_exists.Dockerfile",
+        "message": "declared input file Dockerfile is present",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "error": null,
+          "file": "Dockerfile"
+        },
+        "id": "input.utf8.Dockerfile",
+        "message": "Dockerfile is valid UTF-8",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "errors": [],
+          "file": "Dockerfile"
+        },
+        "id": "structure.dockerfile.parse",
+        "message": "Dockerfile instructions parsed",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "file": "Dockerfile"
+        },
+        "id": "structure.dockerfile.first_instruction_from",
+        "message": "first instruction is FROM",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "file": "Dockerfile"
+        },
+        "id": "structure.dockerfile.execution_instruction",
+        "message": "CMD or ENTRYPOINT is present",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "file": "Dockerfile",
+          "lines": []
+        },
+        "id": "lint.dockerfile.no_latest_base_image",
+        "message": "no base image uses implicit or explicit latest",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "file": "Dockerfile",
+          "lines": []
+        },
+        "id": "lint.dockerfile.no_add_instruction",
+        "message": "ADD is not used",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "file": "Dockerfile",
+          "user": "app"
+        },
+        "id": "lint.dockerfile.nonroot_user",
+        "message": "final USER is a named non-root user",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "argument_pattern": "python:3\\.12-slim",
+          "instruction": "FROM",
+          "matches": [
+            "FROM python:3.12-slim"
+          ]
+        },
+        "id": "docker.base-image-pinned",
+        "message": "FROM instruction requirement satisfied",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "argument_pattern": "8080",
+          "instruction": "EXPOSE",
+          "matches": [
+            "EXPOSE 8080"
+          ]
+        },
+        "id": "docker.port-exposed",
+        "message": "EXPOSE instruction requirement satisfied",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "argument_pattern": "app",
+          "instruction": "USER",
+          "matches": [
+            "USER app"
+          ]
+        },
+        "id": "docker.user-is-app",
+        "message": "USER instruction requirement satisfied",
+        "passed": true,
+        "severity": "error"
+      },
+      {
+        "evidence": {
+          "argument_pattern": "\\[\"python\",\"app\\.py\"\\]",
+          "instruction": "CMD",
+          "matches": [
+            "CMD [\"python\",\"app.py\"]"
+          ]
+        },
+        "id": "docker.cmd-present",
+        "message": "CMD instruction requirement satisfied",
+        "passed": true,
+        "severity": "error"
+      }
+    ],
+    "completed": true,
+    "error": null,
+    "failed_checks": 0,
+    "passed": true,
+    "passed_checks": 12,
+    "required_checks": 12,
+    "score": 1.0,
+    "verifier": "infra-config-verifier/v0.1"
+  }
+}

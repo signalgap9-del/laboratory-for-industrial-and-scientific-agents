@@ -8,7 +8,7 @@ decisions, not a pin file.
 ## The one-paragraph answer
 
 Train with **TRL + PEFT** (LoRA), serve with **vLLM**, evaluate through
-**Practicum's own runner** against an OpenAI-compatible endpoint, distribute
+**LISA's own runner** against an OpenAI-compatible endpoint, distribute
 datasets/checkpoints with **HuggingFace Hub** (digest-pinned), and let the
 loop evidence chain — not experiment trackers — be the provenance layer.
 

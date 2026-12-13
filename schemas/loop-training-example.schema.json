@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/loop-training-example.schema.json",
+  "$id": "https://lisa.dev/schemas/loop-training-example.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
@@ -31,7 +31,7 @@
       ]
     },
     "schema_version": {
-      "const": "practicum.loop-training-example/v1alpha1"
+      "const": "lisa.loop-training-example/v1alpha1"
     },
     "source_trace_digests": {
       "items": {

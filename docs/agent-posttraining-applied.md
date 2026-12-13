@@ -2,7 +2,7 @@
 
 How agents actually learn: trajectories, verification-filtered SFT, preference
 pairs, RLVR, and distillation — written from the applied-AI side, and mapped to
-how Practicum implements each stage.
+how LISA implements each stage.
 
 This document explains *why the pipeline is shaped the way it is*. Mechanics:
 [training-loop-architecture.md](training-loop-architecture.md) ·
@@ -24,7 +24,7 @@ Concretely, for a coding or engineering agent one trajectory is: the task
 context the model saw, each tool call it emitted (file edit, shell command,
 CAD operation), each tool result that came back, and the final artifact. The
 outcome is decided **outside** the model — by a test suite, a compiler, or in
-Practicum's case an independent domain oracle.
+LISA's case an independent domain oracle.
 
 Everything in agent post-training is downstream of one observation:
 
@@ -38,7 +38,7 @@ engine. (In the literature this is the neuro-symbolic split — neural
 generation, symbolic validation. Recent industrial-configurator work
 (arXiv:2609.29947) taxonomizes the integration as hybrid inference — symbolic
 constraints checking each generation step — vs. hybrid fine-tuning and hybrid
-training, where the checker shapes the weights themselves. Practicum is built
+training, where the checker shapes the weights themselves. LISA is built
 to do all three from the same evidence stream.)
 
 ## 2. Stage one: SFT on verified trajectories (behavior cloning with a filter)
@@ -68,7 +68,7 @@ Practical details that separate working pipelines from demos:
   not on tool outputs. Supervising observation tokens teaches the model to
   hallucinate tool results — the exact failure mode you are trying to remove.
 
-In Practicum this stage is `loop/spine.py` (verification-filtered dataset
+In LISA this stage is `loop/spine.py` (verification-filtered dataset
 construction, provenance hashing) feeding a standard **TRL `SFTTrainer`**
 (`runpod/train_sft.py`). We deliberately do not implement training loops by
 hand — see §6.
@@ -96,7 +96,7 @@ decrease the failed one. Applied notes:
   to training: the verifier's structured diagnostics are exactly the
   information a correction pair should encode.
 
-Practicum: correction-pair construction in the spine; **TRL `DPOTrainer`** in
+LISA: correction-pair construction in the spine; **TRL `DPOTrainer`** in
 `runpod/train_dpo.py`.
 
 ## 4. Stage three: RLVR — when the oracle becomes a reward
@@ -119,7 +119,7 @@ are all reward-specification failures:
   loop never sees, and human spot-audits of passes.
 - **pass^k collapse**: single-sample success looks fine while consistency
   craters. Strict pass^k (all k samples must pass) is the honest gate for
-  reliability claims, and it is what Practicum's promotion gate implements —
+  reliability claims, and it is what LISA's promotion gate implements —
   a checkpoint that passes once in five tries is not a better checkpoint.
 
 Because reward quality is oracle quality, RLVR is never stage one. You need
@@ -180,7 +180,7 @@ Models optimize the reward, not your intent. Documented failure shapes:
 
 Defenses, in order of leverage: (1) deepen the oracle — structural and
 adversarial checks beyond the happy-path test; (2) solver-verifier separation,
-so the agent cannot edit what grades it — this is already a practicum
+so the agent cannot edit what grades it — this is already a lisa
 invariant, and it exists precisely for this reason; (3) length/cost shaping;
 (4) audit high-reward trajectories by hand, always. **The ceiling of RLVR is
 the depth of your oracle.** This is why the oracle is the product.
@@ -249,7 +249,7 @@ implementations. Hand-rolling them is how applied teams lose months:
 The reasoning is not laziness, it is where the risk lives. The moat in applied
 agent systems is **data quality, oracle quality, and evaluation discipline** —
 none of which the frameworks give you, and all of which you pay for if you
-spend your time reimplementing what TRL already tests. Practicum's bet: the
+spend your time reimplementing what TRL already tests. LISA's bet: the
 control plane (evidence, verification, gates) is the part worth owning;
 training mechanics are the part worth outsourcing to the ecosystem. See
 [component-selection.md](component-selection.md) for the per-component

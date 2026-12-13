@@ -1,8 +1,8 @@
 # Architecture
 
-Practicum is open infrastructure for building, running, evaluating, and improving domain-specialized AI agents. The architectural goal is not to be another agent framework. It is to provide the executable environment, adapter, oracle, and evidence boundaries that specialized agents need when their output is real engineering work.
+LISA is open infrastructure for building, running, evaluating, and improving domain-specialized AI agents. The architectural goal is not to be another agent framework. It is to provide the executable environment, adapter, oracle, and evidence boundaries that specialized agents need when their output is real engineering work.
 
-Terminology note: in v0.1 the internal **solver role** means the agent or model attempting a task. Practicum itself is the control plane around that role.
+Terminology note: in v0.1 the internal **solver role** means the agent or model attempting a task. LISA itself is the control plane around that role.
 
 ## Framework boundaries
 

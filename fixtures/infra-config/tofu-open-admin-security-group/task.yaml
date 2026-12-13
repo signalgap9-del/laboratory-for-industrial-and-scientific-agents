@@ -1,4 +1,4 @@
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: tofu-open-admin-security-group
 kind: opentofu
 title: Restrict world-open SSH ingress to the approved admin CIDR

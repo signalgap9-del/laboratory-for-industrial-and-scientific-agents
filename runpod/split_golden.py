@@ -17,7 +17,7 @@ from pathlib import Path
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="deterministic train/golden split for a practicum suite")
+    parser = argparse.ArgumentParser(description="deterministic train/golden split for a lisa suite")
     parser.add_argument("--suite", required=True, type=Path)
     parser.add_argument("--golden-out", required=True, type=Path)
     parser.add_argument("--golden-count", type=int, required=True)
@@ -38,7 +38,7 @@ def main() -> int:
         shutil.copytree(task, args.golden_out / task.name)
 
     manifest = {
-        "schema_version": "practicum.golden-split/v1alpha1",
+        "schema_version": "lisa.golden-split/v1alpha1",
         "suite": str(args.suite),
         "golden_task_ids": [task.name for task in golden],
         "train_task_ids": [task.name for task in train],

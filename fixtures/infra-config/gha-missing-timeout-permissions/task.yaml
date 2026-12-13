@@ -1,4 +1,4 @@
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: gha-missing-timeout-permissions
 kind: github-actions
 title: Add least-privilege permissions and a job timeout

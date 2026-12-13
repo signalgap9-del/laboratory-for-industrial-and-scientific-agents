@@ -12,8 +12,8 @@ from pathlib import Path
 import jsonschema
 import pytest
 
-from practicum.hashing import sha256_file
-from practicum.loop import (
+from lisa.hashing import sha256_file
+from lisa.loop import (
     EvalReport,
     LoopContaminationError,
     MockEvalBackend,
@@ -23,9 +23,9 @@ from practicum.loop import (
     build_post_training_dataset,
     run_training_loop,
 )
-from practicum.models import PatchProposal
-from practicum.patch import make_file_update_patch
-from practicum.runner import run_task
+from lisa.models import PatchProposal
+from lisa.patch import make_file_update_patch
+from lisa.runner import run_task
 
 
 class TwoStageDockerProvider:
@@ -350,7 +350,7 @@ def test_mock_sandbox_is_deterministic_and_never_executes_the_command(tmp_path: 
 
 def test_loop_cli_end_to_end_mock_offline(fixture_suite: Path, tmp_path: Path, capsys) -> None:
     """The loop CLI runs the full offline control plane in one command."""
-    from practicum.cli import main
+    from lisa.cli import main
 
     evidence_path = _training_evidence(fixture_suite, tmp_path)
     golden_suite = _copy_golden_task(fixture_suite, tmp_path, "dockerfile-add-cmd-missing")
@@ -369,7 +369,7 @@ def test_loop_cli_end_to_end_mock_offline(fixture_suite: Path, tmp_path: Path, c
     )
     assert exit_code == 0
     envelope = json.loads(capsys.readouterr().out)
-    assert envelope["schema_version"] == "practicum.cli-result/v1alpha1"
+    assert envelope["schema_version"] == "lisa.cli-result/v1alpha1"
     assert envelope["ok"] is True
     assert envelope["result"]["decision"] == "promoted"
     assert envelope["result"]["backend_mode"] == "mock"
@@ -379,7 +379,7 @@ def test_loop_cli_end_to_end_mock_offline(fixture_suite: Path, tmp_path: Path, c
 
 
 def test_loop_cli_discard_decision_when_gate_fails(fixture_suite: Path, tmp_path: Path, capsys) -> None:
-    from practicum.cli import main
+    from lisa.cli import main
 
     evidence_path = _training_evidence(fixture_suite, tmp_path)
     golden_suite = _copy_golden_task(fixture_suite, tmp_path, "dockerfile-add-cmd-missing")

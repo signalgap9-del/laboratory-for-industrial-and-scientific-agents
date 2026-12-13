@@ -1,8 +1,8 @@
 # Ontology engineering foundations
 
-This document grounds Practicum's ontology work in the formal discipline behind it: knowledge representation and reasoning (KR), database theory, and operational ontology engineering. It exists because "ontology" is used loosely in industry to mean anything from a folder hierarchy to a knowledge graph, while the actual discipline is older, formal, and directly relevant to how agent environments, verifiers, and evidence are designed.
+This document grounds LISA's ontology work in the formal discipline behind it: knowledge representation and reasoning (KR), database theory, and operational ontology engineering. It exists because "ontology" is used loosely in industry to mean anything from a folder hierarchy to a knowledge graph, while the actual discipline is older, formal, and directly relevant to how agent environments, verifiers, and evidence are designed.
 
-This is a reference map, not a claim that Practicum implements these techniques today.
+This is a reference map, not a claim that LISA implements these techniques today.
 
 ## 1. What the discipline is
 
@@ -53,9 +53,9 @@ Palantir's published architecture is the industrial reference for ontology as an
 
 The structural point that most industry imitators miss: object types are nouns, but **action types are verbs**, and decision support requires both. A system that only integrates data into objects and links — however clean the graph — is a read model. Operational ontology additionally defines what transformations are admissible, under whose authority, with what validation, and with what write-back consequences.
 
-Mapping to Practicum concepts:
+Mapping to LISA concepts:
 
-| Operational ontology | Practicum |
+| Operational ontology | LISA |
 |---|---|
 | object types / properties / links | domain-pack fixture objects and relations |
 | action types with validation rules | solver action space; oracle-admissible operations |
@@ -65,7 +65,7 @@ Mapping to Practicum concepts:
 
 ## 5. Contested environments: defense data modeling as the extreme case
 
-Military intelligence fusion is the most demanding published use case for operational ontology, because it forces properties that benign enterprise settings can ignore. It is useful to Practicum not as a target domain but as a stress test of what evidence-aware ontology design means. References:
+Military intelligence fusion is the most demanding published use case for operational ontology, because it forces properties that benign enterprise settings can ignore. It is useful to LISA not as a target domain but as a stress test of what evidence-aware ontology design means. References:
 
 - **NATO STANAG 2511 / URREF** — [URREF reliability versus credibility in information fusion](https://doi.org/10.5281/zenodo.22660). Source reliability (A–F) and information credibility (1–6) are independent graded axes carried as metadata on every information item. The URREF ontology formalizes uncertainty representation for fusion systems.
 - **ONTO-CIF** — [Semantic Frameworks to Enhance Situation Awareness for Defence and Security Applications](https://hal.science/tel-03347626) (PhD thesis). A formal ontology built from NATO standardization documents, centered on the pentagram concepts Event, Place, Organization, Person, Equipment, with procedures for credibility assessment from correlation between information items.
@@ -75,7 +75,7 @@ The transferable lessons for any high-stakes domain, including scientific experi
 
 1. **Provenance and confidence are first-class schema properties**, not annotations added later. Every observation carries where it came from, when it was valid, and how much it can be trusted.
 2. **Missing data is informative** and must be representable as such, distinct from negative data.
-3. **Constraints must be machine-consumable artifacts** so that checking is automated, explainable, and traceable — the same requirement Practicum places on oracles and verifiers.
+3. **Constraints must be machine-consumable artifacts** so that checking is automated, explainable, and traceable — the same requirement LISA places on oracles and verifiers.
 4. **Edge reality defines the schema.** If the ontology is not designed around how data is actually produced at the edge (formats, rates, noise, intermittent connectivity), the schema is decoration.
 
 ## 6. Relationship to the scientific-industrial landscape
@@ -90,16 +90,16 @@ Theory aside, the dominant cost of operational ontology in practice is data engi
 
 ## 8. Reading guide and depth assessment
 
-Two different mathematical cores are involved in Practicum's overall direction, and they should not be conflated:
+Two different mathematical cores are involved in LISA's overall direction, and they should not be conflated:
 
 - **Ontology/KR side (this document)**: discrete mathematics and logic — first-order logic syntax and semantics (models, entailment, satisfiability), relational algebra and Datalog, complexity-theory literacy (data complexity, combined complexity, why DL-Lite is tractable and full OWL is not), graph theory. The existential-rules literature (references 1–4 in section 2) is readable with this base. The research frontier (proving new decidability or rewritability results) requires much more, but reading and applying the theory does not.
 - **Scientific-computing side (the landscape document)**: continuous and probabilistic mathematics — inverse problems, numerical optimization, PDE-constrained methods, Bayesian inference, Gaussian processes, uncertainty quantification. This is the KLA/ASML/Lam research core.
 
-Practicum's infrastructure position sits deliberately at the intersection: the control plane needs the logic/discrete core deeply, and the continuous/probabilistic core at literacy level sufficient to understand what simulators and verifiers compute. Domain-depth continuous mathematics is the domain expert's side of the interface; the control plane's job is to make their models, constraints, and evidence machine-checkable and replayable.
+LISA's infrastructure position sits deliberately at the intersection: the control plane needs the logic/discrete core deeply, and the continuous/probabilistic core at literacy level sufficient to understand what simulators and verifiers compute. Domain-depth continuous mathematics is the domain expert's side of the interface; the control plane's job is to make their models, constraints, and evidence machine-checkable and replayable.
 
 ## 9. Boundaries
 
 - Section numbering note: this document's section 7 was added after initial publication.
-- This document does not claim Practicum implements existential rules, OWL reasoning, bitemporal storage, or defense-grade provenance today. Current domain packs use far simpler object models.
+- This document does not claim LISA implements existential rules, OWL reasoning, bitemporal storage, or defense-grade provenance today. Current domain packs use far simpler object models.
 - The defense references are included as stress-test evidence for evidence-aware schema design, not as a target domain.
 - Palantir documentation describes a commercial system; references are architectural evidence, not endorsement, and no proprietary information is involved.

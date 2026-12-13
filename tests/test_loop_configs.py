@@ -18,7 +18,7 @@ def profile(request):
 
 
 def test_profiles_have_required_skeleton(profile):
-    assert profile["profile"] == "practicum.loop-config/v1alpha1"
+    assert profile["profile"] == "lisa.loop-config/v1alpha1"
     for key in ("name", "target", "training", "serving", "hardware", "contamination_guard"):
         assert key in profile, key
 

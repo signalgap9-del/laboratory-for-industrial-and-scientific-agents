@@ -10,13 +10,13 @@
   "serving": {
     "port": 8000,
     "startup_timeout_s": 1200,
-    "served_model_name": "practicum-candidate",
+    "served_model_name": "lisa-candidate",
     "speculative_decoding": {"method": "ngram", "num_speculative_tokens": 5, "prompt_lookup_max": 4, "prompt_lookup_min": 1},
     "max_model_len": 32768,
     "gpu_memory_utilization": 0.9
   },
   "eval": {
-    "model": "practicum-candidate",
+    "model": "lisa-candidate",
     "k": 1,
     "workdir": "/workspace/eval-runs"
   }

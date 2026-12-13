@@ -1,8 +1,8 @@
-# Practicum
+# LISA
 
-Positioning: Models propose. Tools decide. Practicum ships the patch and the evidence.
+Positioning: Models propose. Tools decide. LISA ships the patch and the evidence.
 
-Practicum is an alpha v0.1 offline-first solver-building harness for infrastructure configuration repair. It is not a production automation tool and not a benchmark leaderboard. The strict boundary is patch generation plus offline validation.
+LISA is an alpha v0.1 offline-first solver-building harness for infrastructure configuration repair. It is not a production automation tool and not a benchmark leaderboard. The strict boundary is patch generation plus offline validation.
 
 ## Core loop
 
@@ -13,18 +13,18 @@ Practicum is an alpha v0.1 offline-first solver-building harness for infrastruct
 5. Independent verifier checks structure and machine-readable expectations.
 6. Failed verification may feed bounded repair iterations.
 7. Runner writes portable evidence bundle and Markdown report.
-8. `practicum replay` re-verifies bundled final artifacts without provider/network/original fixture.
+8. `lisa replay` re-verifies bundled final artifacts without provider/network/original fixture.
 
 ## Important files
 
 - `README.md`: quickstart, architecture, statuses, limitations.
-- `src/practicum/runner.py`: orchestration and evidence production.
-- `src/practicum/patch.py`: conservative unified-diff parser/applier and path safety.
-- `src/practicum/providers/`: provider contract, deterministic mock, experimental OpenAI-compatible adapter.
-- `src/practicum/verifiers/`: independent validators for GitHub Actions, Dockerfile, Kubernetes, OpenTofu/Terraform subset.
+- `src/lisa/runner.py`: orchestration and evidence production.
+- `src/lisa/patch.py`: conservative unified-diff parser/applier and path safety.
+- `src/lisa/providers/`: provider contract, deterministic mock, experimental OpenAI-compatible adapter.
+- `src/lisa/verifiers/`: independent validators for GitHub Actions, Dockerfile, Kubernetes, OpenTofu/Terraform subset.
 - `fixtures/infra-config/`: eight small repair fixtures.
 - `docs/`: contract and maintainer documentation, including `docs/cross-agent-compatibility.md`.
-- `schemas/` and `src/practicum/schemas/`: mirrored versioned JSON Schema contracts.
+- `schemas/` and `src/lisa/schemas/`: mirrored versioned JSON Schema contracts.
 - `tests/`: unit, CLI, offline, replay, schema, public API, and isolation coverage.
 
 ## Status vocabulary
@@ -39,16 +39,16 @@ Practicum is an alpha v0.1 offline-first solver-building harness for infrastruct
 
 ```bash
 python -m pytest
-practicum demo
-practicum validate --task fixtures/infra-config/dockerfile-latest-no-user --format json
-practicum inspect --task fixtures/infra-config/dockerfile-latest-no-user --role solver --format json
-practicum verify --task fixtures/infra-config/dockerfile-latest-no-user --workspace <copied-workspace> --format json
-practicum schema list --format json
-practicum run --task fixtures/infra-config/dockerfile-latest-no-user
-practicum run --suite fixtures/infra-config
-practicum replay <evidence-bundle>
+lisa demo
+lisa validate --task fixtures/infra-config/dockerfile-latest-no-user --format json
+lisa inspect --task fixtures/infra-config/dockerfile-latest-no-user --role solver --format json
+lisa verify --task fixtures/infra-config/dockerfile-latest-no-user --workspace <copied-workspace> --format json
+lisa schema list --format json
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user
+lisa run --suite fixtures/infra-config
+lisa replay <evidence-bundle>
 ```
 
-For `--format json`, stdout is exactly one `practicum.cli-result/v1alpha1` object. Exit `0` means the correctness contract succeeded, `1` means it ran but did not pass, and `2` means invalid input or operational failure.
+For `--format json`, stdout is exactly one `lisa.cli-result/v1alpha1` object. Exit `0` means the correctness contract succeeded, `1` means it ran but did not pass, and `2` means invalid input or operational failure.
 
 No API key, network, cloud, cluster, or CI access is required for mock/demo/tests/replay.

@@ -5,16 +5,16 @@ from pathlib import Path
 
 import pytest
 
-from practicum.errors import ProviderError
-from practicum.evidence import check_artifact_integrity
-from practicum.models import (
+from lisa.errors import ProviderError
+from lisa.evidence import check_artifact_integrity
+from lisa.models import (
     CheckResult,
     PatchProposal,
     Status,
     VerificationResult,
 )
-from practicum.patch import make_file_update_patch
-from practicum.runner import run_task, status_for_verification
+from lisa.patch import make_file_update_patch
+from lisa.runner import run_task, status_for_verification
 
 
 def _verification(passes: list[bool], *, completed: bool = True) -> VerificationResult:
@@ -50,7 +50,7 @@ def test_mock_run_solves_and_preserves_original_fixture(fixture_suite: Path, tmp
     assert output.report_path.is_file()
 
     evidence = json.loads(output.evidence_path.read_text(encoding="utf-8"))
-    assert evidence["schema_version"] == "practicum.evidence/v1alpha1"
+    assert evidence["schema_version"] == "lisa.evidence/v1alpha1"
     assert evidence["input"]["source_unchanged"] is True
     assert evidence["solver"]["provider_received_verifier_expectations"] is False
     assert evidence["outcome"]["status"] == "solved"

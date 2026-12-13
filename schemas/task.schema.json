@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/task.schema.json",
+  "$id": "https://lisa.dev/schemas/task.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
@@ -31,7 +31,7 @@
       "type": "object"
     },
     "schema_version": {
-      "const": "practicum.task/v1alpha1"
+      "const": "lisa.task/v1alpha1"
     },
     "solver": {
       "type": "object"
@@ -58,6 +58,6 @@
     "goal",
     "verify"
   ],
-  "title": "Practicum task fixture",
+  "title": "LISA task fixture",
   "type": "object"
 }

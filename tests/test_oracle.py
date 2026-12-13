@@ -6,7 +6,7 @@ from pathlib import Path
 
 import jsonschema
 
-from practicum.oracle import generate_oracle_page
+from lisa.oracle import generate_oracle_page
 
 
 def _single_task_suite(fixture_suite: Path, tmp_path: Path) -> Path:

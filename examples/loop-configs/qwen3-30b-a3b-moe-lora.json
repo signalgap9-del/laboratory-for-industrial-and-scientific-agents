@@ -1,5 +1,5 @@
 {
-  "profile": "practicum.loop-config/v1alpha1",
+  "profile": "lisa.loop-config/v1alpha1",
   "name": "qwen3-30b-a3b-moe-lora-runpod",
   "target": "Slice 2 Track B: MoE solver specialist for infra-config patch generation",
   "training": {

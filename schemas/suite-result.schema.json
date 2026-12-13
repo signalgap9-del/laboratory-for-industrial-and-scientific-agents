@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/suite-result.schema.json",
+  "$id": "https://lisa.dev/schemas/suite-result.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -16,7 +16,7 @@
       "type": "array"
     },
     "schema_version": {
-      "const": "practicum.suite-result/v1alpha1"
+      "const": "lisa.suite-result/v1alpha1"
     },
     "status_counts": {
       "additionalProperties": {

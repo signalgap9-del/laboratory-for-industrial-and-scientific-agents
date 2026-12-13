@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/loop-evidence.schema.json",
+  "$id": "https://lisa.dev/schemas/loop-evidence.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
@@ -102,7 +102,7 @@
       "type": "array"
     },
     "schema_version": {
-      "const": "practicum.loop-evidence/v1alpha1"
+      "const": "lisa.loop-evidence/v1alpha1"
     },
     "serving": {
       "type": "object"

@@ -10,20 +10,20 @@ From a clean checkout:
 python -m venv .venv
 # activate the environment for your shell
 python -m pip install -e .[dev]
-python -m compileall -q src/practicum
+python -m compileall -q src/lisa
 python -m pytest
 ruff check --no-cache src tests
-practicum demo --out .practicum/maintainer-demo
-practicum run --suite fixtures/infra-config --out .practicum/maintainer-suite
+lisa demo --out .lisa/maintainer-demo
+lisa run --suite fixtures/infra-config --out .lisa/maintainer-suite
 ```
 
 Then replay at least one generated bundle:
 
 ```bash
-practicum replay .practicum/maintainer-suite/bundles/<bundle-name>
+lisa replay .lisa/maintainer-suite/bundles/<bundle-name>
 ```
 
-Do not commit `.practicum/`, virtual environments, build output, or test caches.
+Do not commit `.lisa/`, virtual environments, build output, or test caches.
 
 ## Review priorities
 
@@ -82,8 +82,8 @@ The first public release is not ready until all items below are complete:
 - [ ] code-of-conduct reporting channel exists and `CODE_OF_CONDUCT.md` is updated;
 - [ ] CI workflow runs successfully on the hosted repository;
 - [ ] full test suite passes on at least one clean hosted runner;
-- [ ] `practicum demo`, suite run, and replay pass from an editable install;
-- [ ] no generated `.practicum/` artifacts are packaged or committed;
+- [ ] `lisa demo`, suite run, and replay pass from an editable install;
+- [ ] no generated `.lisa/` artifacts are packaged or committed;
 - [ ] license, citation, changelog, roadmap, governance, and security files are reviewed;
 - [ ] unsupported claims and placeholder URLs are removed;
 - [ ] tag and release notes accurately describe alpha limitations.

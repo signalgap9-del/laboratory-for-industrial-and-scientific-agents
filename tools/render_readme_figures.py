@@ -231,23 +231,23 @@ def render_terminal() -> str:
 
     # Real captured output (deterministic offline run, paths shortened).
     lines: list[list[tuple[str, str]]] = [
-        [("$ ", TERM_GREEN), ("practicum demo", TERM_FG)],
-        [("practicum demo: ", TERM_DIM), ("status=solved", TERM_GREEN)],
+        [("$ ", TERM_GREEN), ("lisa demo", TERM_FG)],
+        [("lisa demo: ", TERM_DIM), ("status=solved", TERM_GREEN)],
         [("task=dockerfile-latest-no-user iterations=1", TERM_DIM)],
-        [("evidence=.practicum/demo/dockerfile-latest-no-user-…/evidence.json", TERM_DIM)],
+        [("evidence=.lisa/demo/dockerfile-latest-no-user-…/evidence.json", TERM_DIM)],
         [("The deterministic mock proposed a patch; the independent verifier decided the result.", TERM_FG)],
         [],
-        [("$ ", TERM_GREEN), ("practicum run --suite fixtures/infra-config --out .practicum/check", TERM_FG)],
-        [("practicum suite: ", TERM_DIM), ("tasks=8 solved=8", TERM_GREEN)],
-        [("summary=.practicum/check/suite-summary.json", TERM_DIM)],
+        [("$ ", TERM_GREEN), ("lisa run --suite fixtures/infra-config --out .lisa/check", TERM_FG)],
+        [("lisa suite: ", TERM_DIM), ("tasks=8 solved=8", TERM_GREEN)],
+        [("summary=.lisa/check/suite-summary.json", TERM_DIM)],
         [],
-        [("$ ", TERM_GREEN), ("practicum oracle --suite fixtures/infra-config --out docs/oracle.md", TERM_FG)],
-        [("practicum oracle: ", TERM_DIM), ("passed=true ", TERM_GREEN), ("tasks=8", TERM_DIM)],
+        [("$ ", TERM_GREEN), ("lisa oracle --suite fixtures/infra-config --out docs/oracle.md", TERM_FG)],
+        [("lisa oracle: ", TERM_DIM), ("passed=true ", TERM_GREEN), ("tasks=8", TERM_DIM)],
         [("numeric_checks=2 replay_failures=0", TERM_GREEN)],
         [("page=docs/oracle.md", TERM_DIM)],
         [],
-        [("$ ", TERM_GREEN), ("practicum replay --bundle .practicum/check/…/evidence.json", TERM_FG)],
-        [("practicum replay: ", TERM_DIM), ("passed=true", TERM_GREEN),
+        [("$ ", TERM_GREEN), ("lisa replay --bundle .lisa/check/…/evidence.json", TERM_FG)],
+        [("lisa replay: ", TERM_DIM), ("passed=true", TERM_GREEN),
          ("  — re-verified with no provider, no API key, no network", TERM_DIM)],
     ]
 
@@ -358,7 +358,7 @@ def render_ecosystem_tree() -> str:
     """Color-coded integration tree: how agents, models, oracles, and the
     post-training loop compose around the control plane."""
     rows = [
-        ("practicum control plane", INK, "700", 0),
+        ("lisa control plane", INK, "700", 0),
         ("├─ solvers — bring your own agent", BLUE, "700", 0),
         ("│  ├─ Claude Code · Codex CLI · OpenHands SDK · deepagents-style runtimes", INK, "normal", 0),
         ("│  │     managed adapters: workspace-scoped execution, budget caps, diff conversion", MUTED, "normal", 0),

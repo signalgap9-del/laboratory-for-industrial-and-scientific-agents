@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "practicum"
+name = "lisa"
 version = "0.1.0"
 description = "Offline-first control plane for building and verifying domain-specialized AI agents with independent oracles and replayable evidence"
 readme = "README.md"
@@ -11,7 +11,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [
-  { name = "Practicum Maintainers" },
+  { name = "LISA Maintainers" },
 ]
 keywords = ["ai-agents", "domain-specific", "infrastructure", "verification", "evidence", "offline"]
 classifiers = [
@@ -40,13 +40,13 @@ dev = [
 ]
 
 [project.scripts]
-practicum = "practicum.cli:main"
+lisa = "lisa.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-practicum = [
+lisa = [
   "py.typed",
   "demo_fixture/task.yaml",
   "demo_fixture/explanation.md",

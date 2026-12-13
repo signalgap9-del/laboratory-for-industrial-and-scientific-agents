@@ -1,4 +1,4 @@
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: k8s-deployment-security-resources
 kind: kubernetes
 title: Pin the image and add container security and resource constraints

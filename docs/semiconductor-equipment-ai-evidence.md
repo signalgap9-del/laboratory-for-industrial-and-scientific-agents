@@ -74,7 +74,7 @@ Wet-cleaning patents show what process knowledge looks like when written down fo
 
 Consequence for schema design: a process recipe in this domain is not a flat parameter list. It is a **time-indexed sequence of parameter windows, conditional on measured physical state, with regime constraints** (which physical regime the operation must stay inside). The equipment ontology's recipe object must represent sequences, windows, conditions, and regime boundaries - flat key-value recipes lose exactly the content that constitutes the process knowledge.
 
-## 9. Consequences for the Practicum equipment direction
+## 9. Consequences for the LISA equipment direction
 
 1. **The two-model separation is a design invariant**: prediction/estimation models (FDC, VM) and control models (R2R, scheduling) are separate artifacts with explicit interaction rules — fault-corrupted data must never enter control feedback, and control actions must be gated on model health. This belongs in any equipment domain pack's constraint schema.
 2. **Wet-process cleaning is the validated first virtual-process domain**: published DOE factor structure, an inherent multi-objective tradeoff (PRE vs damage vs etch), measurable physics proxies, and direct relevance to mid-tier Korean equipment makers.
@@ -96,4 +96,4 @@ The inverse-problems literature where ASML-ecosystem research lives, now mapped 
 
 - Patents describe claimed architecture, not necessarily shipped systems; they are evidence of production design intent and constraints, weighted accordingly.
 - Patent claims predate current ML practice in some cases (2008-era); the architectural lessons persist because they are structural, not algorithmic.
-- No claim that Practicum implements any of these systems. The wet-process and simulator items are research directions with verified evidence, not commitments with dates.
+- No claim that LISA implements any of these systems. The wet-process and simulator items are research directions with verified evidence, not commitments with dates.

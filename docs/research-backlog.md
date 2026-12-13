@@ -54,7 +54,7 @@ Coverage hole found on audit: prior passes covered process equipment/etch/clean 
 
 ## Conference-grade research charter — equipment sensors + AI, and ontology maturity (queued, supersedes P1 ontology slice)
 
-User directive 2026-12-13: before implementing the ontology slice, learn — at "attended the conference" depth — what the semiconductor-equipment world actually does with sensors + AI, and how mature their ontology work really is. Output feeds resume gap analysis (vs ASML/Tesla-tier industrial AI roles), blog artifacts, and the practicum domain-wedge sequence. No surface-level search summaries; primary sources only, dated, per the verified-literature rule.
+User directive 2026-12-13: before implementing the ontology slice, learn — at "attended the conference" depth — what the semiconductor-equipment world actually does with sensors + AI, and how mature their ontology work really is. Output feeds resume gap analysis (vs ASML/Tesla-tier industrial AI roles), blog artifacts, and the lisa domain-wedge sequence. No surface-level search summaries; primary sources only, dated, per the verified-literature rule.
 
 ### R1. What equipment makers actually do with sensors + AI (state of practice, not marketing)
 - FDC/APC as deployed: sensor topology on etch/deposition/litho tools (what signals: RF, OES, pressure, temperature, vibration, endpoint interferometry), sampling rates, trace-data infrastructure (SEMI EDA/E120/E125/E164 freeze-frame and trace collection), who runs what in production.
@@ -69,18 +69,18 @@ User directive 2026-12-13: before implementing the ontology slice, learn — at 
 
 ### R3. Resume gap analysis vs ASML/Tesla-tier industrial-AI roles
 - Pull actual senior/staff industrial-AI job specs (ASML, Applied Materials, Lam, KLA, Tesla manufacturing AI, plus Flow Engineering/Palantir-grade) — required depth in inverse problems, numerical optimization, simulation, large-scale training.
-- Map user's demonstrated evidence against each requirement; write the practicum positioning so the repo demonstrably fills the honest gaps.
+- Map user's demonstrated evidence against each requirement; write the lisa positioning so the repo demonstrably fills the honest gaps.
 
 Rules: every claim dated + primary-sourced into docs/math-and-literature-map.md or the evidence docs before use in any public artifact. Output artifacts: update docs/semiconductor-equipment-ai-evidence.md (R1), new or updated ontology docs (R2), blog article candidates (R1/R2 synthesis), resume revision guidance (R3).
 
 ## DECIDED — rename to LISA (2026-12-13, user decision, execute first in next session)
 
-**LISA — Laboratory for Industrial and Scientific Agents.** Rejected: practicum (junior sound), crucible (taken: codepawl/crucible), verified-agents, SAFE (user chose LISA over it). Rationale: plain descriptive acronym in the terminal-bench/harbor ecosystem naming family; carries applied-research-lab identity for industrial + scientific agent domains; discoverable by FDE/applied-AI/research-engineer audiences and hiring CTOs.
+**LISA — Laboratory for Industrial and Scientific Agents.** Rejected: lisa (junior sound), crucible (taken: codepawl/crucible), verified-agents, SAFE (user chose LISA over it). Rationale: plain descriptive acronym in the terminal-bench/harbor ecosystem naming family; carries applied-research-lab identity for industrial + scientific agent domains; discoverable by FDE/applied-AI/research-engineer audiences and hiring CTOs.
 
 Execution scope (do in order):
 1. `gh repo rename lisa` (GitHub auto-redirects old URL).
-2. Display-name sweep: README, docs/, pyproject description, AGENTS.md — "Practicum" → "LISA".
-3. Package rename `src/practicum` → `src/lisa` including CLI entry point, all imports, tests, schema identifiers where contractual (careful: `practicum.cli-result/v1alpha1` schema IDs are contracts — decide versioning before touching).
+2. Display-name sweep: README, docs/, pyproject description, AGENTS.md — "LISA" → "LISA".
+3. Package rename `src/lisa` → `src/lisa` including CLI entry point, all imports, tests, schema identifiers where contractual (careful: `lisa.cli-result/v1alpha1` schema IDs are contracts — decide versioning before touching).
 4. Absorb vericad as the CAD domain pack of LISA (consolidation rule: one integrated repo).
 5. Update resume + blog links everywhere.
 Then proceed to R1 conference-grade research above.

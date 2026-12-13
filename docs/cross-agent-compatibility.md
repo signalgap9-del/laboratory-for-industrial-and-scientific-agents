@@ -1,27 +1,27 @@
 # Cross-agent compatibility
 
-Practicum is intentionally CLI-first. The compatibility boundary is not a vendor plugin and not a chat transcript convention. It is a small set of typed Python operations, versioned JSON objects, schema files, explicit exit codes, and filesystem artifacts.
+LISA is intentionally CLI-first. The compatibility boundary is not a vendor plugin and not a chat transcript convention. It is a small set of typed Python operations, versioned JSON objects, schema files, explicit exit codes, and filesystem artifacts.
 
 ## Contract layers
 
 1. **CLI** — universal interface for shell-capable agents, CI, and humans.
-2. **Typed Python API** — `inspect_task`, `validate_task`, `verify_workspace`, `run_task`, `run_suite`, and `replay_bundle` exported from `practicum`.
-3. **Versioned JSON contracts** — schemas in `schemas/` and packaged under `practicum/schemas/`.
+2. **Typed Python API** — `inspect_task`, `validate_task`, `verify_workspace`, `run_task`, `run_suite`, and `replay_bundle` exported from `lisa`.
+3. **Versioned JSON contracts** — schemas in `schemas/` and packaged under `lisa/schemas/`.
 4. **Filesystem evidence** — evidence bundles and replay output that can be copied and inspected without provider access.
 5. **Optional future adapters** — MCP or vendor plugins may wrap these operations later, but they are not required for basic use.
 
 ## External solver loop
 
-An external coding agent is a solver provider even if it never imports Practicum as a Python package:
+An external coding agent is a solver provider even if it never imports LISA as a Python package:
 
 ```bash
-practicum inspect --task fixtures/infra-config/dockerfile-latest-no-user --role solver --format json
+lisa inspect --task fixtures/infra-config/dockerfile-latest-no-user --role solver --format json
 ```
 
 The agent reads `result.input_root` and `result.input_files`, copies those files into its own isolated workspace, edits the copy, and then asks the independent verifier for a judgement:
 
 ```bash
-practicum verify \
+lisa verify \
   --task fixtures/infra-config/dockerfile-latest-no-user \
   --workspace /path/to/copied-candidate-workspace \
   --format json
@@ -31,12 +31,12 @@ The verifier does not care which agent edited the workspace. It checks the artif
 
 ## Managed external-agent execution
 
-The manual loop above is the vendor-neutral floor. Practicum also includes a managed provider that executes an installed coding-agent CLI for each solver iteration:
+The manual loop above is the vendor-neutral floor. LISA also includes a managed provider that executes an installed coding-agent CLI for each solver iteration:
 
 ```bash
-practicum run --task fixtures/infra-config/dockerfile-latest-no-user --provider claude-code
-practicum run --task fixtures/infra-config/dockerfile-latest-no-user --provider codex
-practicum run --task fixtures/infra-config/dockerfile-latest-no-user \
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user --provider claude-code
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user --provider codex
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user \
   --provider external \
   --external-command "python "{invocation_cwd}/examples/fake_external_agent.py" --workspace "{workspace}""
 ```
@@ -70,7 +70,7 @@ Added scratch files are ignored because they are outside the declared task artif
 | CI systems | shell/CLI + JSON schemas | implemented |
 | MCP clients | future thin adapter over the same API | planned, not implemented |
 
-This table deliberately does not claim vendor certification. “Implemented adapter” means Practicum can construct and execute the documented non-interactive command shape, isolate the workspace copy, extract edits, and verify the result. It does not mean Anthropic, OpenAI, or any other vendor certifies the integration. Authentication, model availability, CLI behavior, cost, and sandbox semantics remain operator responsibilities.
+This table deliberately does not claim vendor certification. “Implemented adapter” means LISA can construct and execute the documented non-interactive command shape, isolate the workspace copy, extract edits, and verify the result. It does not mean Anthropic, OpenAI, or any other vendor certifies the integration. Authentication, model availability, CLI behavior, cost, and sandbox semantics remain operator responsibilities.
 
 ## Acceptance checklist
 

@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/loop-failure-record.schema.json",
+  "$id": "https://lisa.dev/schemas/loop-failure-record.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
@@ -17,7 +17,7 @@
       "type": "string"
     },
     "schema_version": {
-      "const": "practicum.loop-failure-record/v1alpha1"
+      "const": "lisa.loop-failure-record/v1alpha1"
     },
     "task_id": {
       "minLength": 1,

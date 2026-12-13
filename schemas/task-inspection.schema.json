@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/task-inspection.schema.json",
+  "$id": "https://lisa.dev/schemas/task-inspection.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -29,7 +29,7 @@
       ]
     },
     "schema_version": {
-      "const": "practicum.task-inspection/v1alpha1"
+      "const": "lisa.task-inspection/v1alpha1"
     },
     "task_id": {
       "minLength": 1,

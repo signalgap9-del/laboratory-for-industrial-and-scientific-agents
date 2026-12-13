@@ -16,12 +16,12 @@ fixtures/infra-config/
 
 The suite runner discovers direct children containing `task.yaml`. It does not recursively treat nested `input/` files as tasks.
 
-## Task schema: `practicum.task/v1alpha1`
+## Task schema: `lisa.task/v1alpha1`
 
 Minimal skeleton:
 
 ```yaml
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: dockerfile-example
 kind: dockerfile
 title: Short human title
@@ -49,7 +49,7 @@ metadata:
 
 ## Required fields and validation rules
 
-- `schema_version` must be exactly `practicum.task/v1alpha1`.
+- `schema_version` must be exactly `lisa.task/v1alpha1`.
 - `id` must be lowercase and use letters, digits, dots, or hyphens.
 - `kind` must be one of `github-actions`, `dockerfile`, `kubernetes`, `opentofu`.
 - `title` and `summary` are required non-empty strings.
@@ -114,13 +114,13 @@ Do not claim that passing offline checks proves production safety.
 From the repository root:
 
 ```bash
-python -m practicum run --task fixtures/infra-config/<task-id> --out .practicum/fixture-check
+python -m lisa run --task fixtures/infra-config/<task-id> --out .lisa/fixture-check
 ```
 
 When not installed in editable mode:
 
 ```bash
-PYTHONPATH=src python -m practicum run --task fixtures/infra-config/<task-id> --out .practicum/fixture-check
+PYTHONPATH=src python -m lisa run --task fixtures/infra-config/<task-id> --out .lisa/fixture-check
 ```
 
 Inspect:
@@ -129,7 +129,7 @@ Inspect:
 - generated unified diff;
 - failing/passing checks in `evidence.json`;
 - `report.md` readability;
-- replay success with `practicum replay <bundle>`;
+- replay success with `lisa replay <bundle>`;
 - whether original files under `input/` are unchanged.
 
 ## Adding a new kind

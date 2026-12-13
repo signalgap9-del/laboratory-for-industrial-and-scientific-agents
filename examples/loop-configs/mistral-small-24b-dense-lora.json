@@ -1,5 +1,5 @@
 {
-  "profile": "practicum.loop-config/v1alpha1",
+  "profile": "lisa.loop-config/v1alpha1",
   "name": "mistral-small-24b-dense-lora-runpod",
   "target": "Slice 2 Track A: dense baseline; European ecosystem relevance (Mistral-adjacent employers)",
   "training": {

@@ -1,4 +1,4 @@
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: k8s-service-selector-mismatch
 kind: kubernetes
 title: Align the Service selector with Deployment pod labels

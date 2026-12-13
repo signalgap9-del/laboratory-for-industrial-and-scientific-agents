@@ -1,14 +1,14 @@
 # Ontology-Grounded Environments: The Oracle Infrastructure Layer
 
 *Research synthesis on industrial ontology standards and what they mean for
-practicum's next generation of oracles. Every claim cites a verifiable source;
+lisa's next generation of oracles. Every claim cites a verifiable source;
 inferences are marked.*
 
 ---
 
 ## 1. Why this document exists
 
-Practicum's thesis is that **the oracle is the product** — agent quality is
+LISA's thesis is that **the oracle is the product** — agent quality is
 bounded by the depth of mechanical verification. The infra-config domain
 proves the pattern, but its oracles are rule-based: YAML schemas, policy
 checks, structural invariants. The obvious question: what does oracle
@@ -97,7 +97,7 @@ published evidence carries a specific lesson:
 - **Comunica MCP SPARQL** — generic SPARQL-over-MCP for public and private
   KGs, explicitly framed as neuro-symbolic AI integration.
 
-Implication for practicum: an ontology-backed domain pack does not need
+Implication for lisa: an ontology-backed domain pack does not need
 exotic infrastructure. It needs (a) the schema in the agent's context in a
 compact form, (b) entity resolution as a distinct step, (c) SHACL as the
 oracle for any mutation the agent proposes.
@@ -116,7 +116,7 @@ Palantir's operational ontology adds the layer academic ontologies lack:
 - The OSDK code-generates typed clients from the ontology — the type system
   becomes a projection of the ontology
 
-The practicum reading: **the tool registry plus guardrails IS an action-type
+The lisa reading: **the tool registry plus guardrails IS an action-type
 layer.** `toolspec` definitions, precondition checks, and evidence recording
 are the same architecture at smaller scale. The difference is that Palantir
 makes it declarative data — versioned, diffable, auditable — rather than
@@ -138,7 +138,7 @@ missing" is doing the work the system cannot. Auto-ontology is a compiler
 frontend; expert certification is the semantic analysis pass. Practitioners
 who can certify are scarcer than systems that can draft.
 
-## 7. What this means for practicum (inference, clearly marked)
+## 7. What this means for lisa (inference, clearly marked)
 
 *The following is judgment, not sourced fact.*
 
@@ -193,7 +193,7 @@ See also [ontology-engineering-foundations.md](ontology-engineering-foundations.
 
 **IOF-Core reality check.** The Industrial Ontologies Foundry Core - the most serious cross-industry manufacturing ontology effort, NIST-incubated - is deliberately small: 57 terms and 38 relational expressions, "OWL first" with Common Logic underused, positioned as a mid-level hub in a tiered architecture (BFO 2020 top-level, then IOF Core hub, then domain reference ontologies, then application ontologies). Airbus's assembly-system application ontology inherits IOF-Core structure, populates individuals from historical program data, and generalizes reusable classes - feeding a trade-space framework rather than reasoning end-to-end. Even at Airbus scale, formal ontology in practice is a shared semantic backbone plus application-specific extension, not total axiomatization. Practitioners openly document unresolved foundations (temporal representation, entity/relation ambiguity) in the OMG Europe 2025 retrospective. Lesson: build the smallest hub that removes ambiguity, extend per application, and do not attempt complete axiomatization.
 
-**QIF (ISO 23952:2020) precision-schema lessons.** NIST's Quality Information Framework is the reference for measurement-data modeling: (1) a decoupled, normalized relationship model - objects reference each other by id rather than nesting, enabling reuse; (2) four aspects per measured feature - definition, nominal, actual, instance - separating what was specified from what was measured; (3) units as a first-class schema library with SI conversion and significantFigures/decimalPlaces as typed attributes; (4) measurement uncertainty per the GUM as mandatory companion to any conformance decision - a measurement without uncertainty cannot support a pass/fail decision. These four properties are adopted as requirements for any Practicum measurement/evidence schema.
+**QIF (ISO 23952:2020) precision-schema lessons.** NIST's Quality Information Framework is the reference for measurement-data modeling: (1) a decoupled, normalized relationship model - objects reference each other by id rather than nesting, enabling reuse; (2) four aspects per measured feature - definition, nominal, actual, instance - separating what was specified from what was measured; (3) units as a first-class schema library with SI conversion and significantFigures/decimalPlaces as typed attributes; (4) measurement uncertainty per the GUM as mandatory companion to any conformance decision - a measurement without uncertainty cannot support a pass/fail decision. These four properties are adopted as requirements for any LISA measurement/evidence schema.
 
 **Open SECS/GEM implementations - existence, not adoption.** bparzella/secsgem is a working Python SECS/GEM library but LGPL-2.1 - license-forbidden as implementation reference under project rules; it remains relevant only as a possible interoperability counterparty. Independent from-scratch simulators exist (E5 binary encoding + E37 HSMS transport + E30 GEM subset in pure-Python asyncio, including a drifting etch-chamber demo), proving the protocol layers are implementable in small code - but these are unvetted individual projects, not authoritative. Conclusion: no reusable open equipment-ontology implementation exists; the schema must be built from standards text and verified secondary descriptions, and a SECS/GEM equipment simulator built in-house as oracle substrate is a legitimate roadmap item rather than wheel-reinvention.
 

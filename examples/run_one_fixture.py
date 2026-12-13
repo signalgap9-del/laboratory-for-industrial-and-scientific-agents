@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from practicum.runner import run_task
+from lisa.runner import run_task
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,7 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     output = run_task(
         REPO_ROOT / "fixtures" / "infra-config" / "k8s-service-selector-mismatch",
-        out_root=REPO_ROOT / ".practicum" / "example-api",
+        out_root=REPO_ROOT / ".lisa" / "example-api",
     )
     print(
         json.dumps(

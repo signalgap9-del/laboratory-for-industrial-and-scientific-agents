@@ -2,7 +2,7 @@
 
 Evidence bundles are the durable output of a run. `evidence.json` is the machine-readable source of truth; `report.md` is a rendering and must not be treated as authoritative.
 
-Current schema version: `practicum.evidence/v1alpha1`.
+Current schema version: `lisa.evidence/v1alpha1`.
 
 A generated formal JSON Schema is a v0.2 roadmap item. This document is the v0.1 contract reference.
 
@@ -29,7 +29,7 @@ Required top-level keys:
 
 | Key | Type | Meaning |
 |---|---|---|
-| `schema_version` | string | exactly `practicum.evidence/v1alpha1` |
+| `schema_version` | string | exactly `lisa.evidence/v1alpha1` |
 | `bundle_id` | string | run directory name, unique for the local output root |
 | `created_at` | string | UTC ISO-8601 creation time |
 | `task` | object | task identity and embedded complete task specification |
@@ -167,7 +167,7 @@ Status semantics are contractual and documented in `README.md` and `docs/archite
 }
 ```
 
-`total_usd` is `0.0` for the local mock and null when a provider does not report complete cost. Practicum does not invent vendor prices in v0.1. Token fields are null unless a future schema wires real provider usage into the cost model.
+`total_usd` is `0.0` for the local mock and null when a provider does not report complete cost. LISA does not invent vendor prices in v0.1. Token fields are null unless a future schema wires real provider usage into the cost model.
 
 ## Artifact manifest
 
@@ -177,11 +177,11 @@ Replay recomputes these hashes and requires an exact regular-file set. Missing f
 
 ## Environment object
 
-The object records Python version/implementation, platform system/release, OS name, and Practicum version. It deliberately excludes hostname, username, environment variables, and working-directory secrets.
+The object records Python version/implementation, platform system/release, OS name, and LISA version. It deliberately excludes hostname, username, environment variables, and working-directory secrets.
 
 ## Replay schema
 
-Replay writes `practicum.replay/v1alpha1` with:
+Replay writes `lisa.replay/v1alpha1` with:
 
 - artifact integrity result;
 - recomputed input hash result;
@@ -195,7 +195,7 @@ A replay pass means the bundle is internally intact and re-verifies to the same 
 
 ## Generated oracle evidence
 
-`practicum oracle` reruns a fixture suite with the deterministic mock provider, replays each resulting evidence bundle, and writes a deterministic Markdown page. The page records task outcomes, required-check counts, replay status, and every numeric oracle row with reference, tolerance, tolerance reason, observed value, absolute error, frozen regression band, and band reason. The committed `docs/oracle.md` is generated from `fixtures/infra-config`; regenerate it after changing verifier fixtures or contracts. Oracle generation exits nonzero when any fixture is unsolved or any replay fails.
+`lisa oracle` reruns a fixture suite with the deterministic mock provider, replays each resulting evidence bundle, and writes a deterministic Markdown page. The page records task outcomes, required-check counts, replay status, and every numeric oracle row with reference, tolerance, tolerance reason, observed value, absolute error, frozen regression band, and band reason. The committed `docs/oracle.md` is generated from `fixtures/infra-config`; regenerate it after changing verifier fixtures or contracts. Oracle generation exits nonzero when any fixture is unsolved or any replay fails.
 
 ## Compatibility guidance
 

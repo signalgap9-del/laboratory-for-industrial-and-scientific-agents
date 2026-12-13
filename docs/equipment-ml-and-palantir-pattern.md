@@ -57,7 +57,7 @@ threshold-to-work-order loops (manufacturing maintenance). The equipment
 enters the ontology as objects with time-series attached; physics stays in
 the models; decisions materialize as typed actions.
 
-## 3. Implication for practicum's domain direction
+## 3. Implication for lisa's domain direction
 
 The freight-network pack stays as an oracle-verification exercise, but the
 next scientifically aligned wedge should be narrower than a broad equipment

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from practicum.task import SUPPORTED_KINDS, load_task
+from lisa.task import SUPPORTED_KINDS, load_task
 
 
 def test_fixture_suite_loads_eight_valid_tasks(fixture_suite: Path) -> None:
@@ -20,7 +20,7 @@ def test_fixture_suite_loads_eight_valid_tasks(fixture_suite: Path) -> None:
 def test_symlinked_input_directory_is_rejected(tmp_path: Path) -> None:
     import pytest
 
-    from practicum.errors import TaskValidationError
+    from lisa.errors import TaskValidationError
 
     task_dir = tmp_path / "task"
     real_input = tmp_path / "real-input"
@@ -28,7 +28,7 @@ def test_symlinked_input_directory_is_rejected(tmp_path: Path) -> None:
     real_input.mkdir()
     (real_input / "config.txt").write_text("value\n", encoding="utf-8")
     (task_dir / "task.yaml").write_text(
-        """schema_version: practicum.task/v1alpha1
+        """schema_version: lisa.task/v1alpha1
 id: symlink-input
 kind: dockerfile
 title: Symlink input test

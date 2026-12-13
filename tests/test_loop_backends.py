@@ -7,20 +7,20 @@ from pathlib import Path
 
 import pytest
 
-import practicum.loop.backends.eval_openai as eval_mod
-from practicum.loop.backends import (
+import lisa.loop.backends.eval_openai as eval_mod
+from lisa.loop.backends import (
     OpenAISuiteEvalBackend,
     SubprocessTrainingBackend,
     VLLMServingBackend,
 )
-from practicum.loop.backends.vllm_serving import default_vllm_argv
-from practicum.loop.ports import CheckpointRef
-from practicum.models import Status
+from lisa.loop.backends.vllm_serving import default_vllm_argv
+from lisa.loop.ports import CheckpointRef
+from lisa.models import Status
 
 
 def _write_dataset(tmp_path: Path) -> Path:
     dataset = tmp_path / "dataset.json"
-    dataset.write_text('{"schema_version": "practicum.loop-dataset/v1alpha1"}\n', encoding="utf-8")
+    dataset.write_text('{"schema_version": "lisa.loop-dataset/v1alpha1"}\n', encoding="utf-8")
     return dataset
 
 

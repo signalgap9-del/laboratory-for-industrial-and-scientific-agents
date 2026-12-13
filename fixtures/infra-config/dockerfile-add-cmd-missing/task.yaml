@@ -1,4 +1,4 @@
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: dockerfile-add-cmd-missing
 kind: dockerfile
 title: Replace ADD instructions and restore the service command

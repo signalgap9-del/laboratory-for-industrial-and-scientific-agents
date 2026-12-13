@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024.0" height="550.0" viewBox="0 0 1024.0 550.0">
 <defs><marker id="arrowhead" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#818c98"/></marker></defs>
 <rect x="0.5" y="0.5" width="1023.0" height="549.0" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-<text x="26.0" y="34.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="700">practicum control plane</text>
+<text x="26.0" y="34.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="700">lisa control plane</text>
 <text x="26.0" y="58.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#0550ae" text-anchor="start" font-weight="700">├─ solvers — bring your own agent</text>
 <text x="26.0" y="82.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">│  ├─ Claude Code · Codex CLI · OpenHands SDK · deepagents-style runtimes</text>
 <text x="26.0" y="106.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">│  │     managed adapters: workspace-scoped execution, budget caps, diff conversion</text>

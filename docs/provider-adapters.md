@@ -55,14 +55,14 @@ The mock may rewrite formatting when YAML is round-tripped. That is acceptable f
 There is no default endpoint. This fails fast:
 
 ```bash
-practicum run --task fixtures/infra-config/dockerfile-latest-no-user \
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user \
   --provider openai-compatible
 ```
 
 Explicit configuration is required:
 
 ```bash
-practicum run --task fixtures/infra-config/dockerfile-latest-no-user \
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user \
   --provider openai-compatible \
   --openai-base-url http://127.0.0.1:11434/v1 \
   --openai-model your-local-model
@@ -71,12 +71,12 @@ practicum run --task fixtures/infra-config/dockerfile-latest-no-user \
 Optional bearer authentication uses an environment variable name rather than a command-line secret:
 
 ```bash
-export PRACTICUM_EXAMPLE_API_KEY='...'
-practicum run --task fixtures/infra-config/dockerfile-latest-no-user \
+export LISA_EXAMPLE_API_KEY='...'
+lisa run --task fixtures/infra-config/dockerfile-latest-no-user \
   --provider openai-compatible \
   --openai-base-url https://provider.example/v1 \
   --openai-model model-name \
-  --openai-api-key-env PRACTICUM_EXAMPLE_API_KEY
+  --openai-api-key-env LISA_EXAMPLE_API_KEY
 ```
 
 The URL above is illustrative syntax only; the project ships no commercial endpoint.

@@ -1,4 +1,4 @@
-"""Reference DPO trainer for Practicum loop correction pairs (optional stage).
+"""Reference DPO trainer for LISA loop correction pairs (optional stage).
 
 Consumes the same ``dataset.json`` as train_sft.py but uses only
 ``kind=correction`` rows: ``chosen`` is the verifier-passed normalized final
@@ -31,8 +31,8 @@ def _sha256_file(path: Path) -> str:
 
 def load_correction_pairs(dataset_path: Path) -> list[dict]:
     document = json.loads(dataset_path.read_text(encoding="utf-8"))
-    if document.get("schema_version") != "practicum.loop-dataset/v1alpha1":
-        raise ValueError(f"{dataset_path} is not a practicum.loop-dataset/v1alpha1 document")
+    if document.get("schema_version") != "lisa.loop-dataset/v1alpha1":
+        raise ValueError(f"{dataset_path} is not a lisa.loop-dataset/v1alpha1 document")
     rows: list[dict] = []
     for example in document.get("examples", []):
         if example.get("kind") != "correction":
@@ -64,7 +64,7 @@ def filtered_config(config_cls, values: dict, label: str) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Practicum loop DPO trainer (correction pairs)")
+    parser = argparse.ArgumentParser(description="LISA loop DPO trainer (correction pairs)")
     parser.add_argument("--dataset", required=True, type=Path)
     parser.add_argument("--base-model", required=True, help="base model or SFT checkpoint/adapter path")
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -151,7 +151,7 @@ def main() -> int:
         trainer.processing_class.save_pretrained(str(adapter_dir))
 
     meta = {
-        "schema_version": "practicum.runpod-training-meta/v1alpha1",
+        "schema_version": "lisa.runpod-training-meta/v1alpha1",
         "stage": "dpo",
         "base_model": args.base_model,
         "dataset_path": str(args.dataset),

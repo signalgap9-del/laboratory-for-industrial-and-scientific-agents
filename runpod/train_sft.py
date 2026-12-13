@@ -1,8 +1,8 @@
-"""Reference SFT trainer for Practicum loop datasets (RunPod / GPU hosts).
+"""Reference SFT trainer for LISA loop datasets (RunPod / GPU hosts).
 
 Consumes the loop's ``dataset.json`` and fine-tunes an instruct model with
 LoRA via TRL's ``SFTTrainer``.  Heavy dependencies (torch/transformers/trl)
-live HERE, in the pod environment — never in the practicum core package.
+live HERE, in the pod environment — never in the lisa core package.
 
 Design decisions a researcher should know before editing:
 
@@ -52,8 +52,8 @@ def load_loop_examples(dataset_path: Path) -> list[dict]:
     """Extract verifier-passed prompt/completion pairs from a loop dataset."""
 
     document = json.loads(dataset_path.read_text(encoding="utf-8"))
-    if document.get("schema_version") != "practicum.loop-dataset/v1alpha1":
-        raise ValueError(f"{dataset_path} is not a practicum.loop-dataset/v1alpha1 document")
+    if document.get("schema_version") != "lisa.loop-dataset/v1alpha1":
+        raise ValueError(f"{dataset_path} is not a lisa.loop-dataset/v1alpha1 document")
     rows: list[dict] = []
     for example in document.get("examples", []):
         prompt = example.get("prompt")
@@ -83,7 +83,7 @@ def filtered_config(config_cls, values: dict, label: str) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Practicum loop SFT trainer (LoRA/QLoRA)")
+    parser = argparse.ArgumentParser(description="LISA loop SFT trainer (LoRA/QLoRA)")
     parser.add_argument("--dataset", required=True, type=Path)
     parser.add_argument("--base-model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -191,7 +191,7 @@ def main() -> int:
         )
 
     meta = {
-        "schema_version": "practicum.runpod-training-meta/v1alpha1",
+        "schema_version": "lisa.runpod-training-meta/v1alpha1",
         "base_model": args.base_model,
         "dataset_path": str(args.dataset),
         "dataset_sha256": _sha256_file(args.dataset),

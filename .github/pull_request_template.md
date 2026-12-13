@@ -10,7 +10,7 @@
 ## Verification
 
 - [ ] `python -m pytest` passes
-- [ ] `python -m compileall -q src/practicum` passes
+- [ ] `python -m compileall -q src/lisa` passes
 - [ ] User-visible CLI path was exercised
 - [ ] Offline/mock behavior requires no API key or network
 
@@ -25,7 +25,7 @@ List exact commands and outcomes:
 - [ ] No secrets, customer data, or production identifiers added
 - [ ] No autonomous production mutation introduced
 - [ ] Patch/workspace safety was preserved or strengthened
-- [ ] Generated `.practicum/` output is not included
+- [ ] Generated `.lisa/` output is not included
 
 ## Limitations or follow-up
 

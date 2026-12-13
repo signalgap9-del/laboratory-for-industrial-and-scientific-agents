@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from practicum.errors import PatchApplyError, PatchSafetyError, PatchSyntaxError
-from practicum.patch import (
+from lisa.errors import PatchApplyError, PatchSafetyError, PatchSyntaxError
+from lisa.patch import (
     apply_unified_diff,
     make_file_update_patch,
     make_multi_file_change_patch,

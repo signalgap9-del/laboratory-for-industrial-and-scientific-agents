@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/replay-result.schema.json",
+  "$id": "https://lisa.dev/schemas/replay-result.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": true,
   "properties": {
@@ -28,7 +28,7 @@
       "type": "string"
     },
     "schema_version": {
-      "const": "practicum.replay/v1alpha1"
+      "const": "lisa.replay/v1alpha1"
     },
     "solver_invoked": {
       "const": false

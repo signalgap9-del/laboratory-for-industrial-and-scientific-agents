@@ -20,8 +20,8 @@ serving; two pods let eval overlap the next round. Do **not** test
 ## 1. Bootstrap
 
 ```bash
-git clone <your-fork-or-upstream> /workspace/practicum
-cd /workspace/practicum
+git clone <your-fork-or-upstream> /workspace/lisa
+cd /workspace/lisa
 bash runpod/setup.sh
 ```
 
@@ -34,7 +34,7 @@ is honest. Serve the base model first:
 vllm serve Qwen/Qwen3-30B-A3B-Instruct --port 8000 --host 0.0.0.0 \
   --gpu-memory-utilization 0.9 --max-model-len 32768 &
 # wait for /v1/models to report ready, then:
-practicum run --suite fixtures/infra-config --out .practicum/round0 \
+lisa run --suite fixtures/infra-config --out .lisa/round0 \
   --provider openai-compatible --openai-base-url http://127.0.0.1:8000/v1 \
   --openai-model Qwen/Qwen3-30B-A3B-Instruct --openai-timeout 120
 ```
@@ -57,10 +57,10 @@ so you have eval tasks left at all.
 ## 3. Run the whole loop in one command
 
 ```bash
-practicum loop \
-  --evidence .practicum/round0/bundles/<task-run>/evidence.json \
+lisa loop \
+  --evidence .lisa/round0/bundles/<task-run>/evidence.json \
   --golden-suite /workspace/golden-suite \
-  --out .practicum/loop-round1 \
+  --out .lisa/loop-round1 \
   --base-model Qwen/Qwen3-30B-A3B-Instruct \
   --baseline-pass-at-k <round0-number> \
   --backend-config runpod/loop-backend-config.json
@@ -75,7 +75,7 @@ evidence. If the gate discards, the endpoint is shut down automatically.
 ## 4. Manual control (when iterating)
 
 ```bash
-python runpod/train_sft.py --dataset .practicum/loop-round1/dataset.json \
+python runpod/train_sft.py --dataset .lisa/loop-round1/dataset.json \
   --base-model Qwen/Qwen3-30B-A3B-Instruct --output-dir /workspace/ckpt-r1 \
   --config examples/loop-configs/qwen3-30b-a3b-moe-lora.json
 bash runpod/serve.sh /workspace/ckpt-r1 8000
@@ -91,7 +91,7 @@ After round 1 produces fresh failures, round 2's dataset will contain
 correction pairs. DPO on top of the SFT adapter:
 
 ```bash
-python runpod/train_dpo.py --dataset .practicum/loop-round2/dataset.json \
+python runpod/train_dpo.py --dataset .lisa/loop-round2/dataset.json \
   --base-model /workspace/ckpt-r1 --output-dir /workspace/ckpt-r2-dpo
 ```
 
@@ -108,8 +108,8 @@ projections only) — do not unfreeze it in slice 2.
 The loop digests are the provenance of record; the Hub is distribution only:
 
 ```bash
-huggingface-cli upload <your-org>/practicum-qwen-moe-r1 /workspace/ckpt-r1   --commit-message "round 1; dataset digest in training-meta.json"
-huggingface-cli upload <your-org>/practicum-loop-datasets .practicum/loop-round1/dataset.json
+huggingface-cli upload <your-org>/lisa-qwen-moe-r1 /workspace/ckpt-r1   --commit-message "round 1; dataset digest in training-meta.json"
+huggingface-cli upload <your-org>/lisa-loop-datasets .lisa/loop-round1/dataset.json
 ```
 
 Always cite the loop-evidence digest chain next to any Hub link — a Hub

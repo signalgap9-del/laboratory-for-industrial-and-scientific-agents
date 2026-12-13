@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it using these metadata.
-title: Practicum
+title: LISA
 type: software
 version: 0.1.0
 abstract: >-
@@ -9,7 +9,7 @@ abstract: >-
   portable evidence bundles support replay without the original provider.
 license: Apache-2.0
 authors:
-  - name: Practicum Maintainers
+  - name: LISA Maintainers
 keywords:
   - verification
   - infrastructure configuration

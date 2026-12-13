@@ -14,8 +14,8 @@ python -m venv .venv
 python -m pip install -e .[dev]
 python -m pytest
 ruff check --no-cache src tests
-python -m compileall -q src/practicum
-practicum demo --out .practicum/check-demo
+python -m compileall -q src/lisa
+lisa demo --out .lisa/check-demo
 ```
 
 The mock provider, fixture suite, tests, and replay paths must work offline without API keys.
@@ -35,9 +35,9 @@ Work is tracked in GitHub issues and lands through pull requests, including work
 Tests passing is not the bar. A change is complete when:
 
 1. tests pass locally and in CI;
-2. the user-visible path affected by the change is verified — for verifier or runner changes this means a real `practicum run`/`replay` cycle whose evidence bundle demonstrates the new behavior;
+2. the user-visible path affected by the change is verified — for verifier or runner changes this means a real `lisa run`/`replay` cycle whose evidence bundle demonstrates the new behavior;
 3. documentation is updated for contract, CLI, schema, or behavior changes;
-4. generated `.practicum/` output is not included in the patch.
+4. generated `.lisa/` output is not included in the patch.
 
 For changes to verification logic itself, say explicitly which fixture or scenario exercises the new verdict path. A verifier change without demonstrated verdicts is unfinished work.
 
@@ -57,13 +57,13 @@ A proposal is one to two pages: problem, evidence the problem is real, design, w
 
 Treat these files as compatibility surfaces:
 
-- `src/practicum/task.py` — task schema;
-- `src/practicum/models.py` — statuses and result shapes;
-- `src/practicum/verifiers/` — independent oracle behavior;
-- `src/practicum/evidence.py` and runner evidence construction — replay compatibility;
-- `src/practicum/patch.py` — workspace safety.
+- `src/lisa/task.py` — task schema;
+- `src/lisa/models.py` — statuses and result shapes;
+- `src/lisa/verifiers/` — independent oracle behavior;
+- `src/lisa/evidence.py` and runner evidence construction — replay compatibility;
+- `src/lisa/patch.py` — workspace safety.
 
-Schema IDs such as `practicum.cli-result/v1alpha1` are versioned contracts: they never change in place, only by versioned successor.
+Schema IDs such as `lisa.cli-result/v1alpha1` are versioned contracts: they never change in place, only by versioned successor.
 
 ## Required change discipline
 

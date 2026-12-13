@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/cli-result.schema.json",
+  "$id": "https://lisa.dev/schemas/cli-result.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -40,7 +40,7 @@
     "ok": {
       "type": "boolean"
     },
-    "practicum_version": {
+    "lisa_version": {
       "minLength": 1,
       "type": "string"
     },
@@ -51,7 +51,7 @@
       ]
     },
     "schema_version": {
-      "const": "practicum.cli-result/v1alpha1"
+      "const": "lisa.cli-result/v1alpha1"
     },
     "warnings": {
       "items": {
@@ -63,13 +63,13 @@
   "required": [
     "schema_version",
     "command",
-    "practicum_version",
+    "lisa_version",
     "ok",
     "exit_code",
     "result",
     "warnings",
     "errors"
   ],
-  "title": "Practicum CLI result envelope",
+  "title": "LISA CLI result envelope",
   "type": "object"
 }

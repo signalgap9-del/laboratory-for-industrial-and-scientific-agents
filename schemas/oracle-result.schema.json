@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://practicum.dev/schemas/oracle-result.schema.json",
-  "title": "Practicum Oracle Result",
+  "$id": "https://lisa.dev/schemas/oracle-result.schema.json",
+  "title": "LISA Oracle Result",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "practicum.oracle/v1alpha1"
+      "const": "lisa.oracle/v1alpha1"
     },
     "page_path": {
       "type": "string",

@@ -46,13 +46,13 @@ Semiconductor manufacturing is a precision-critical domain: process windows are 
 2. **Context binding is mandatory**: a sensor value means nothing without chamber/module identity (E120 path), wafer/lot context (E90/E40), recipe and step index, and timestamp in valid time. The schema must make uncontextualized data unrepresentable.
 3. **Measurement uncertainty is typed**, following the same principle as the defense-grade confidence grading documented in [ontology-engineering-foundations.md](ontology-engineering-foundations.md) — here driven by metrology precision rather than adversarial contamination.
 
-## 9. Consequences for Practicum
+## 9. Consequences for LISA
 
 - The equipment domain pack's object model should implement an **E120/E164-compatible slice** (equipment/module/submodule hierarchy, typed parameters with units, standard state model per E10) rather than an invented schema. Extensions only where standards are silent.
 - The two-channel separation is adopted as an architectural invariant for any equipment-facing design: **data collection and control are separate interfaces with separate permissions**, and the agent's default channel is read-only data — control actions, if ever in scope, are separate validated action types.
-- The legacy transport (SOAP/XML web services) is dated, but the information models are the standard. Practicum models the information model, not the transport.
+- The legacy transport (SOAP/XML web services) is dated, but the information models are the standard. LISA models the information model, not the transport.
 
 ## Boundaries
 
 - SEMI standards documents are paywalled; this document reflects verified public descriptions from SEMI, committee-affiliated implementers (Cimetrix/PDF Solutions, PEER Group), and Semiconductor Engineering. Exact clause-level conformance requires the standards documents themselves.
-- This document is a standards map, not a conformance claim. No part of Practicum currently implements SECS/GEM or EDA.
+- This document is a standards map, not a conformance claim. No part of LISA currently implements SECS/GEM or EDA.

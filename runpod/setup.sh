@@ -3,5 +3,5 @@
 # The pod template provides torch; this installs training/serving layers.
 set -euo pipefail
 pip install --no-cache-dir -r "$(dirname "$0")/requirements-runpod.txt"
-pip install --no-cache-dir -e /workspace/practicum 2>/dev/null ||   pip install --no-cache-dir /workspace/practicum
+pip install --no-cache-dir -e /workspace/lisa 2>/dev/null ||   pip install --no-cache-dir /workspace/lisa
 python -c "import trl, vllm, peft; print('setup ok:', trl.__version__, vllm.__version__)"

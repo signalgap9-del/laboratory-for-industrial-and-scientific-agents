@@ -45,7 +45,7 @@ This roadmap describes credible engineering direction, not promised delivery dat
 
 ## v0.6 — solver pack ecosystem
 
-- Authoring validation command (`practicum pack check`).
+- Authoring validation command (`lisa pack check`).
 - Fixture corpus metadata, license tracking, and mutation/fault taxonomy.
 - Additional applied repair/evaluation packs only where independent offline oracles are meaningful.
 - Regression comparison across evidence bundles without turning fixture pass counts into misleading benchmark claims.

@@ -14,7 +14,7 @@ def run_cli(repo_root: Path, *args: str, cwd: Path | None = None) -> subprocess.
     env = os.environ.copy()
     env["PYTHONPATH"] = str(repo_root / "src") + os.pathsep + env.get("PYTHONPATH", "")
     return subprocess.run(
-        [sys.executable, "-m", "practicum", *args],
+        [sys.executable, "-m", "lisa", *args],
         cwd=cwd or repo_root,
         env=env,
         text=True,
@@ -27,7 +27,7 @@ def run_cli(repo_root: Path, *args: str, cwd: Path | None = None) -> subprocess.
 def test_cli_version_smoke(repo_root: Path) -> None:
     result = run_cli(repo_root, "--version")
     assert result.returncode == 0
-    assert "practicum 0.1.0" in result.stdout
+    assert "lisa 0.1.0" in result.stdout
 
 
 def test_cli_demo_smoke(repo_root: Path, tmp_path: Path) -> None:
@@ -90,7 +90,7 @@ def test_cli_oracle_smoke(repo_root: Path, tmp_path: Path) -> None:
 def parse_json_envelope(result: subprocess.CompletedProcess[str]) -> dict:
     assert result.stderr == ""
     decoded = json.loads(result.stdout)
-    assert decoded["schema_version"] == "practicum.cli-result/v1alpha1"
+    assert decoded["schema_version"] == "lisa.cli-result/v1alpha1"
     assert isinstance(decoded["ok"], bool)
     assert decoded["exit_code"] == result.returncode
     return decoded
@@ -195,7 +195,7 @@ def test_cli_schema_list_and_print(repo_root: Path) -> None:
     assert printed.returncode == 0
     schema = json.loads(printed.stdout)
     assert schema["$schema"].endswith("/schema")
-    assert schema["properties"]["schema_version"]["const"] == "practicum.cli-result/v1alpha1"
+    assert schema["properties"]["schema_version"]["const"] == "lisa.cli-result/v1alpha1"
 
 
 def test_cli_machine_outputs_validate_against_schemas(repo_root: Path, tmp_path: Path) -> None:
@@ -237,7 +237,7 @@ def test_cli_machine_outputs_validate_against_schemas(repo_root: Path, tmp_path:
 
 def test_public_schema_mirror_matches_packaged_schemas(repo_root: Path) -> None:
     public_root = repo_root / "schemas"
-    package_root = repo_root / "src" / "practicum" / "schemas"
+    package_root = repo_root / "src" / "lisa" / "schemas"
     public_names = sorted(path.name for path in public_root.glob("*.schema.json"))
     package_names = sorted(path.name for path in package_root.glob("*.schema.json"))
     assert public_names == package_names

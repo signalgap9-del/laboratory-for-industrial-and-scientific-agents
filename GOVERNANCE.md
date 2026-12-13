@@ -2,7 +2,7 @@
 
 ## Project purpose
 
-Practicum exists to build trustworthy solver loops for applied AI engineering problems: solvers propose, independent tools decide, and durable evidence travels with the result. Governance decisions should protect that purpose and the strict non-production-mutation boundary.
+LISA exists to build trustworthy solver loops for applied AI engineering problems: solvers propose, independent tools decide, and durable evidence travels with the result. Governance decisions should protect that purpose and the strict non-production-mutation boundary.
 
 ## Current stage
 

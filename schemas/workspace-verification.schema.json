@@ -1,5 +1,5 @@
 {
-  "$id": "https://practicum.dev/schemas/workspace-verification.schema.json",
+  "$id": "https://lisa.dev/schemas/workspace-verification.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -10,7 +10,7 @@
       "type": "boolean"
     },
     "schema_version": {
-      "const": "practicum.workspace-verification/v1alpha1"
+      "const": "lisa.workspace-verification/v1alpha1"
     },
     "task_id": {
       "minLength": 1,

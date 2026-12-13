@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from practicum import (
+from lisa import (
     inspect_task,
     replay_bundle,
     run_task,

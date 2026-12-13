@@ -1,6 +1,6 @@
-# Practicum oracle evidence
+# LISA oracle evidence
 
-This is generated verification evidence from deterministic fixture runs. Regenerate it with `practicum oracle` after verifier or fixture changes.
+This is generated verification evidence from deterministic fixture runs. Regenerate it with `lisa oracle` after verifier or fixture changes.
 
 This page is fixture regression evidence from the deterministic mock provider. It records independent verifier decisions and replay integrity for the fixture suite.
 

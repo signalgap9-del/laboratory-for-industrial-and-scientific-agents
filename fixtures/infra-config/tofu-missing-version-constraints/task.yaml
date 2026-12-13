@@ -1,4 +1,4 @@
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: tofu-missing-version-constraints
 kind: opentofu
 title: Add OpenTofu and provider version constraints

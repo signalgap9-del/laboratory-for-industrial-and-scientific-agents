@@ -1,4 +1,4 @@
-schema_version: practicum.task/v1alpha1
+schema_version: lisa.task/v1alpha1
 id: dockerfile-latest-no-user
 kind: dockerfile
 title: Pin the Python base image and run as a non-root user
