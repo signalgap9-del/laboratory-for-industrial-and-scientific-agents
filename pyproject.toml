@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lisa"
 version = "0.1.0"
-description = "Offline-first control plane for building and verifying domain-specialized AI agents with independent oracles and replayable evidence"
+description = "LISA — Laboratory for Industrial and Scientific Agents: verification control plane for AI agents in science and engineering, with independent oracles and replayable evidence"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -37,6 +37,9 @@ dev = [
   "pytest>=8",
   "ruff>=0.8",
   "build>=1.2,<2",
+]
+cad = [
+  "build123d>=0.9",
 ]
 
 [project.scripts]
