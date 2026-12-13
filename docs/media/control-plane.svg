@@ -1,37 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024.0" height="264.0" viewBox="0 0 1024.0 264.0">
-<defs><marker id="arrowhead" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#818c98"/></marker></defs>
-<rect x="0.5" y="0.5" width="1023.0" height="296.0" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-<rect x="32.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="112.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">DomainPack</text>
-<text x="112.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">fixture tasks +</text>
-<text x="112.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">expectations + oracles</text>
-<rect x="232.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="312.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Isolated workspace</text>
-<text x="312.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">copied inputs only;</text>
-<text x="312.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">originals hash-locked</text>
-<rect x="432.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="512.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">AgentAdapter</text>
-<text x="512.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">mock / endpoint /</text>
-<text x="512.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">external coding CLI</text>
-<rect x="632.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="712.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">Independent oracle</text>
-<text x="712.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">domain verifiers decide</text>
-<text x="712.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">correctness</text>
-<rect x="832.0" y="30.0" width="160.0" height="66.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="912.0" y="51.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600">EvidenceBundle</text>
-<text x="912.0" y="69.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">hashes, diffs,</text>
-<text x="912.0" y="83.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="middle" font-weight="normal">replay spec, oracle page</text>
-<line x1="197.0" y1="63.0" x2="227.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-<line x1="397.0" y1="63.0" x2="427.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-<line x1="597.0" y1="63.0" x2="627.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-<line x1="797.0" y1="63.0" x2="827.0" y2="63.0" stroke="#818c98" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-<rect x="32.0" y="150.0" width="960.0" height="56.0" rx="8" fill="#ddf4e4" stroke="#1a7f37" stroke-width="1"/>
-<text x="512.0" y="172.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#1a7f37" text-anchor="middle" font-weight="600">Post-training loop — verified outcomes become training signal</text>
-<text x="512.0" y="192.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="11" fill="#2da44e" text-anchor="middle" font-weight="normal">trajectory capture → verification-filtered SFT → correction-pair DPO → pass^k promotion gates</text>
-<line x1="912.0" y1="98.0" x2="912.0" y2="148.0" stroke="#1a7f37" stroke-width="1.6" marker-end="url(#arrowhead)"/>
-<text x="898.0" y="126.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#1a7f37" text-anchor="end" font-weight="normal">verified outcomes</text>
-<line x1="512.0" y1="148.0" x2="512.0" y2="98.0" stroke="#1a7f37" stroke-width="1.6" marker-end="url(#arrowhead)" stroke-dasharray="5 4"/>
-<text x="526.0" y="126.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#1a7f37" text-anchor="start" font-weight="normal">promoted checkpoints re-enter as solvers</text>
-<rect x="32.0" y="220.0" width="960.0" height="30.0" rx="6" fill="#fff8f0" stroke="#d4a72c" stroke-width="1"/>
-<text x="512.0" y="239.5" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#9a6700" text-anchor="middle" font-weight="normal">the solver never sees verifier expectations · patches are confined to the workspace copy · original fixtures are hash-locked · the verifier is the only correctness oracle</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" shape-rendering="geometricPrecision" text-rendering="optimizeLegibility">
+<title>LISA control plane: solver proposes, oracle decides, evidence replays</title>
+<desc>A grid process diagram of task inputs, isolated solver proposal, independent verification, replayable evidence, and the post-training feedback loop.</desc>
+<rect x="0.5" y="0.5" width="1119" height="549" fill="#ffffff" stroke="#e8eaee" stroke-width="1"/>
+<text x="48" y="35" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">LISA / CONTROL PLANE</text>
+<text x="1072" y="35" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#626d7d" text-anchor="end" font-weight="600" letter-spacing="1.2">PATCH GENERATION + OFFLINE VALIDATION</text>
+<line x1="48" y1="56" x2="1072" y2="56" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<rect x="48" y="96" width="230" height="190" fill="#f7f8fa" stroke="#d6dae0" stroke-width="1"/>
+<text x="64" y="119" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">CONTROL-PLANE INPUTS</text>
+<text x="64" y="145" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">01</text>
+<text x="91" y="145" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.4" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.7">DOMAIN PACK</text>
+<text x="64" y="168" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.1" fill="#626d7d" text-anchor="start" font-weight="normal">fixture tasks + expectations</text>
+<text x="64" y="185" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.1" fill="#626d7d" text-anchor="start" font-weight="normal">domain oracles + fixtures</text>
+<line x1="64" y1="204" x2="262" y2="204" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<text x="64" y="229" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">02</text>
+<text x="91" y="229" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.4" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.7">ISOLATED WORKSPACE</text>
+<text x="64" y="252" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.1" fill="#626d7d" text-anchor="start" font-weight="normal">copied inputs only</text>
+<text x="64" y="269" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.1" fill="#626d7d" text-anchor="start" font-weight="normal">original fixtures hash-locked</text>
+<rect x="320" y="130" width="200" height="120" fill="#ffffff" stroke="#d6dae0" stroke-width="1"/>
+<text x="336" y="155" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">03</text>
+<text x="363" y="155" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.4" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.7">SOLVER ADAPTER</text>
+<line x1="336" y1="168" x2="504" y2="168" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<text x="336" y="192" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">mock · endpoint · external</text>
+<text x="336" y="211" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">returns a unified diff only</text>
+<rect x="575" y="130" width="215" height="120" fill="#f3f6fe" stroke="#2457c5" stroke-width="1"/>
+<text x="591" y="155" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">04</text>
+<text x="618" y="155" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.4" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.7">INDEPENDENT ORACLE</text>
+<line x1="591" y1="168" x2="774" y2="168" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<text x="591" y="192" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">domain verifiers execute</text>
+<text x="591" y="211" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">execution decides correctness</text>
+<rect x="848" y="130" width="224" height="120" fill="#ffffff" stroke="#d6dae0" stroke-width="1"/>
+<text x="864" y="155" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">05</text>
+<text x="891" y="155" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.4" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.7">EVIDENCE BUNDLE</text>
+<line x1="864" y1="168" x2="1056" y2="168" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<text x="864" y="192" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">hash-pinned artifacts</text>
+<text x="864" y="211" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">provider-independent replay</text>
+<text x="547.5" y="112" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#626d7d" text-anchor="middle" font-weight="600" letter-spacing="1.2">TRUST BOUNDARY</text>
+<line x1="547.5" y1="124" x2="547.5" y2="270" stroke="#b8bec7" stroke-width="1" stroke-linecap="square" stroke-dasharray="3 5"/>
+<line x1="278" y1="190" x2="306.8" y2="190" stroke="#8a93a1" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="313,190 306.8,192.3 306.8,187.7" fill="#8a93a1"/>
+<line x1="520" y1="190" x2="561.8" y2="190" stroke="#8a93a1" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="568,190 561.8,192.3 561.8,187.7" fill="#8a93a1"/>
+<line x1="790" y1="190" x2="834.8" y2="190" stroke="#8a93a1" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="841,190 834.8,192.3 834.8,187.7" fill="#8a93a1"/>
+<text x="296" y="174" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.4" fill="#626d7d" text-anchor="middle" font-weight="normal">input</text>
+<text x="530" y="174" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.4" fill="#626d7d" text-anchor="middle" font-weight="normal">diff</text>
+<text x="819" y="174" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.4" fill="#626d7d" text-anchor="middle" font-weight="normal">verdict</text>
+<rect x="320" y="302" width="752" height="126" fill="#ffffff" stroke="#d6dae0" stroke-width="1"/>
+<text x="696" y="324" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#9a5b07" text-anchor="middle" font-weight="600" letter-spacing="1.2">POST-TRAINING LOOP</text>
+<rect x="884" y="346" width="152" height="56" fill="#f7f8fa" stroke="#d6dae0" stroke-width="1"/>
+<text x="960" y="419" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.8" fill="#9a5b07" text-anchor="middle" font-weight="600">06</text>
+<text x="896" y="367" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.7" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.3">EVIDENCE SELECTION</text>
+<text x="896" y="387" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.7" fill="#626d7d" text-anchor="start" font-weight="normal">oracle-passed bundles</text>
+<rect x="704" y="346" width="152" height="56" fill="#f7f8fa" stroke="#d6dae0" stroke-width="1"/>
+<text x="780" y="419" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.8" fill="#9a5b07" text-anchor="middle" font-weight="600">07</text>
+<text x="716" y="367" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.7" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.3">DATASET CONSTRUCTION</text>
+<text x="716" y="387" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.7" fill="#626d7d" text-anchor="start" font-weight="normal">filtered rows + pairs</text>
+<rect x="524" y="346" width="152" height="56" fill="#f7f8fa" stroke="#d6dae0" stroke-width="1"/>
+<text x="600" y="419" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.8" fill="#9a5b07" text-anchor="middle" font-weight="600">08</text>
+<text x="536" y="367" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.7" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.3">TRAINING</text>
+<text x="536" y="387" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.7" fill="#626d7d" text-anchor="start" font-weight="normal">SFT · QLoRA · DPO</text>
+<rect x="344" y="346" width="152" height="56" fill="#f7f8fa" stroke="#d6dae0" stroke-width="1"/>
+<text x="420" y="419" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.8" fill="#9a5b07" text-anchor="middle" font-weight="600">09</text>
+<text x="356" y="367" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.7" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="0.3">PROMOTION GATE</text>
+<text x="356" y="387" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.7" fill="#626d7d" text-anchor="start" font-weight="normal">strict pass^k regression</text>
+<line x1="960" y1="250" x2="960" y2="332.8" stroke="#9a5b07" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="960,339 957.7,332.8 962.3,332.8" fill="#9a5b07"/>
+<text x="970" y="283" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.4" fill="#9a5b07" text-anchor="start" font-weight="normal">verified outcomes</text>
+<line x1="884" y1="374" x2="862.2" y2="374" stroke="#9a5b07" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="856,374 862.2,371.7 862.2,376.3" fill="#9a5b07"/>
+<line x1="704" y1="374" x2="682.2" y2="374" stroke="#9a5b07" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="676,374 682.2,371.7 682.2,376.3" fill="#9a5b07"/>
+<line x1="524" y1="374" x2="502.2" y2="374" stroke="#9a5b07" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="496,374 502.2,371.7 502.2,376.3" fill="#9a5b07"/>
+<line x1="420" y1="346" x2="420" y2="263.2" stroke="#9a5b07" stroke-width="1.1" stroke-linecap="square"/>
+<polygon points="420,257 422.3,263.2 417.7,263.2" fill="#9a5b07"/>
+<text x="432" y="283" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.4" fill="#9a5b07" text-anchor="start" font-weight="normal">promoted checkpoint</text>
+<line x1="48" y1="456" x2="1072" y2="456" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<text x="48" y="478" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.6" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">SOLVER ISOLATION</text>
+<text x="48" y="499" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">Verifier expectations remain confined to the oracle.</text>
+<text x="408" y="478" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.6" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">PATCH CONFINEMENT</text>
+<text x="408" y="499" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">Writes stay inside the copied workspace.</text>
+<text x="768" y="478" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.6" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">CORRECTNESS AUTHORITY</text>
+<text x="768" y="499" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#626d7d" text-anchor="start" font-weight="normal">The independent verifier is the only oracle.</text>
+<line x1="388" y1="466" x2="388" y2="510" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<line x1="748" y1="466" x2="748" y2="510" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
 </svg>

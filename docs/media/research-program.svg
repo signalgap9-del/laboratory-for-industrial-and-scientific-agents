@@ -1,92 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024.0" height="446.0" viewBox="0 0 1024.0 446.0">
-<defs><marker id="arrowhead" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#818c98"/></marker></defs>
-<rect x="0.5" y="0.5" width="1023.0" height="445.0" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-<rect x="16.0" y="14.0" width="208.0" height="76.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="30.0" y="36.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Verification depth</text>
-<rect x="30.0" y="46.0" width="63.3" height="18.0" rx="9" fill="#ffffff" stroke="#1a7f37" stroke-width="1"/>
-<circle cx="40.0" cy="55.0" r="3.5" fill="#1a7f37"/>
-<text x="48.0" y="59.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#1a7f37" text-anchor="start" font-weight="normal">shipped</text>
-<rect x="238.0" y="26.0" width="200.3" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="39.0" r="4" fill="#1a7f37"/>
-<text x="262.0" y="43.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">independent domain oracles</text>
-<rect x="448.3" y="26.0" width="213.4" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="462.3" cy="39.0" r="4" fill="#1a7f37"/>
-<text x="472.3" y="43.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">numeric tolerance provenance</text>
-<rect x="671.7" y="26.0" width="180.7" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="685.7" cy="39.0" r="4" fill="#1a7f37"/>
-<text x="695.7" y="43.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">frozen regression bands</text>
-<rect x="238.0" y="60.0" width="219.9" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="73.0" r="4" fill="#1a7f37"/>
-<text x="262.0" y="77.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">provider-free evidence replay</text>
-<rect x="467.9" y="60.0" width="226.5" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="481.9" cy="73.0" r="4" fill="#1a7f37"/>
-<text x="491.9" y="77.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">generated oracle evidence page</text>
-<rect x="16.0" y="102.0" width="208.0" height="76.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="30.0" y="124.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Post-training spine</text>
-<rect x="30.0" y="134.0" width="169.5" height="18.0" rx="9" fill="#ffffff" stroke="#0550ae" stroke-width="1"/>
-<circle cx="40.0" cy="143.0" r="3.5" fill="#0550ae"/>
-<text x="48.0" y="147.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#0550ae" text-anchor="start" font-weight="normal">implemented — mock-backed</text>
-<rect x="238.0" y="114.0" width="246.2" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="127.0" r="4" fill="#0550ae"/>
-<text x="262.0" y="131.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">solver-visible trajectory capture</text>
-<rect x="494.1" y="114.0" width="252.7" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="508.1" cy="127.0" r="4" fill="#0550ae"/>
-<text x="518.1" y="131.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">verification-filtered SFT datasets</text>
-<rect x="756.8" y="114.0" width="154.4" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="770.8" cy="127.0" r="4" fill="#0550ae"/>
-<text x="780.8" y="131.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">correction-pair DPO</text>
-<rect x="238.0" y="148.0" width="219.9" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="161.0" r="4" fill="#0550ae"/>
-<text x="262.0" y="165.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">strict pass^k promotion gates</text>
-<rect x="467.9" y="148.0" width="311.6" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="481.9" cy="161.0" r="4" fill="#0550ae"/>
-<text x="491.9" y="165.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">vLLM serving + TRL trainers (runpod bundle)</text>
-<rect x="16.0" y="190.0" width="208.0" height="76.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="30.0" y="212.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Operational ontologies</text>
-<rect x="30.0" y="222.0" width="187.2" height="18.0" rx="9" fill="#ffffff" stroke="#9a6700" stroke-width="1"/>
-<circle cx="40.0" cy="231.0" r="3.5" fill="#9a6700"/>
-<text x="48.0" y="235.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#9a6700" text-anchor="start" font-weight="normal">active research — next wedge</text>
-<rect x="238.0" y="202.0" width="272.4" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="215.0" r="4" fill="#9a6700"/>
-<text x="262.0" y="219.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">SHACL shapes as first-class verifiers</text>
-<rect x="520.4" y="202.0" width="259.2" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="534.4" cy="215.0" r="4" fill="#9a6700"/>
-<text x="544.4" y="219.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">typed objects, actions, constraints</text>
-<rect x="789.6" y="202.0" width="206.8" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="803.6" cy="215.0" r="4" fill="#9a6700"/>
-<text x="813.6" y="219.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">NIST QIF + OntoSTEP anchors</text>
-<rect x="238.0" y="236.0" width="331.3" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="249.0" r="4" fill="#9a6700"/>
-<text x="262.0" y="253.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">existential-rules / certain-answer foundations</text>
-<rect x="16.0" y="278.0" width="208.0" height="110.0" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<text x="30.0" y="300.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Science + engineering domains</text>
-<rect x="30.0" y="310.0" width="75.1" height="18.0" rx="9" fill="#ffffff" stroke="#59636e" stroke-width="1"/>
-<circle cx="40.0" cy="319.0" r="3.5" fill="#59636e"/>
-<text x="48.0" y="323.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#59636e" text-anchor="start" font-weight="normal">direction</text>
-<rect x="238.0" y="290.0" width="259.2" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="303.0" r="4" fill="#59636e"/>
-<text x="262.0" y="307.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">infra-config repair — current wedge</text>
-<rect x="507.2" y="290.0" width="246.2" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="521.2" cy="303.0" r="4" fill="#59636e"/>
-<text x="531.2" y="307.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">semiconductor process engineering</text>
-<rect x="238.0" y="324.0" width="252.7" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="337.0" r="4" fill="#59636e"/>
-<text x="262.0" y="341.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">optics / computational lithography</text>
-<rect x="500.7" y="324.0" width="187.2" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="514.7" cy="337.0" r="4" fill="#59636e"/>
-<text x="524.7" y="341.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">materials inverse design</text>
-<rect x="697.9" y="324.0" width="252.7" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="711.9" cy="337.0" r="4" fill="#59636e"/>
-<text x="721.9" y="341.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">biology / biomanufacturing control</text>
-<rect x="238.0" y="358.0" width="206.8" height="26.0" rx="13.0" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-<circle cx="252.0" cy="371.0" r="4" fill="#59636e"/>
-<text x="262.0" y="375.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">finance / market simulation</text>
-<circle cx="22.0" cy="410.0" r="4" fill="#1a7f37"/>
-<text x="31.0" y="414.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="normal">shipped and regression-tested</text>
-<circle cx="246.0" cy="410.0" r="4" fill="#0550ae"/>
-<text x="255.0" y="414.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="normal">implemented, mock-backed — never a model-quality claim</text>
-<circle cx="606.0" cy="410.0" r="4" fill="#9a6700"/>
-<text x="615.0" y="414.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="normal">active research, literature-anchored in docs/</text>
-<circle cx="916.0" cy="410.0" r="4" fill="#59636e"/>
-<text x="925.0" y="414.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#59636e" text-anchor="start" font-weight="normal">direction</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" shape-rendering="geometricPrecision" text-rendering="optimizeLegibility">
+<title>LISA research program maturity</title>
+<desc>A minimal status table-timeline for verification depth, the post-training spine, operational ontologies, and physical AI with autonomous agents.</desc>
+<rect x="0.5" y="0.5" width="1119" height="589" fill="#ffffff" stroke="#e8eaee" stroke-width="1"/>
+<text x="48" y="35" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">LISA / RESEARCH PROGRAM</text>
+<text x="1072" y="35" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#626d7d" text-anchor="end" font-weight="600" letter-spacing="1.2">MATURITY BY VERIFICATION STATUS</text>
+<line x1="48" y1="56" x2="1072" y2="56" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<rect x="48" y="84" width="1024" height="428" fill="#ffffff" stroke="#d6dae0" stroke-width="1"/>
+<rect x="48" y="84" width="1024" height="52" fill="#f7f8fa" stroke="#d6dae0" stroke-width="1"/>
+<line x1="308" y1="84" x2="308" y2="512" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="718" y1="84" x2="718" y2="512" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="806.5" y1="84" x2="806.5" y2="512" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<line x1="895" y1="84" x2="895" y2="512" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<line x1="983.5" y1="84" x2="983.5" y2="512" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<text x="64" y="116" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">LANE</text>
+<text x="324" y="116" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">MECHANISM / EVIDENCE</text>
+<text x="762.2" y="116" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.9" fill="#626d7d" text-anchor="middle" font-weight="600" letter-spacing="1.2">SHIPPED</text>
+<text x="850.8" y="116" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.9" fill="#626d7d" text-anchor="middle" font-weight="600" letter-spacing="1.2">IMPLEMENTED</text>
+<text x="939.2" y="108" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.9" fill="#626d7d" text-anchor="middle" font-weight="600" letter-spacing="1.2">ACTIVE</text>
+<text x="939.2" y="123" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.9" fill="#626d7d" text-anchor="middle" font-weight="600" letter-spacing="1.2">RESEARCH</text>
+<text x="1027.8" y="116" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.9" fill="#626d7d" text-anchor="middle" font-weight="600" letter-spacing="1.2">DIRECTION</text>
+<text x="64" y="163" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">01</text>
+<text x="94" y="163" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#111418" text-anchor="start" font-weight="600">Verification depth</text>
+<text x="64" y="209" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#626d7d" text-anchor="start" font-weight="normal">verifier-contract · oracle</text>
+<text x="324" y="166" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">independent domain oracles · numeric tolerance provenance</text>
+<text x="324" y="187" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">frozen regression bands · provider-independent evidence replay</text>
+<line x1="726" y1="183" x2="1064" y2="183" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<line x1="762.2" y1="180" x2="762.2" y2="186" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="850.8" y1="180" x2="850.8" y2="186" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="939.2" y1="180" x2="939.2" y2="186" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="1027.8" y1="180" x2="1027.8" y2="186" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<rect x="758.2" y="179" width="8" height="8" fill="#2457c5" stroke="#2457c5" stroke-width="1"/>
+<text x="762.2" y="207" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#626d7d" text-anchor="middle" font-weight="normal">8 fixtures</text>
+<line x1="48" y1="230" x2="1072" y2="230" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<text x="64" y="257" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">02</text>
+<text x="94" y="257" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#111418" text-anchor="start" font-weight="600">Post-training spine</text>
+<text x="64" y="303" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#626d7d" text-anchor="start" font-weight="normal">training-loop-architecture · runpod</text>
+<text x="324" y="260" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">solver-visible trajectories · verification-filtered SFT</text>
+<text x="324" y="281" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">correction-pair DPO · strict pass^k promotion gates</text>
+<line x1="726" y1="277" x2="1064" y2="277" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<line x1="762.2" y1="274" x2="762.2" y2="280" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="850.8" y1="274" x2="850.8" y2="280" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="939.2" y1="274" x2="939.2" y2="280" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="1027.8" y1="274" x2="1027.8" y2="280" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<rect x="846.8" y="273" width="8" height="8" fill="#2457c5" stroke="#2457c5" stroke-width="1"/>
+<text x="850.8" y="301" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#626d7d" text-anchor="middle" font-weight="normal">mock-backed</text>
+<line x1="48" y1="324" x2="1072" y2="324" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<text x="64" y="351" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">03</text>
+<text x="94" y="351" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#111418" text-anchor="start" font-weight="600">Operational ontologies</text>
+<text x="64" y="397" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#626d7d" text-anchor="start" font-weight="normal">ontology-grounded-environments</text>
+<text x="324" y="354" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">SHACL shapes as first-class verifiers · typed objects/actions</text>
+<text x="324" y="375" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">NIST QIF + OntoSTEP anchors · certain-answer foundations</text>
+<line x1="726" y1="371" x2="1064" y2="371" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<line x1="762.2" y1="368" x2="762.2" y2="374" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="850.8" y1="368" x2="850.8" y2="374" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="939.2" y1="368" x2="939.2" y2="374" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="1027.8" y1="368" x2="1027.8" y2="374" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<rect x="935.2" y="367" width="8" height="8" fill="#9a5b07" stroke="#9a5b07" stroke-width="1"/>
+<text x="939.2" y="395" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#626d7d" text-anchor="middle" font-weight="normal">literature</text>
+<line x1="48" y1="418" x2="1072" y2="418" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<text x="64" y="445" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#2457c5" text-anchor="start" font-weight="600">04</text>
+<text x="94" y="445" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#111418" text-anchor="start" font-weight="600">Physical AI / belief models</text>
+<text x="94" y="464" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#111418" text-anchor="start" font-weight="600">autonomous agents</text>
+<text x="64" y="491" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#626d7d" text-anchor="start" font-weight="normal">research-backlog</text>
+<text x="324" y="448" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">belief-state estimation under partial observability</text>
+<text x="324" y="469" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.2" fill="#29313d" text-anchor="start" font-weight="normal">prediction–correction world models · oracle-verified evidence</text>
+<line x1="726" y1="465" x2="1064" y2="465" stroke="#e8eaee" stroke-width="1" stroke-linecap="square"/>
+<line x1="762.2" y1="462" x2="762.2" y2="468" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="850.8" y1="462" x2="850.8" y2="468" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="939.2" y1="462" x2="939.2" y2="468" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="1027.8" y1="462" x2="1027.8" y2="468" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<rect x="1023.8" y="461" width="8" height="8" fill="#ffffff" stroke="#626d7d" stroke-width="1"/>
+<text x="1027.8" y="489" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" fill="#626d7d" text-anchor="middle" font-weight="normal">R1–R4</text>
+<line x1="48" y1="532" x2="1072" y2="532" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<text x="48" y="554" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">STATUS NOTE</text>
+<text x="160" y="554" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.8" fill="#626d7d" text-anchor="start" font-weight="normal">Status denotes control-plane maturity; mock-backed fixtures exercise harness wiring.</text>
 </svg>

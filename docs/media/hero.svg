@@ -1,47 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200.0" height="430.0" viewBox="0 0 1200.0 430.0">
-<defs><radialGradient id="coreglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7ee7ff" stop-opacity="0.95"/><stop offset="35%" stop-color="#39a0e8" stop-opacity="0.55"/><stop offset="100%" stop-color="#0b1020" stop-opacity="0"/></radialGradient><radialGradient id="nodeglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#9ecbff" stop-opacity="0.42"/><stop offset="100%" stop-color="#9ecbff" stop-opacity="0"/></radialGradient><filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2"/></filter><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#39a0e8" stop-opacity="0.55"/><stop offset="100%" stop-color="#39a0e8" stop-opacity="0.10"/></linearGradient><marker id="arrowhead" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#818c98"/></marker></defs>
-<rect width="1200.0" height="430.0" fill="#0b1020" rx="12"/>
-<circle cx="40" cy="30" r="1" fill="#1c2b4a"/><circle cx="40" cy="110" r="1" fill="#1c2b4a"/><circle cx="40" cy="190" r="1" fill="#1c2b4a"/><circle cx="40" cy="270" r="1" fill="#1c2b4a"/><circle cx="40" cy="350" r="1" fill="#1c2b4a"/><circle cx="120" cy="30" r="1" fill="#1c2b4a"/><circle cx="120" cy="110" r="1" fill="#1c2b4a"/><circle cx="120" cy="190" r="1" fill="#1c2b4a"/><circle cx="120" cy="270" r="1" fill="#1c2b4a"/><circle cx="120" cy="350" r="1" fill="#1c2b4a"/><circle cx="200" cy="30" r="1" fill="#1c2b4a"/><circle cx="200" cy="110" r="1" fill="#1c2b4a"/><circle cx="200" cy="190" r="1" fill="#1c2b4a"/><circle cx="200" cy="270" r="1" fill="#1c2b4a"/><circle cx="200" cy="350" r="1" fill="#1c2b4a"/><circle cx="280" cy="30" r="1" fill="#1c2b4a"/><circle cx="280" cy="110" r="1" fill="#1c2b4a"/><circle cx="280" cy="190" r="1" fill="#1c2b4a"/><circle cx="280" cy="270" r="1" fill="#1c2b4a"/><circle cx="280" cy="350" r="1" fill="#1c2b4a"/><circle cx="360" cy="30" r="1" fill="#1c2b4a"/><circle cx="360" cy="110" r="1" fill="#1c2b4a"/><circle cx="360" cy="190" r="1" fill="#1c2b4a"/><circle cx="360" cy="270" r="1" fill="#1c2b4a"/><circle cx="360" cy="350" r="1" fill="#1c2b4a"/><circle cx="440" cy="30" r="1" fill="#1c2b4a"/><circle cx="440" cy="110" r="1" fill="#1c2b4a"/><circle cx="440" cy="190" r="1" fill="#1c2b4a"/><circle cx="440" cy="270" r="1" fill="#1c2b4a"/><circle cx="440" cy="350" r="1" fill="#1c2b4a"/><circle cx="520" cy="30" r="1" fill="#1c2b4a"/><circle cx="520" cy="110" r="1" fill="#1c2b4a"/><circle cx="520" cy="190" r="1" fill="#1c2b4a"/><circle cx="520" cy="270" r="1" fill="#1c2b4a"/><circle cx="520" cy="350" r="1" fill="#1c2b4a"/><circle cx="600" cy="30" r="1" fill="#1c2b4a"/><circle cx="600" cy="110" r="1" fill="#1c2b4a"/><circle cx="600" cy="190" r="1" fill="#1c2b4a"/><circle cx="600" cy="270" r="1" fill="#1c2b4a"/><circle cx="600" cy="350" r="1" fill="#1c2b4a"/><circle cx="680" cy="30" r="1" fill="#1c2b4a"/><circle cx="680" cy="110" r="1" fill="#1c2b4a"/><circle cx="680" cy="190" r="1" fill="#1c2b4a"/><circle cx="680" cy="270" r="1" fill="#1c2b4a"/><circle cx="680" cy="350" r="1" fill="#1c2b4a"/><circle cx="760" cy="30" r="1" fill="#1c2b4a"/><circle cx="760" cy="110" r="1" fill="#1c2b4a"/><circle cx="760" cy="190" r="1" fill="#1c2b4a"/><circle cx="760" cy="270" r="1" fill="#1c2b4a"/><circle cx="760" cy="350" r="1" fill="#1c2b4a"/><circle cx="840" cy="30" r="1" fill="#1c2b4a"/><circle cx="840" cy="110" r="1" fill="#1c2b4a"/><circle cx="840" cy="190" r="1" fill="#1c2b4a"/><circle cx="840" cy="270" r="1" fill="#1c2b4a"/><circle cx="840" cy="350" r="1" fill="#1c2b4a"/><circle cx="920" cy="30" r="1" fill="#1c2b4a"/><circle cx="920" cy="110" r="1" fill="#1c2b4a"/><circle cx="920" cy="190" r="1" fill="#1c2b4a"/><circle cx="920" cy="270" r="1" fill="#1c2b4a"/><circle cx="920" cy="350" r="1" fill="#1c2b4a"/><circle cx="1000" cy="30" r="1" fill="#1c2b4a"/><circle cx="1000" cy="110" r="1" fill="#1c2b4a"/><circle cx="1000" cy="190" r="1" fill="#1c2b4a"/><circle cx="1000" cy="270" r="1" fill="#1c2b4a"/><circle cx="1000" cy="350" r="1" fill="#1c2b4a"/><circle cx="1080" cy="30" r="1" fill="#1c2b4a"/><circle cx="1080" cy="110" r="1" fill="#1c2b4a"/><circle cx="1080" cy="190" r="1" fill="#1c2b4a"/><circle cx="1080" cy="270" r="1" fill="#1c2b4a"/><circle cx="1080" cy="350" r="1" fill="#1c2b4a"/><circle cx="1160" cy="30" r="1" fill="#1c2b4a"/><circle cx="1160" cy="110" r="1" fill="#1c2b4a"/><circle cx="1160" cy="190" r="1" fill="#1c2b4a"/><circle cx="1160" cy="270" r="1" fill="#1c2b4a"/><circle cx="1160" cy="350" r="1" fill="#1c2b4a"/>
-<line x1="600.0" y1="205.0" x2="210.0" y2="92.0" stroke="url(#edge)" stroke-width="1.4"/>
-<line x1="600.0" y1="205.0" x2="220.0" y2="322.0" stroke="url(#edge)" stroke-width="1.4"/>
-<line x1="600.0" y1="205.0" x2="600.0" y2="356.0" stroke="url(#edge)" stroke-width="1.4"/>
-<line x1="600.0" y1="205.0" x2="982.0" y2="322.0" stroke="url(#edge)" stroke-width="1.4"/>
-<line x1="600.0" y1="205.0" x2="990.0" y2="92.0" stroke="url(#edge)" stroke-width="1.4"/>
-<line x1="600.0" y1="205.0" x2="600.0" y2="48.0" stroke="url(#edge)" stroke-width="1.4"/>
-<circle cx="600.0" cy="205.0" r="150" fill="url(#coreglow)"/>
-<circle cx="600.0" cy="205.0" r="58" fill="none" stroke="#7ee7ff" stroke-opacity="0.8" stroke-width="1.6"/>
-<circle cx="600.0" cy="205.0" r="70" fill="none" stroke="#7ee7ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 5"/>
-<text x="600.0" y="199.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#eaf7ff" text-anchor="middle" font-weight="600">verification</text>
-<text x="600.0" y="220.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#eaf7ff" text-anchor="middle" font-weight="600">control plane</text>
-<text x="600.0" y="239.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#8fb8d8" text-anchor="middle" font-weight="normal">the solver proposes · the oracle disposes</text>
-<circle cx="210.0" cy="92.0" r="27" fill="url(#nodeglow)"/>
-<circle cx="210.0" cy="92.0" r="6.5" fill="#9ecbff" filter="url(#soft)"/>
-<circle cx="210.0" cy="92.0" r="4" fill="#eaf4ff"/>
-<text x="210.0" y="46.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#d8e8ff" text-anchor="middle" font-weight="600">biology</text>
-<text x="210.0" y="60.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#7d94b8" text-anchor="middle" font-weight="normal">biomanufacturing control</text>
-<circle cx="220.0" cy="322.0" r="27" fill="url(#nodeglow)"/>
-<circle cx="220.0" cy="322.0" r="6.5" fill="#9ecbff" filter="url(#soft)"/>
-<circle cx="220.0" cy="322.0" r="4" fill="#eaf4ff"/>
-<text x="220.0" y="366.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#d8e8ff" text-anchor="middle" font-weight="600">materials science</text>
-<text x="220.0" y="380.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#7d94b8" text-anchor="middle" font-weight="normal">inverse design</text>
-<circle cx="600.0" cy="356.0" r="27" fill="url(#nodeglow)"/>
-<circle cx="600.0" cy="356.0" r="6.5" fill="#9ecbff" filter="url(#soft)"/>
-<circle cx="600.0" cy="356.0" r="4" fill="#eaf4ff"/>
-<text x="600.0" y="400.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#d8e8ff" text-anchor="middle" font-weight="600">optics</text>
-<text x="600.0" y="414.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#7d94b8" text-anchor="middle" font-weight="normal">computational lithography</text>
-<circle cx="982.0" cy="322.0" r="27" fill="url(#nodeglow)"/>
-<circle cx="982.0" cy="322.0" r="6.5" fill="#9ecbff" filter="url(#soft)"/>
-<circle cx="982.0" cy="322.0" r="4" fill="#eaf4ff"/>
-<text x="982.0" y="366.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#d8e8ff" text-anchor="middle" font-weight="600">semiconductors</text>
-<text x="982.0" y="380.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#7d94b8" text-anchor="middle" font-weight="normal">process + equipment oracles</text>
-<circle cx="990.0" cy="92.0" r="27" fill="url(#nodeglow)"/>
-<circle cx="990.0" cy="92.0" r="6.5" fill="#9ecbff" filter="url(#soft)"/>
-<circle cx="990.0" cy="92.0" r="4" fill="#eaf4ff"/>
-<text x="990.0" y="46.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#d8e8ff" text-anchor="middle" font-weight="600">finance</text>
-<text x="990.0" y="60.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#7d94b8" text-anchor="middle" font-weight="normal">market simulation</text>
-<circle cx="600.0" cy="48.0" r="27" fill="url(#nodeglow)"/>
-<circle cx="600.0" cy="48.0" r="6.5" fill="#9ecbff" filter="url(#soft)"/>
-<circle cx="600.0" cy="48.0" r="4" fill="#eaf4ff"/>
-<text x="630.0" y="44.0" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" fill="#d8e8ff" text-anchor="start" font-weight="600">infrastructure</text>
-<text x="630.0" y="58.0" font-family="ui-monospace,'Cascadia Mono',Consolas,'Liberation Mono',monospace" font-size="9.5" fill="#7d94b8" text-anchor="start" font-weight="normal">config repair — current wedge</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" shape-rendering="geometricPrecision" text-rendering="optimizeLegibility">
+<title>One verification control plane across science and engineering domains</title>
+<desc>A disciplined radial diagram connecting biology, materials science, optics, semiconductors, finance, and infrastructure to one verification control plane.</desc>
+<rect x="0.5" y="0.5" width="1199" height="559" fill="#ffffff" stroke="#e8eaee" stroke-width="1"/>
+<text x="48" y="35" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#111418" text-anchor="start" font-weight="600" letter-spacing="1.2">LISA / DOMAIN TOPOLOGY</text>
+<text x="1152" y="35" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#626d7d" text-anchor="end" font-weight="600" letter-spacing="1.2">INDEPENDENT ORACLES · REPLAYABLE EVIDENCE</text>
+<line x1="48" y1="56" x2="1152" y2="56" stroke="#d6dae0" stroke-width="1" stroke-linecap="square"/>
+<line x1="600" y1="246" x2="600" y2="137" stroke="#b8bec7" stroke-width="1" stroke-linecap="square"/>
+<line x1="750" y1="270.4" x2="908.3" y2="223.3" stroke="#b8bec7" stroke-width="1" stroke-linecap="square"/>
+<line x1="750" y1="358.7" x2="908.3" y2="404.8" stroke="#b8bec7" stroke-width="1" stroke-linecap="square"/>
+<line x1="600" y1="384" x2="600" y2="491" stroke="#b8bec7" stroke-width="1" stroke-linecap="square"/>
+<line x1="450" y1="358.7" x2="291.7" y2="404.8" stroke="#b8bec7" stroke-width="1" stroke-linecap="square"/>
+<line x1="450" y1="270.4" x2="291.7" y2="223.3" stroke="#b8bec7" stroke-width="1" stroke-linecap="square"/>
+<rect x="450" y="246" width="300" height="138" fill="#f3f6fe" stroke="#2457c5" stroke-width="1.2"/>
+<text x="600" y="273" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" fill="#2457c5" text-anchor="middle" font-weight="600" letter-spacing="1.2">LISA</text>
+<text x="600" y="300" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" fill="#111418" text-anchor="middle" font-weight="600">VERIFICATION</text>
+<text x="600" y="327" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" fill="#111418" text-anchor="middle" font-weight="600">CONTROL PLANE</text>
+<text x="600" y="349" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="middle" font-weight="normal">solver proposes · oracle decides</text>
+<text x="600" y="366" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="middle" font-weight="normal">evidence replays</text>
+<rect x="596.5" y="125.5" width="7" height="7" fill="#2457c5" stroke="#2457c5" stroke-width="1"/>
+<text x="600" y="95" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.2" fill="#111418" text-anchor="middle" font-weight="600">infrastructure</text>
+<text x="600" y="112" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="middle" font-weight="normal">configuration repair · current wedge</text>
+<rect x="912.5" y="217.5" width="7" height="7" fill="#ffffff" stroke="#111418" stroke-width="1"/>
+<text x="938" y="217" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.2" fill="#111418" text-anchor="start" font-weight="600">finance</text>
+<text x="938" y="235" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="start" font-weight="normal">market simulation</text>
+<rect x="912.5" y="403.5" width="7" height="7" fill="#ffffff" stroke="#111418" stroke-width="1"/>
+<text x="938" y="403" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.2" fill="#111418" text-anchor="start" font-weight="600">semiconductors</text>
+<text x="938" y="421" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="start" font-weight="normal">process + equipment oracles</text>
+<rect x="596.5" y="495.5" width="7" height="7" fill="#ffffff" stroke="#111418" stroke-width="1"/>
+<text x="600" y="523" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.2" fill="#111418" text-anchor="middle" font-weight="600">optics</text>
+<text x="600" y="541" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="middle" font-weight="normal">computational lithography</text>
+<rect x="280.5" y="403.5" width="7" height="7" fill="#ffffff" stroke="#111418" stroke-width="1"/>
+<text x="262" y="403" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.2" fill="#111418" text-anchor="end" font-weight="600">materials</text>
+<text x="262" y="421" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="end" font-weight="normal">inverse design</text>
+<rect x="280.5" y="217.5" width="7" height="7" fill="#ffffff" stroke="#111418" stroke-width="1"/>
+<text x="262" y="217" font-family="Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.2" fill="#111418" text-anchor="end" font-weight="600">biology</text>
+<text x="262" y="235" font-family="ui-monospace,'Cascadia Mono','SFMono-Regular','Segoe UI Mono',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.8" fill="#626d7d" text-anchor="end" font-weight="normal">biomanufacturing control</text>
 </svg>
