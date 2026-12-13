@@ -2,7 +2,7 @@
 
 Thank you for helping build this project. It is an alpha-quality verification control plane, so correctness of contracts matters more than feature count.
 
-This document follows the Kubernetes community model at project scale: significant changes land through a documented proposal process, every merge carries verification evidence, and no capability — however important — bypasses the process. The eBPF merge history is the reference example: a technology that redefined the kernel still went through years of staged review, subsystem by subsystem. We want the same property here: anything merged can be trusted because the process that admitted it is visible.
+This document follows the Kubernetes community model at project scale: significant changes land through a documented proposal process, every merge carries verification evidence, and no capability — however important — bypasses the process. The property we want is the one mature open-source projects share: anything merged can be trusted because the process that admitted it is visible.
 
 ## Development setup
 

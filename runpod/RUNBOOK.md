@@ -5,10 +5,13 @@ GPU. Every step is copy-pasteable; nothing requires local hardware.
 
 ## 0. Pod selection
 
+Model choices in this runbook are date-stamped December 2026 (verified against the Artificial Analysis open-weights leaderboard): consumer/pod-scale post-training substrate is Qwen4-35B-A3B-class or Inkling 2 Mini; frontier open-weights solver experiments use Kimi K3.1 Pro / DeepSeek V4.1 Flash / Amazon Ergo on multi-GPU pods. Re-verify before renting — the open-weight landscape moves monthly.
+
+
 | Purpose | Minimum | Comfortable | ~Cost/hr (community cloud, verify before renting) |
 |---|---|---|---|
-| Train Qwen3-30B-A3B LoRA (bf16) | 2xA100-80G | 2xH100 | $4-6 |
-| Train Qwen3-30B-A3B QLoRA fallback | 1xA100-80G | 1xH100-80G | $2-3 |
+| Train Qwen4-35B-A3B LoRA (bf16) | 2xA100-80G | 2xH100 | $4-6 |
+| Train Qwen4-35B-A3B QLoRA fallback | 1xA100-80G | 1xH100-80G | $2-3 |
 | Train Mistral-Small-24B QLoRA | 1xA100-80G | — | $2-3 |
 | Serve + eval either candidate | 1xL40S-48G | 1xA100-80G | $1-2 |
 
@@ -31,12 +34,12 @@ Generate solver failures with the UNMODIFIED base model so the first dataset
 is honest. Serve the base model first:
 
 ```bash
-vllm serve Qwen/Qwen3-30B-A3B-Instruct --port 8000 --host 0.0.0.0 \
+vllm serve Qwen/Qwen4-35B-A3B --port 8000 --host 0.0.0.0 \
   --gpu-memory-utilization 0.9 --max-model-len 32768 &
 # wait for /v1/models to report ready, then:
 lisa run --suite fixtures/infra-config --out .lisa/round0 \
   --provider openai-compatible --openai-base-url http://127.0.0.1:8000/v1 \
-  --openai-model Qwen/Qwen3-30B-A3B-Instruct --openai-timeout 120
+  --openai-model Qwen/Qwen4-35B-A3B --openai-timeout 120
 ```
 
 Record round-0 baseline pass^k: count solved/total in the suite summary.
@@ -61,7 +64,7 @@ lisa loop \
   --evidence .lisa/round0/bundles/<task-run>/evidence.json \
   --golden-suite /workspace/golden-suite \
   --out .lisa/loop-round1 \
-  --base-model Qwen/Qwen3-30B-A3B-Instruct \
+  --base-model Qwen/Qwen4-35B-A3B \
   --baseline-pass-at-k <round0-number> \
   --backend-config runpod/loop-backend-config.json
 ```
@@ -76,7 +79,7 @@ evidence. If the gate discards, the endpoint is shut down automatically.
 
 ```bash
 python runpod/train_sft.py --dataset .lisa/loop-round1/dataset.json \
-  --base-model Qwen/Qwen3-30B-A3B-Instruct --output-dir /workspace/ckpt-r1 \
+  --base-model Qwen/Qwen4-35B-A3B --output-dir /workspace/ckpt-r1 \
   --config examples/loop-configs/qwen3-30b-a3b-moe-lora.json
 bash runpod/serve.sh /workspace/ckpt-r1 8000
 ```
