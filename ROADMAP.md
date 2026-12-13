@@ -50,6 +50,18 @@ This roadmap describes credible engineering direction, not promised delivery dat
 - Additional applied repair/evaluation packs only where independent offline oracles are meaningful.
 - Regression comparison across evidence bundles without turning fixture pass counts into misleading benchmark claims.
 
+## Platform and ecosystem compatibility track
+
+The platform operates inside the standard software ecosystem rather than beside it. Items are tracked as GitHub issues; they land through the issue+PR workflow in CONTRIBUTING.md.
+
+- **#12 — portable artifact storage.** Evidence bundles, verifier-filtered datasets, and checkpoints behind an S3-compatible abstraction: local filesystem as the offline default, SeaweedFS/MinIO for local S3 semantics, AWS S3 and GCS interoperability API in deployment. No provider lock-in; air-gapped on-premise stays a first-class target.
+- **#13 — Blackwell verification.** Training-loop slice executed on actual Blackwell hardware with date-stamped version pins (CUDA 12.8+, sm_120 wheels, vLLM/SGLang). Compatibility claims are live-verified, never recalled.
+- **#14 — Hugging Face integration.** Pull open-weight models/datasets with pinned revisions; publish verifier-filtered datasets as Hub datasets carrying evidence metadata.
+- **#15 — OCI container image.** Runs identically on AWS ECS/EKS, GCP Cloud Run/GKE, Kubernetes generally, and local docker. Kubernetes deployment manifests follow the image.
+- **#16 — supply-chain hardening.** Dependabot, dependency review, pip-audit, SHA-pinned actions delivered in PR #21; signed releases and SBOM at first release cut.
+- **#17 — license detection.** GitHub reads LICENSE correctly as Apache-2.0 for enterprise legal tooling.
+- **#18 — experimentation substrate.** Domain-pack oracles wrapping real engineering/scientific tooling — SolidCraft/CADCraft-class CAD kernels, FieldCraft-class CAE, scientific simulators — so solver experiments produce machine-checkable verdicts.
+
 ## Domain-pack research directions
 
 These are directions for specialized-agent packs, not current coverage:
