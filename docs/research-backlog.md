@@ -106,3 +106,31 @@ which autonomy classes are safe to train.
 Fine-Tuning Ontology runs the evidence→mixture→recipe→promotion loop inside
 Foundry. LISA is the open control plane for the same loop — structural
 correspondence, composable open substrates, institution-owned artifacts.
+
+## Persistent execution mode (2026-12-13 — triggered by GPT-6.3 Astra persistent mode, Dec 11 2026)
+
+OpenAI shipped persistent reasoning (up to 24h per task, self-checking loops, "monitor long running jobs" as headline use case). This validates the long-horizon agent category and creates user expectation that agent infrastructure supports it.
+
+**LISA design position**: persistent execution is not a model feature but a loop contract: solver iterates against independent oracle verdicts until pass, budget exhaustion, or deadline. LISA already owns the substrate (oracle verdicts, checkpointable evidence bundles, replay). Missing: the driver loop with deadline/budget semantics, sleep/wake on events, and progress reporting.
+
+**Competitive landscape scan (2026-12-13)**: future-agi/omega (ever-running agent teams, durable runs, "self-improve on verified outcomes" — closest thesis overlap, no oracle/ontology layer), moda-labs/bobi-agent (lightweight proactive agents on Claude Code/Codex brains, pub/sub event bus — same harness execution model as our Codex integration), aws-samples AgentWatch (ambient agents pattern on cloud events). None ship independent oracle verification, permission-gated ontologies, or replayable evidence. Differentiation holds: they loop, we verify.
+
+**Positioning vocabulary**: use "self-hosted" prominently — zero-cost, customer-controlled GPU serving is the wedge against cloud-metered agent frameworks.
+
+**Open design questions**: event sources for industrial equipment (OPC UA / MQTT streams as wake signals); deadline semantics vs oracle-pass semantics (pass-first vs time-first); how persistent-session traces are segmented into verifier-filtered training examples (long traces need step-level verdict attribution, not just outcome-level).
+
+### Persistent-agent open-source landscape (2026-12-13 scan)
+
+Persistent operation in OSS is implemented at the HARNESS/runtime layer, not model-training layer (OpenAI's in-model training recipe unreplicated as of Dec 2026, 2 days post-launch):
+- huodebing-alt/anima: 24/7 continuous agent on a 2B local model, ~1700 lines, sleep/dream/consolidation cycle. Thesis: "persistent identity is an architecture property, not a model-scale property"
+- jlucasmcrell/anima: hash-chained append-only journal; models PROPOSE, code CHECKS evidence and permissions before committing — convergent with LISA oracle/permission thesis; awake since 2026-11-28
+- Laude Headlong: persistent-agency microharness in Bash (<10K lines), infinite self-guided thought loop, observations injected into stream
+- Training-side recipes (verified): KLong (trajectory-split SFT + progressive RL timeouts), SPEAR/ICLR26 (curriculum self-imitation), CRPS/ACL26 (suffix replay), AgentGym-RL/ICLR26 oral (ScalingInter-RL), SkyRL Berkeley (7-8B, ~300 samples), Agent-STAR-RL-7B (dense SUM reward + GRPO)
+- Convergent law: long-horizon cannot be trained directly; progressive horizon extension + dense intermediate reward + success-trajectory reuse. Sparse terminal reward is the shared blocker — oracle step-verdicts are exactly the missing dense-reward infrastructure. LISA positioning: reward/verification infrastructure for the persistent era.
+
+## Physical AI & World Models domain pack (2026-12-18)
+
+General-purpose simulation-as-oracle direction for LISA (kept strictly domain-neutral and independent of employer work; public benchmarks and synthetic physics environments only):
+- **Core verification boundary**: separate slow reasoning/planning agents (0.1–1 Hz) and learned world models from deterministic physical simulators and bounded low-level control loops.
+- **Executable scene & Code World Models verification**: an agent or world model proposes a 3D physical scene program, parameter edit, or predicted rollout state; an independent deterministic physics simulator (e.g., MuJoCo, Genesis, Gazebo, or FEM/PDE solver) executes the scene and grades physical validity, kinematic reachability, collision absence, and prediction-vs-simulation residual error (cf. UC Berkeley AUTOLab Real2Sim/Graph-as-Policy; Georgia Tech Bo Zhu *Recursive Code World Models*, arXiv:2609.11499).
+- **LISA contract fit**: simulator verdicts, state trajectories, and prediction-vs-physics residuals serialize into standard replayable LISA evidence bundles (`evidence.json` + artifact hashes), producing verifier-filtered datasets and `pass^k` promotion gates for world-model and policy post-training.
