@@ -57,8 +57,8 @@ Decisions, not a survey. Rejected alternatives are named once and dropped.
 |---|---|---|
 | Experiment record of truth | **LISA evidence chain** (hash-linked, content-addressed, replayable) | The canonical record is proof-bearing. No SaaS tracker can be the source of truth because none carries verification evidence. |
 | Measurement and aggregation | **DuckDB over the evidence store** (parquet/JSONL exports of verdict-level records; SQL aggregation; zero server processes) | The data model is eval-first: the first-class object is the per-sample verifier verdict, and scalars are aggregates over it — the inverse of classic-ML experiment trackers, which are run-first and treat evaluation detail as an artifact blob. Frontier-lab public reporting (automation-level measurement, per-task autonomy rates) implies custom eval warehouses of exactly this shape; no frontier lab runs LLM research on classic experiment trackers. Rejected: MLflow (run-centric data model from the classic-ML era — wrong shape, plus a server process a one-person lab does not need); W&B (same shape, plus SaaS/offline violation). MLflow is demoted to optional: adopt only if artifact-management pain actually appears, which the evidence store already covers. |
-| Training framework | **Plain PyTorch** | Already in-tree. Rejected: Lightning (hides the loop; solo research favors transparent loops); JAX (ecosystem cost for a one-person lab; no compensating advantage at this scale). Note: current install is CPU-only — CUDA build required before real runs. |
-| Compute | **Local first; burst via backend ports** | Training/serving backend ports already abstract vLLM/subprocess/remote. RunPod/vast.ai-class bursts behind the same port. No vendor SDK in core. |
+| Training framework | **torchtitan for the model track; verifiers-format environments for the RL track** | torchtitan is the PyTorch-native clean-room large-scale stack (pretraining to RL in one readable codebase, composable FSDP2/TP/PP/CP/EP, frontier model implementations) — the hackable substrate the open frontier actually uses. The RL post-training track does not roll its own framework: it targets the open ecosystem — verifiers-library environments trainable through prime-rl, verl, TRL/OpenEnv. Plain PyTorch remains for small architecture experiments only. Rejected: Lightning, JAX, and any bespoke training framework — the open stack is ahead of anything a one-person lab writes. |
+| Compute | **Local for development; hosted training platforms for scale** | The barrier that used to reserve frontier post-training for labs is gone: Prime Intellect Model Factory and peers run hosted RL per GPU-hour on configs you submit. Development and oracle validation stay local and offline; scale runs go through the backend port abstraction to hosted or decentralized compute. No vendor SDK in core. |
 | Research models | **Two-track**: (a) scratch-trained small models (1M-100M) for architecture research where algorithmic oracles are exact; (b) open-weight base models (Qwen/Llama-class) for domain post-training where the substrate is behavior, not architecture | The tracks must not share claims: architecture results at 10M params say nothing about 10B, and the document trail must never imply otherwise. |
 | Experiment config | **Existing LISA YAML spec pattern, extended** | Rejected: Hydra (a second config system inside a repo that already has one is fragmentation). |
 | HPO / experiment proposal | **Optuna for mechanical HPO; the research-agent layer for structural proposals** | Optuna searches numerical hyperparameters. It cannot propose "add recurrence" — that is the hypothesis generator's job. The two must not be conflated. |
@@ -79,6 +79,17 @@ Protocol for architecture claims (adopted as a hard rule for this track):
 
 Near-term literature anchors for implementation (dated, primary): SpiralFormer (EMNLP 2026, multi-resolution recursion), Recurrent Looped Transformer (arXiv 2610.07591, length-generalizing state tracking), depth-recurrent KV-sharing work (arXiv 2611.19446). Implementations must cite per the repo's verified-literature rule.
 
+## 5b. Strategic position: the environment foundry
+
+Late-2026 reality check of the open frontier, because it changes what this project is:
+
+- RL post-training is now a distributed system with standardized seams — rollout engines, trainers, and **environment/reward services as separate HTTP services** (OpenEnv: a Gymnasium-style contract over HTTP; thousands of environments already published under that tag).
+- Open frameworks (prime-rl, verl, slime, AReaL, SkyRL, torchtitan/TitanRL) replicate everything the labs do *except* what the labs actually keep as moats: the environments, the task data, and the compute. Compute is now rentable. Which leaves exactly one scarce asset in the open ecosystem: **high-quality verifiable environments in domains that are not math/code/games.**
+- The existing environment hubs are saturated with math, coding, games, search, and tool-use. Industrial, physical, and scientific domains with machine-checkable oracles — equipment operations, engineering geometry, physics-constrained reasoning — are effectively unpopulated.
+- Frontier labs pay external environment builders for exactly this scarcity; their published post-training criteria are real-world context, verifiable rubrics, and fast iteration.
+
+Consequence: LISA's domain packs are not internal test fixtures. They are **products** — verifiers-format, OpenEnv-compatible environments with physics/standards-backed oracles and replayable evidence, publishable to the open hubs. The differentiation inside that ecosystem is precisely what the hubs lack: oracles that are proofs rather than LLM-judge scores. The foundry that mints them is small; what it mints plugs into thousand-GPU training runs other people pay for.
+
 ## 6. What remains human, by design
 
 - **Domain selection** — which problems are worth the oracle-investment. Equipment operations, CAD, scientific inference: chosen by the human, because value judgment is not mechanizable.
@@ -89,7 +100,7 @@ Everything else iterates without approval, because every iteration decision is a
 
 ## 7. Build order
 
-1. Real training backend end-to-end on an algorithmic-oracle task (parity/length generalization) — replaces mock in one vertical slice. Prerequisite: CUDA-capable torch.
+1. Real training backend end-to-end on an algorithmic-oracle task (parity/length generalization) — replaces mock in one vertical slice. Prerequisite: CUDA-capable torch. In parallel: a verifiers-format export shim, so every LISA fixture suite is consumable by the open RL ecosystem from day one.
 2. Curriculum generator v1 — inverse-construction tasks in the infra-config domain, oracle-by-construction, contamination-checked against golden suites.
 3. Hypothesis generator v1 — failure-evidence analysis feeding experiment proposals, initially template-constrained, mechanically gated.
 4. Harness A/B layer (L3) — only after 1-3 produce a clean recursive round trip.
