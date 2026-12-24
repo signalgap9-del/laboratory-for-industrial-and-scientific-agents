@@ -4,9 +4,21 @@ LISA is an offline-first verification control plane for engineers and researcher
 
 [Quickstart](#quickstart) · [How it works](#how-it-works) · [Interfaces](#interfaces) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
+Contact: signalgap9@gmail.com — collaboration, research conversation, and domain-pack proposals welcome.
+
 [![ci](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/signalgap9-del/laboratory-for-industrial-and-scientific-agents/actions/workflows/ci.yml)
 
-Status: alpha. The executable fixture suite covers infrastructure-configuration repair. `lisa.cad` implements geometric CAD constraint verification through the Python API. Operational ontologies and additional scientific domain packs are active research directions documented in `docs/`.
+Status: alpha. The executable fixture suite covers infrastructure-configuration repair. `lisa.cad` implements geometric CAD constraint verification through the Python API. The post-training loop ships a recursive improvement driver: strict-improvement promotion, per-round contamination guards, hash-chained evidence, and termination when the gate rejects. Operational ontologies and additional scientific domain packs are active research directions documented in `docs/`.
+
+## The bet
+
+Frontier labs now merge codebases written mostly by agents, and their own published data says what breaks next: volume is not correctness, coordination overhead is real, and humans still hold every decision that matters because nothing else can tell a good self-modification from a plausible one. The missing layer in agentic systems is not orchestration — orchestration is a commodity. It is proof: a gate that a self-improving system cannot argue with.
+
+LISA is built around that gate. A candidate improvement — a patch, a checkpoint, a new behavior — is promoted only when independent verifiers prove strict improvement on held-out tasks the training data never touched. Regression terminates the recursion; the loop halts when improvement halts. Every round leaves hash-chained, replayable evidence. Train/eval contamination is a hard error, not a warning.
+
+The direction this points: domain agents that recursively improve under their domain's own physics. A CAD agent whose proposals are checked against geometric constraint solvers, iterating until the gate stops it. A semiconductor-equipment agent whose recipe adjustments are verified against operating envelopes and interlock constraints, improving round over round on frozen equipment traces. Not an agent that sounds right — an agent whose improvement curve is a machine-checked artifact. That is what self-improvement looks like when it is engineered rather than narrated.
+
+What exists today is the control plane: offline-first verification, replayable evidence, post-training dataset construction with contamination guards, and a recursive driver with gate-controlled termination. What is being built on top of it are the domain packs — CAD geometry, equipment operations — where the oracle is physics and standards rather than test assertions.
 
 ## Quickstart
 
