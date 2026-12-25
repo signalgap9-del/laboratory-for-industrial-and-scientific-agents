@@ -46,3 +46,7 @@ Each layer has its own correctness regime, and confusing them is how systems get
 - The agent architectures LISA studies are supervisory-layer systems. No design element may target inner-loop replacement.
 - The multi-agent orchestration question has a concrete physical analog: the orchestrated-policy pattern (large model monitors, small model executes) is the correct template — mirrors the harness design where strong models plan and verified fast components act.
 - Action chunking has a software analog worth noting: agents that emit batches of pre-verified actions amortize verification cost the same way chunks amortize inference.
+
+## External evidence: InSpatio-R2S2R (2026-12-25)
+
+Measured support from the strongest public comparison available: in R2S2R's real-robot evaluation, a training-free controller written by a coding agent matched a learned 18M world-model policy in-distribution (81.8% vs 80.7%) and beat it under environment shift (59.1% vs 43.2%). Reproduced CPU-only: both public MuJoCo pipelines pass their acceptance gates end-to-end. Full analysis and scope boundaries: [r2s2r-evaluation-analysis.md](r2s2r-evaluation-analysis.md). Implication for this document's hierarchy: deterministic/agent-authored control is the default; learned components must beat that baseline to earn a place in the loop.
