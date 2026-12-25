@@ -178,6 +178,7 @@ The architecture and evidence base behind the domain-pack direction. These docum
 | [docs/control-hierarchies-and-realtime.md](docs/control-hierarchies-and-realtime.md) | Action chunking, real-time control illusion, supervisory timescales, orchestrated robot policies |
 | [docs/learned-control-landscape.md](docs/learned-control-landscape.md) | Equipment learned-control literature, open robot-learning stack, zero-shot sim-to-real evidence |
 | [docs/model-hardware-standard.md](docs/model-hardware-standard.md) | Anthropic/Janelia/Arm hardware-agent standard — validation of control-hierarchy and safety-as-architecture theses; agent-facing interface vs SECS/GEM substrate positions |
+| [docs/r2s2r-evaluation-analysis.md](docs/r2s2r-evaluation-analysis.md) | InSpatio-R2S2R reproduction (CPU-only, both public gates passed) — verifier-pattern convergence, agent-written-control evidence, transfer to equipment-AI evaluation |
 | [docs/training-methods-map.md](docs/training-methods-map.md) | RLVR/GRPO/async RL/distillation/Muon — framework mapping and forbidden list |
 | [docs/frontier-recipes-and-prior-art.md](docs/frontier-recipes-and-prior-art.md) | Frontier post-training recipes from primary sources, physics-RLVR prior art, whitespace analysis |
 | [docs/secure-deployment-architecture.md](docs/secure-deployment-architecture.md) | Air-gap taxonomy, egress control, Purdue/IEC 62443, IDMZ broker pattern |
