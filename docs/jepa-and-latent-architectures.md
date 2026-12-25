@@ -67,3 +67,23 @@ This is a concrete candidate for the environment-induced architecture track: if 
 ## 6. Build-order interaction
 
 No immediate change: CUDA torch, issue #42, tracegen slice 1 stand. But tracegen design gains one requirement — fixture generation must store raw multichannel traces in a form suitable for self-supervised pretraining (unlabeled corpus), not only labeled fault windows. Cost: nearly zero at generation time; expensive to retrofit. Recorded here so slice 1 implements it.
+
+## 7. Deep dive: CHARM — why this specific paper matters beyond "time-series JEPA exists"
+
+Source: Dutta, Pastrana, Pakazad, Ohlsson — *Giving Sensors a Voice: Multimodal JEPA for Semantic Time-Series Embeddings*, ICML 2026 (PMLR 306:27330-27378). Venue verified: top-tier. Ohlsson's Linköping group is established in system identification/control-adjacent ML — a quality signal for sensor-domain work.
+
+The paper solves, one by one, the exact problems that have blocked foundation models for industrial sensor data:
+
+**1. The channel-identity problem — solved with text.** Industrial time series are heterogeneous: every equipment type has different sensor sets with vendor-specific names, and channels carry meaning a bare number stream does not (RF forward power in watts behaves differently from chamber pressure in mTorr). CHARM feeds each channel a **textual description** as its identifier. The transformer thus receives not anonymous streams but *named physical quantities* — semantic priors about what a quantity is transfer across datasets and equipment types. This is the cross-equipment transfer mechanism this domain has never had.
+
+**2. The variable-channel-set problem — solved with equivariance.** The encoder is **equivariant to channel order**: permute the inputs and the outputs permute consistently. Different tools expose different subsets of sensors in different orders; an equivariant architecture treats channel sets as sets, not fixed vectors. This is the structural requirement for a single model spanning heterogeneous equipment fleets.
+
+**3. The deployment-economics problem — linear probe sufficiency.** Anomaly detection, classification, and short/long-term forecasting all work with *only a linear probe* on the frozen embeddings. That means the embeddings themselves are the asset: pretrain once, deploy per-customer as tiny linear heads — matching air-gapped small-compute deployment exactly. The heavy model never needs retraining per site.
+
+**4. The auditability problem — description-aware gating.** The architecture exposes learned **inter-channel relationships** through its gating — interpretable structure rather than a black box. In equipment these relationships are physically meaningful (RF power couples to plasma density, pressure couples to gas flow). Industrial customers and safety auditors require exactly this class of explanation.
+
+**5. What actually drives performance — the honest ablation.** The paper's own decomposition: gains come **primarily from the JEPA objective and the conditioning architecture**, with text descriptions serving mostly as channel identifiers for cross-dataset generalization. Read precisely: semantic channel naming is a *transfer* mechanism, not an in-distribution performance mechanism. Both matter, but for different reasons — do not conflate them when designing experiments.
+
+**Recorded unknowns** (full PDF not yet analyzed — binary extraction failed, OpenReview bot-gated): benchmark suite composition, model scale, training corpus size, whether any industrial (as opposed to public benchmark) data was used. Before building on CHARM, obtain the PDF and check: (a) whether benchmarks include any high-frequency industrial control traces or only canonical public TS benchmarks; (b) embedding dimension and probe protocol details needed for compute-matched replication.
+
+**Design consequence for LISA — the equipment substrate gains a representation layer.** The LeRobot-shaped hole analysis identified the missing substrate as format+simulator+policies. CHARM reveals the missing piece one level down: a **channel-semantics registry** — standardized textual descriptions for equipment sensor channels (SEMI EDA self-description metadata is the natural home; it already names process variables). If tracegen emits channels with standard physical descriptions from day one, any future CHARM-style encoder can consume them without per-site renaming. Cost at generation time: zero. Cost of retrofitting: renaming the world. This is now a tracegen slice-1 requirement alongside the unlabeled-corpus requirement (section 6).
