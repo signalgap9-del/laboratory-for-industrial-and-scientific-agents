@@ -45,3 +45,20 @@ The ecosystem layers and owners (per AY-Robots ecosystem analysis and project do
 2. The open robot-learning stack is a methodological template worth copying structurally: a LeRobot-like substrate (drivers, format, policy zoo, train/eval CLI) is what the industrial-equipment world **does not have** — equipment data formats are proprietary and per-vendor. An open equipment-operations substrate would be the LeRobot-shaped hole in this domain.
 3. The 50-episode data threshold for narrow skills matters commercially: customer-specific adaptation of equipment models is cheap enough to be a deployment step, not a research project.
 4. License map for any robotics-adjacent work: GR00T N1.7 is the only commercial-clear foundation option; pi-weights carry Gemma terms; everything else needs per-checkpoint review. Recorded here so it is never rediscovered.
+
+## 5. Late-breaking evidence: INTACT-zero (RoboParty Lab, December 2026)
+
+Zero-shot sim-to-real manipulation with a ~18M-parameter policy (roboparty.github.io/INTACT-Zero). Verified claims from the project page:
+
+- Trained **purely in simulation from scratch** — no pretraining, no real-world data, 500–1,000 simulation trajectories per task
+- Deployed **zero-shot** onto physical robots for contact-rich tasks: bimanual Rubik's cube face turns, upright marker insertion, AirPods case insertion, letter-block arrangement
+- **~5 ms inference latency on a consumer RTX 5060** — no datacenter hardware anywhere in the loop
+- Single co-trained policy executes three tasks in one continuous uncut take (06:42)
+- Evidence culture worth copying: the project page is an **archive of uncut full-length rollouts** (19–20 minute unedited takes) rather than curated highlights — the evidence artifact is the publication
+
+Why this matters for LISA, stated precisely:
+
+1. It is the strongest external data point for the simulation-oracle thesis: zero-shot transfer with sim-only training means the sim was accurate enough that no real correction was needed at all — for contact-rich manipulation, a physically harder problem class than equipment supervisory control.
+2. The model-size data point (18M, 5 ms, consumer GPU) extends the control-hierarchy thesis to its extreme: the executing layer does not merely tolerate small models, it is increasingly *defined by* them.
+3. The data cost keeps collapsing: 500–1,000 sim trajectories per task here, ~50 real episodes for SmolVLA-class fine-tuning. For equipment operations, this supports the tracegen bet — a good enough simulator is the entire data problem.
+4. Caveats honestly recorded: single-lab demo page, no peer-reviewed method disclosure yet, domain randomization and sim construction details unknown. Adopt the direction of evidence, not the specific numbers, until a method paper appears.
