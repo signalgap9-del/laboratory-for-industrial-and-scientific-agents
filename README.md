@@ -165,6 +165,22 @@ Current research lanes cover SHACL shapes as executable verifiers, operational o
 | [docs/security-model.md](docs/security-model.md) | Trust boundaries and isolation semantics |
 | [ROADMAP.md](ROADMAP.md) | Milestones and compatibility work |
 
+## Research program
+
+The architecture and evidence base behind the domain-pack direction. These documents record verified sources, adopted/rejected decisions, and open problems — not aspirations.
+
+| Document | Contents |
+|---|---|
+| [docs/equipment-ai-system-architecture.md](docs/equipment-ai-system-architecture.md) | Capstone: safety layering, validation cascade, data plane, oracle-native training — the whole system on one page |
+| [docs/autonomous-research-architecture.md](docs/autonomous-research-architecture.md) | Autonomy ladder L0–L4, oracle-first principles, environment-foundry strategy, build order |
+| [docs/jepa-and-latent-architectures.md](docs/jepa-and-latent-architectures.md) | Latent-space prediction architectures, the Lean-verified impossibility result, and the defenses that shape experiment design |
+| [docs/prediction-and-world-models.md](docs/prediction-and-world-models.md) | Forecasting/world-models/surrogates/outcome-predictors, oracle-cost ordering, semiconductor-stack roadmap |
+| [docs/control-hierarchies-and-realtime.md](docs/control-hierarchies-and-realtime.md) | Action chunking, real-time control illusion, supervisory timescales, orchestrated robot policies |
+| [docs/learned-control-landscape.md](docs/learned-control-landscape.md) | Equipment learned-control literature, open robot-learning stack, zero-shot sim-to-real evidence |
+| [docs/training-methods-map.md](docs/training-methods-map.md) | RLVR/GRPO/async RL/distillation/Muon — framework mapping and forbidden list |
+| [docs/frontier-recipes-and-prior-art.md](docs/frontier-recipes-and-prior-art.md) | Frontier post-training recipes from primary sources, physics-RLVR prior art, whitespace analysis |
+| [docs/secure-deployment-architecture.md](docs/secure-deployment-architecture.md) | Air-gap taxonomy, egress control, Purdue/IEC 62443, IDMZ broker pattern |
+
 ## Development
 
 ```bash
