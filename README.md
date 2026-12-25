@@ -181,6 +181,7 @@ The architecture and evidence base behind the domain-pack direction. These docum
 | [docs/r2s2r-evaluation-analysis.md](docs/r2s2r-evaluation-analysis.md) | InSpatio-R2S2R reproduction (CPU-only, both public gates passed) — verifier-pattern convergence, agent-written-control evidence, transfer to equipment-AI evaluation |
 | [docs/china-dark-factory-operations.md](docs/china-dark-factory-operations.md) | Chinese dark-factory operations verified reality — 81% automation plus human exception layer, classical ML advisory/deterministic execution stack, implications for equipment AI |
 | [docs/why-agents-operate-equipment.md](docs/why-agents-operate-equipment.md) | Why agents operating equipment pays — five gain mechanisms with dated evidence, where gains concentrate (change/exploration-heavy, not steady-state), documented boundaries |
+| [docs/openhal-and-hardware-agent-ecosystem.md](docs/openhal-and-hardware-agent-ecosystem.md) | Open-source hardware-agent ecosystem — five-project convergence, OpenHAL safety-kernel design, envelope-vs-oracle gap analysis |
 | [docs/training-methods-map.md](docs/training-methods-map.md) | RLVR/GRPO/async RL/distillation/Muon — framework mapping and forbidden list |
 | [docs/frontier-recipes-and-prior-art.md](docs/frontier-recipes-and-prior-art.md) | Frontier post-training recipes from primary sources, physics-RLVR prior art, whitespace analysis |
 | [docs/secure-deployment-architecture.md](docs/secure-deployment-architecture.md) | Air-gap taxonomy, egress control, Purdue/IEC 62443, IDMZ broker pattern |
