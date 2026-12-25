@@ -179,6 +179,7 @@ The architecture and evidence base behind the domain-pack direction. These docum
 | [docs/learned-control-landscape.md](docs/learned-control-landscape.md) | Equipment learned-control literature, open robot-learning stack, zero-shot sim-to-real evidence |
 | [docs/model-hardware-standard.md](docs/model-hardware-standard.md) | Anthropic/Janelia/Arm hardware-agent standard — validation of control-hierarchy and safety-as-architecture theses; agent-facing interface vs SECS/GEM substrate positions |
 | [docs/r2s2r-evaluation-analysis.md](docs/r2s2r-evaluation-analysis.md) | InSpatio-R2S2R reproduction (CPU-only, both public gates passed) — verifier-pattern convergence, agent-written-control evidence, transfer to equipment-AI evaluation |
+| [docs/china-dark-factory-operations.md](docs/china-dark-factory-operations.md) | Chinese dark-factory operations verified reality — 81% automation plus human exception layer, classical ML advisory/deterministic execution stack, implications for equipment AI |
 | [docs/training-methods-map.md](docs/training-methods-map.md) | RLVR/GRPO/async RL/distillation/Muon — framework mapping and forbidden list |
 | [docs/frontier-recipes-and-prior-art.md](docs/frontier-recipes-and-prior-art.md) | Frontier post-training recipes from primary sources, physics-RLVR prior art, whitespace analysis |
 | [docs/secure-deployment-architecture.md](docs/secure-deployment-architecture.md) | Air-gap taxonomy, egress control, Purdue/IEC 62443, IDMZ broker pattern |
