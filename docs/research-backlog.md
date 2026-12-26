@@ -134,3 +134,15 @@ General-purpose simulation-as-oracle direction for LISA (kept strictly domain-ne
 - **Core verification boundary**: separate slow reasoning/planning agents (0.1–1 Hz) and learned world models from deterministic physical simulators and bounded low-level control loops.
 - **Executable scene & Code World Models verification**: an agent or world model proposes a 3D physical scene program, parameter edit, or predicted rollout state; an independent deterministic physics simulator (e.g., MuJoCo, Genesis, Gazebo, or FEM/PDE solver) executes the scene and grades physical validity, kinematic reachability, collision absence, and prediction-vs-simulation residual error (cf. UC Berkeley AUTOLab Real2Sim/Graph-as-Policy; Georgia Tech Bo Zhu *Recursive Code World Models*, arXiv:2609.11499).
 - **LISA contract fit**: simulator verdicts, state trajectories, and prediction-vs-physics residuals serialize into standard replayable LISA evidence bundles (`evidence.json` + artifact hashes), producing verifier-filtered datasets and `pass^k` promotion gates for world-model and policy post-training.
+
+## Employer-alignment directive — ingkle national-program AI agent/ML scope (2026-12-27)
+
+User directive, confirmed by ingkle CEO to the user: at ingkle (starting Jan 2027) the user owns the **AI agent / ML work on the company's Korean national government-funded program lines**. Public program context (ingkle.com, dated): Ministry of Industry AI Factory national projects (x2, 2025), M.AX Alliance supplier, Cheonan AI demonstration complex. Domain per the 2026-12-13 role memo: semiconductor wet-process/cleaning equipment operations for Korean mid-tier equipment makers. Earlier-session notes also mention ultrasonic machining and plating process lines in the national-program mix — confirm exact assigned projects on start.
+
+What this means for LISA — and the hard boundary:
+
+- LISA is the user's independent, open verification/post-training infrastructure. The ingkle mandate validates the equipment-agent domain pack direction (operating-envelope/interlock verification of agent-proposed recipe and parameter adjustments on frozen equipment traces) as industrially real, not academic.
+- **Separation is absolute:** no company data, files, customer information, credentials, or program-confidential details ever enter this repository. Alignment is at the level of problem class and public standards only (SEMI EDA/SECS-GEM, FDC/PdM literature, published process-control research). Anything learned inside ingkle that is not public stays out; the equipment pack is built exclusively from public sources, per the verified-literature rule.
+- Open confirmation items on start: (1) exact assigned national projects and their equipment/process scope, (2) whether wet-process/cleaning or the ultrasonic-machining/plating lines are the primary assignment, (3) what data modalities (EDA trace, GEM events, vision) the assignment actually touches.
+
+Action: when confirmed, update `docs/semiconductor-equipment-ai-evidence.md` scope notes and the equipment-agent pack milestones in ROADMAP.md accordingly.
