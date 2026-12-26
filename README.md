@@ -188,6 +188,7 @@ The architecture and evidence base behind the domain-pack direction. These docum
 | [docs/ml-boundaries-and-reward-hacking.md](docs/ml-boundaries-and-reward-hacking.md) | ML boundaries in industry, robotics as hybrid stack, reward-hacking structure — oracle quality as the battlefield |
 | [docs/semiconductor-vision-inspection.md](docs/semiconductor-vision-inspection.md) | Semiconductor vision inspection — brightfield/darkfield vs e-beam physics, multi-stage ADC cascade, why ~83% of ML pilots stall before HVM |
 | [docs/precision-machining-and-process-lines.md](docs/precision-machining-and-process-lines.md) | Precision machining of hard-to-cut SiC/ceramic parts (UAM), two-timescale PLC/CNC telemetry (10ms vs kHz), continuous electroplating dead-time control & digital-twin RL failure modes |
+| [docs/fab-buyer-shift-and-ecosystem-signals.md](docs/fab-buyer-shift-and-ecosystem-signals.md) | 2026 verified signals — Samsung/SK hynix equipment-agent pull & GaiA A2A boundary, PDF Solutions inner-loop consensus, OPC Foundation MCP spec-vs-runtime split, Theta & WeightBench |
 | [docs/training-methods-map.md](docs/training-methods-map.md) | RLVR/GRPO/async RL/distillation/Muon — framework mapping and forbidden list |
 | [docs/frontier-recipes-and-prior-art.md](docs/frontier-recipes-and-prior-art.md) | Frontier post-training recipes from primary sources, physics-RLVR prior art, whitespace analysis |
 | [docs/secure-deployment-architecture.md](docs/secure-deployment-architecture.md) | Air-gap taxonomy, egress control, Purdue/IEC 62443, IDMZ broker pattern |
