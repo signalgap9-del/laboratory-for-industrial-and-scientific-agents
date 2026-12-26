@@ -185,6 +185,7 @@ The architecture and evidence base behind the domain-pack direction. These docum
 | [docs/iiot-data-plane-and-faction-analysis.md](docs/iiot-data-plane-and-faction-analysis.md) | IIoT data-plane layer map (OPC UA/Sparkplug/SECS-GEM/EDA as complementary layers, MES as consumer) + orchestration-vs-embodiment bifurcation analysis |
 | [docs/weight-space-programming.md](docs/weight-space-programming.md) | Weight-space programming — mechanism, measured limits, fourth way to write the bottom control layer, gradient-free post-training axis, small-model CAD specialization candidate |
 | [docs/semiconductor-process-and-equipment-map.md](docs/semiconductor-process-and-equipment-map.md) | Semiconductor process/equipment domain reference — process loop, instrumentation points, FDC/APC/R2R placement, GEM/EDA overlay, equipment-maker worldview |
+| [docs/ml-boundaries-and-reward-hacking.md](docs/ml-boundaries-and-reward-hacking.md) | ML boundaries in industry, robotics as hybrid stack, reward-hacking structure — oracle quality as the battlefield |
 | [docs/training-methods-map.md](docs/training-methods-map.md) | RLVR/GRPO/async RL/distillation/Muon — framework mapping and forbidden list |
 | [docs/frontier-recipes-and-prior-art.md](docs/frontier-recipes-and-prior-art.md) | Frontier post-training recipes from primary sources, physics-RLVR prior art, whitespace analysis |
 | [docs/secure-deployment-architecture.md](docs/secure-deployment-architecture.md) | Air-gap taxonomy, egress control, Purdue/IEC 62443, IDMZ broker pattern |
