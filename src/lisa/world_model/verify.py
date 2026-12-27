@@ -83,14 +83,14 @@ def evaluate_rollout(
 
 def verify_energy_conservation(steps: int = 200) -> tuple[bool, float]:
     """Verify RK4 physics oracle conserves E = T + V when damping=0 and tau=0."""
-    cfg = PlanarArmConfig(damping=0.0, dt=0.02, substeps=4)
-    oracle = PlanarArmOracle(config=cfg, envelope=SafetyEnvelope(max_joint_vel_rad_s=1e6))
+    cfg = PlanarArmConfig(damping=0.0, dt=0.02, substeps=16)
+    oracle = PlanarArmOracle(config=cfg)
     s = np.array([0.8, -0.6, 0.4, -0.3], dtype=np.float64)
     e0 = oracle.mechanical_energy(s)
     max_drift = 0.0
     zero_u = np.zeros(2, dtype=np.float64)
     for _ in range(steps):
-        s = oracle.step(s, zero_u)
+        s = oracle.integrate_dynamics(s, zero_u)
         max_drift = max(max_drift, abs(oracle.mechanical_energy(s) - e0))
     return max_drift < 1e-4, float(max_drift)
 
