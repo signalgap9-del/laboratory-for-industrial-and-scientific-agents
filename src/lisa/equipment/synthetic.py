@@ -21,11 +21,11 @@ from .traces import ProcessContext, TraceWindow
 def wetbench_tree() -> list[EquipmentNode]:
     """E120 hierarchy for the synthetic wet bench."""
     return [
-        EquipmentNode(path="WETBENCH01", node_type=NodeType.EQUIPMENT, description="single-wafer wet cleaning bench"),
+        EquipmentNode(path="WETBENCH01", node_type=NodeType.EQUIPMENT, description="single-wafer wet cleaning bench, RCA lineage"),
         EquipmentNode(
             path="WETBENCH01/CHEM_BATH1",
             node_type=NodeType.MODULE,
-            description="chemical bath module",
+            description="SC-1 clean bath (NH4OH:H2O2:H2O, RCA-1 particle/organic removal, 60-80C operating range)",
             parameters=(
                 ParameterDef("bath_temp_c", "degC", "f8", 1.0, min_value=None, max_value=None),
                 ParameterDef("bath_temp_setpoint_c", "degC", "f8", 1.0, min_value=20.0, max_value=85.0, writable=True),
@@ -45,7 +45,7 @@ def wetbench_tree() -> list[EquipmentNode]:
         EquipmentNode(
             path="WETBENCH01/RINSE_TANK1",
             node_type=NodeType.MODULE,
-            description="rinse tank module",
+            description="DI water rinse tank (ultrapure water, 18.2 Mohm-cm target resistivity)",
             parameters=(
                 ParameterDef("rinse_temp_c", "degC", "f8", 1.0),
                 ParameterDef("flow_rate_lpm", "lpm", "f8", 1.0, min_value=None, max_value=None),
@@ -56,7 +56,7 @@ def wetbench_tree() -> list[EquipmentNode]:
         EquipmentNode(
             path="WETBENCH01/DRYER1",
             node_type=NodeType.MODULE,
-            description="spin dryer module",
+            description="spin-rinse dryer with N2 purge (Marangoni-class drying)",
             parameters=(
                 ParameterDef("spin_speed_rpm", "rpm", "f8", 10.0),
                 ParameterDef("n2_flow_lpm", "lpm", "f8", 1.0),
@@ -106,7 +106,7 @@ def _load_traces(store: OntologyStore, scenario: str, seed: int) -> None:
         ("WETBENCH01/CHEM_BATH1/HEATER1", "duty_cycle_pct", "pct", series(lambda t: 62.0 + 0.03 * t, noise=0.5)),
         ("WETBENCH01/RINSE_TANK1", "rinse_temp_c", "degC", series(lambda t: 22.0 + 0.1 * math.sin(t / 20.0))),
         ("WETBENCH01/RINSE_TANK1", "flow_rate_lpm", "lpm", series(lambda t: 12.0, noise=0.15)),
-        ("WETBENCH01/RINSE_TANK1", "resistivity_mohm_cm", "Mohm-cm", series(lambda t: 17.5, noise=0.2)),
+        ("WETBENCH01/RINSE_TANK1", "resistivity_mohm_cm", "Mohm-cm", series(lambda t: 18.1, noise=0.15)),
         ("WETBENCH01/DRYER1", "spin_speed_rpm", "rpm", series(lambda t: 0.0, noise=0.0)),
         ("WETBENCH01/DRYER1", "n2_flow_lpm", "lpm", series(lambda t: 45.0, noise=0.4)),
     ]
