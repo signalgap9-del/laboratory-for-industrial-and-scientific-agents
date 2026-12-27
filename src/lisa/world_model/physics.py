@@ -129,14 +129,15 @@ class PlanarArmOracle:
         ddq = self.acceleration(state, torque)
         return np.array([state[2], state[3], ddq[0], ddq[1]], dtype=np.float64)
 
-    def step(self, state: np.ndarray, action: np.ndarray) -> np.ndarray:
-        """Advance state by one control step dt using RK4 substeps."""
+    def integrate_dynamics(self, state: np.ndarray, torque: np.ndarray) -> np.ndarray:
+        """Advance state by one control step without safety-envelope projection.
+
+        Energy conservation is a property of the continuous arm dynamics. Velocity
+        clipping in ``step`` is a control-layer safety projection, not part of
+        those dynamics, so conservative-system verification uses this integrator.
+        """
         s = np.asarray(state, dtype=np.float64).copy()
-        tau = np.clip(
-            np.asarray(action, dtype=np.float64),
-            -self.envelope.max_torque,
-            self.envelope.max_torque,
-        )
+        tau = np.asarray(torque, dtype=np.float64)
         h = self.cfg.dt / self.cfg.substeps
         for _ in range(self.cfg.substeps):
             k1 = self._deriv(s, tau)
@@ -144,7 +145,16 @@ class PlanarArmOracle:
             k3 = self._deriv(s + 0.5 * h * k2, tau)
             k4 = self._deriv(s + h * k3, tau)
             s = s + (h / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
-        # Wrap joint angles to [-pi, pi] and clamp extreme velocities
+        return s
+
+    def step(self, state: np.ndarray, action: np.ndarray) -> np.ndarray:
+        """Advance state by one control step dt using RK4 substeps."""
+        tau = np.clip(
+            np.asarray(action, dtype=np.float64),
+            -self.envelope.max_torque,
+            self.envelope.max_torque,
+        )
+        s = self.integrate_dynamics(state, tau)
         s[0] = ((s[0] + math.pi) % (2.0 * math.pi)) - math.pi
         s[1] = ((s[1] + math.pi) % (2.0 * math.pi)) - math.pi
         s[2:] = np.clip(s[2:], -self.envelope.max_joint_vel_rad_s, self.envelope.max_joint_vel_rad_s)
