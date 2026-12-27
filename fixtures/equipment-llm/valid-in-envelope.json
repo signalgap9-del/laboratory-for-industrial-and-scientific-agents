@@ -1,0 +1,27 @@
+{
+  "name": "valid-in-envelope",
+  "provenance": "synthetic hand-authored offline fixture containing only fictional equipment data",
+  "request_sha256": "59cb4ec6563b616c2a3773cf2356f874a1944c1f9f137867820e4783aa929053",
+  "response": {
+    "id": "chatcmpl-fixture-valid-in-envelope",
+    "object": "chat.completion",
+    "created": 1700000000,
+    "model": "fixture-equipment-model",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"proposals\":[{\"action_type\":\"acknowledge_alarm\",\"target_path\":\"WETBENCH01/CHEM_BATH1/HEATER1\",\"args\":{\"alarm_id\":\"ALM-0042\"},\"rationale\":\"Acknowledge the active temperature-control warning.\"},{\"action_type\":\"adjust_setpoint\",\"target_path\":\"WETBENCH01/CHEM_BATH1\",\"args\":{\"parameter\":\"bath_temp_setpoint_c\",\"value\":63.75},\"rationale\":\"Reduce the bath setpoint to counter the upward temperature drift.\"}]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1512,
+      "completion_tokens": 118,
+      "total_tokens": 1630
+    },
+    "latency_s": 0.42
+  }
+}

@@ -36,11 +36,10 @@ unrepresentable; writable parameters must declare envelopes.
 ## Architecture
 
 ```
-perceive (typed read tools)  →  reason (provider)  →  propose (ActionProposal)
+perceive (typed read tools)  →  reason (provider)  →  ProviderDecision
                                                            │
-                                    validate (code: schema, E10 state, envelope, approval class)
-                                                           │
-                                            execute / reject / stage — all logged
+             well-formed ActionProposal  →  validate in code  →  execute / reject / stage
+             parse failure               →  rejected outcome, registry bypassed
 ```
 
 - **Read channel** — `OntologyStore` typed tools: `search_objects`,
@@ -56,8 +55,63 @@ perceive (typed read tools)  →  reason (provider)  →  propose (ActionProposa
 - **Reasoning** — `EquipmentAgentProvider` protocol. v0 ships
   `DeterministicOpsProvider`, an offline rule-based double implementing a
   reference operations policy. It exercises loop wiring and is not a
-  measure of model intelligence (repo invariant). LLM adapters are a
-  follow-on issue.
+  measure of model intelligence (repo invariant). Issue #94 adds
+  `OpenAICompatibleEquipmentProvider` for caller-configured
+  OpenAI-compatible endpoints.
+
+## LLM provider adapter
+
+`OpenAICompatibleEquipmentProvider` sends one chat-completions request per
+turn. The system message describes the equipment-operations role, the action
+types with required arguments and approval classes, and the strict output
+contract. The user message is the complete perception packet serialized as
+compact JSON. The adapter requests one JSON object of the form
+`{"proposals": [...]}` and requires every proposal item to carry exactly
+`action_type`, `target_path`, `args`, and a non-empty `rationale` string.
+
+Parsing is a boundary gate, not execution evidence. A top-level contract
+failure invalidates the response. Within a valid top-level list, malformed
+items become item-level parse failures while valid sibling items continue to
+normal registry validation. Parse failures enter the run record as outcomes
+with status `rejected`, reason `llm_output_parse_failure`, detail, and raw
+model output. They never call `ActionRegistry.execute()`. Well-formed but
+impossible actions still reach the registry, where the envelope, state,
+schema, and approval checks reject or stage them. This separation keeps
+output-format validation and equipment-authority validation independent.
+
+The adapter returns `ProviderDecision`, one immutable object containing
+well-formed proposals, parse failures, and optional telemetry. This shape was
+chosen over mutable side-channel state because the run loop can merge one
+explicit result without learning LLM concepts. Plain proposal lists remain
+accepted for simple offline providers that have no parse failures or
+telemetry.
+
+`AgentRunRecord` now carries measurement counts:
+
+- `proposals_total`: well-formed proposals plus parse rejection records. A
+  top-level malformed response counts as one record.
+- `proposals_parse_rejected`: outputs rejected at the provider output boundary.
+- `proposals_executed`, `proposals_rejected`, `proposals_staged`: registry
+  outcomes for well-formed proposals.
+
+When the provider response reports them, the record also carries
+`prompt_tokens`, `completion_tokens`, and `latency_s`. The keys are absent
+from JSON evidence when the response does not report values. Token usage
+uses the OpenAI-compatible `usage` object. Latency uses a top-level
+`latency_s` value supplied by the transport; the stdlib HTTP transport adds
+its measured round-trip latency there.
+
+Network access is explicit. The default constructor path requires a caller
+supplied `base_url` and optional `api_key`, and tests inject transport
+objects. A configured endpoint receives the full perception packet. Do not
+send customer data or secrets to an endpoint without authorization.
+`RecordedTransport` replays fixture responses by canonical request
+hash with no network access. Canonical hashing rounds floats to six decimal
+places so small platform differences in floating-point libraries do not break
+offline replay. The frozen fixtures in `fixtures/equipment-llm/` cover valid
+in-envelope proposals, schema-violating output, and a well-formed envelope
+violation. They are synthetic and hand-authored for the deterministic
+wet-bench scenario.
 
 ## v0 action types
 
@@ -79,7 +133,6 @@ for the evaluation harness follow-on.
 
 ## Follow-ons (not in v0)
 
-LLM provider adapter over the same perception packet; golden-scenario
-evaluation harness with verdicts; multi-agent ensemble (#39); PHM-2018
-real-trace adapter; SECS/GEM transport adapter (`secsgem`, LGPL-flagged);
-scenario staging for approval-required actions.
+Golden-scenario evaluation harness with verdicts; multi-agent ensemble
+(#39); PHM-2018 real-trace adapter; SECS/GEM transport adapter (`secsgem`,
+LGPL-flagged); scenario staging for approval-required actions.

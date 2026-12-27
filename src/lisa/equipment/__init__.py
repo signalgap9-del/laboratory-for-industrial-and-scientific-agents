@@ -17,8 +17,18 @@ from .agent import (
     DeterministicOpsProvider,
     EquipmentAgentProvider,
     PerceptionPacket,
+    ProposalParseFailure,
+    ProviderDecision,
     perceive,
     run_agent_loop,
+)
+from .llm_provider import (
+    LLM_OUTPUT_PARSE_FAILURE,
+    OpenAIChatTransport,
+    OpenAICompatibleEquipmentProvider,
+    RecordedTransport,
+    parse_action_proposals,
+    request_sha256,
 )
 from .ontology import (
     EquipmentNode,
@@ -31,6 +41,7 @@ from .synthetic import build_store, wetbench_tree
 from .traces import ProcessContext, SensorReading, TraceWindow
 
 __all__ = [
+    "LLM_OUTPUT_PARSE_FAILURE",
     "ActionOutcome",
     "ActionProposal",
     "ActionRegistry",
@@ -43,13 +54,20 @@ __all__ = [
     "EquipmentState",
     "NodeType",
     "OntologyStore",
+    "OpenAIChatTransport",
+    "OpenAICompatibleEquipmentProvider",
     "ParameterDef",
     "PerceptionPacket",
     "ProcessContext",
+    "ProposalParseFailure",
+    "ProviderDecision",
+    "RecordedTransport",
     "SensorReading",
     "TraceWindow",
     "build_store",
+    "parse_action_proposals",
     "perceive",
+    "request_sha256",
     "run_agent_loop",
     "wetbench_tree",
 ]

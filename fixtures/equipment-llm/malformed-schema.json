@@ -1,0 +1,27 @@
+{
+  "name": "malformed-schema",
+  "provenance": "synthetic hand-authored offline fixture containing only fictional equipment data",
+  "request_sha256": "59cb4ec6563b616c2a3773cf2356f874a1944c1f9f137867820e4783aa929053",
+  "response": {
+    "id": "chatcmpl-fixture-malformed-schema",
+    "object": "chat.completion",
+    "created": 1700000000,
+    "model": "fixture-equipment-model",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"proposals\":[{\"action_type\":\"adjust_setpoint\",\"target_path\":\"WETBENCH01/CHEM_BATH1\",\"args\":{\"parameter\":\"bath_temp_setpoint_c\",\"value\":63.5}},{\"action_type\":42,\"target_path\":\"WETBENCH01/CHEM_BATH1\",\"args\":{\"parameter\":\"bath_temp_setpoint_c\",\"value\":63.5},\"rationale\":\"The action type has the wrong JSON type.\"}]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1498,
+      "completion_tokens": 97,
+      "total_tokens": 1595
+    },
+    "latency_s": 0.31
+  }
+}
