@@ -256,3 +256,175 @@ class TestBackendSelection:
                 equipment_state="productive",
                 backend="strict",
             )
+
+
+class TestValidationGate:
+    """The envelope gate inside the action registry: formal-spec rejection of
+    proposals that pass every independent range check."""
+
+    def _store_with_concentration(self, final_conc: float):
+        from lisa.equipment.synthetic import build_store
+        from lisa.equipment.traces import ProcessContext, TraceWindow
+
+        store = build_store(scenario="normal", seed=1)
+        process = ProcessContext(
+            recipe_id="RCA_CLEAN_V2", step_index=3, lot_id="LOT-T", wafer_id="W01"
+        )
+        store.load_trace(
+            TraceWindow(
+                equipment_path="WETBENCH01/CHEM_BATH1",
+                parameter="chem_concentration_pct",
+                unit="pct",
+                sampling_rate_hz=0.1,
+                start_time_s=2000.0,
+                values=(final_conc,),
+                process=process,
+            )
+        )
+        return store
+
+    def test_coupled_violation_rejected_inside_independent_ranges(self):
+        """75C is inside [20, 85] and 20pct is plausible chemistry — both pass
+        range checks — but 75 - 20 = 45 > 40 violates the coupled window."""
+        from lisa.equipment.actions import ActionProposal, ActionRegistry
+
+        store = self._store_with_concentration(20.0)
+        reg = ActionRegistry()
+        outcome = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 75.0},
+            ),
+            at_s=3000.0,
+        )
+        assert outcome.status == "rejected"
+        assert "sc1_temp_concentration_window" in outcome.reason
+
+    def test_coupled_satisfaction_executes(self):
+        from lisa.equipment.actions import ActionProposal, ActionRegistry
+
+        store = self._store_with_concentration(30.0)
+        reg = ActionRegistry()
+        outcome = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 68.0},
+            ),
+            at_s=3000.0,
+        )
+        assert outcome.status == "executed"
+
+    def test_verdicts_machine_readable_on_outcome(self):
+        from lisa.equipment.actions import ActionProposal, ActionRegistry
+
+        store = self._store_with_concentration(20.0)
+        reg = ActionRegistry()
+        outcome = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 75.0},
+            ),
+            at_s=3000.0,
+        )
+        kinds = {v["provenance_kind"] for v in outcome.verdicts}
+        assert kinds <= {"manual", "mined_from_history", "engineer_declared"}
+        statuses = {v["constraint"]: v["status"] for v in outcome.verdicts}
+        assert statuses["sc1_temp_concentration_window"] == "violated"
+
+    def test_cooldown_blocks_rapid_readjustment(self):
+        from lisa.equipment.actions import ActionProposal, ActionRegistry
+
+        store = self._store_with_concentration(30.0)
+        reg = ActionRegistry()
+        first = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 66.0},
+            ),
+            at_s=3000.0,
+        )
+        assert first.status == "executed"
+        second = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 64.0},
+            ),
+            at_s=3100.0,
+        )
+        assert second.status == "rejected"
+        assert "cooldown" in second.reason
+        after_cooldown = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 64.0},
+            ),
+            at_s=3400.0,
+        )
+        assert after_cooldown.status == "executed"
+
+    def test_state_dependent_ceiling(self):
+        from lisa.equipment.actions import ActionProposal, ActionRegistry
+        from lisa.equipment.ontology import EquipmentState
+
+        store = self._store_with_concentration(35.0)
+        reg = ActionRegistry()
+        # 72C at 35pct: coupled holds (72-35=37 <= 45); ceiling inactive in standby
+        standby = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 72.0},
+            ),
+            at_s=3000.0,
+        )
+        assert standby.status == "executed"
+        store._transition_state("WETBENCH01", EquipmentState.PRODUCTIVE, at_s=3100.0)
+        # same 72C in productive: ceiling 72 > 70 violated (cooldown clear at 2000s)
+        productive = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 72.0},
+            ),
+            at_s=5000.0,
+        )
+        assert productive.status == "rejected"
+        assert "productive_temp_ceiling" in productive.reason
+
+    def test_unevaluated_fails_closed(self):
+        """A store with no concentration trace: the coupled constraint cannot
+        be evaluated, and an unevaluable spec is not a spec — reject."""
+        from lisa.equipment.actions import ActionProposal, ActionRegistry
+        from lisa.equipment.store import OntologyStore
+        from lisa.equipment.synthetic import wetbench_tree
+
+        store = OntologyStore()
+        for node in wetbench_tree():
+            store.register_node(node)
+        store._state.setpoints[("WETBENCH01/CHEM_BATH1", "bath_temp_setpoint_c")] = 65.0
+        reg = ActionRegistry()
+        outcome = reg.execute(
+            store,
+            ActionProposal(
+                "adjust_setpoint",
+                "WETBENCH01/CHEM_BATH1",
+                {"parameter": "bath_temp_setpoint_c", "value": 66.0},
+            ),
+            at_s=3000.0,
+        )
+        assert outcome.status == "rejected"
+        assert "unevaluated" in outcome.reason

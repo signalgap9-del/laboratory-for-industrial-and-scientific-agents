@@ -130,24 +130,36 @@ class OpenAIChatTransport:
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
         body = json.dumps(request, ensure_ascii=False).encode("utf-8")
-        http_request = urllib.request.Request(self._endpoint(), data=body, headers=headers, method="POST")
+        http_request = urllib.request.Request(
+            self._endpoint(), data=body, headers=headers, method="POST"
+        )
 
         started = time.monotonic()
         try:
-            with urllib.request.urlopen(http_request, timeout=self.timeout_seconds) as response:
+            with urllib.request.urlopen(
+                http_request, timeout=self.timeout_seconds
+            ) as response:
                 response_body = response.read(_MAX_RESPONSE_BYTES + 1)
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            raise ProviderError(f"equipment LLM request failed without usable response: {exc}") from exc
+            raise ProviderError(
+                f"equipment LLM request failed without usable response: {exc}"
+            ) from exc
         latency_s = time.monotonic() - started
 
         if len(response_body) > _MAX_RESPONSE_BYTES:
-            raise ProviderError("equipment LLM response exceeded the 4 MiB response limit")
+            raise ProviderError(
+                "equipment LLM response exceeded the 4 MiB response limit"
+            )
         try:
             decoded = json.loads(response_body.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise ProviderError("equipment LLM endpoint returned a non-JSON response") from exc
+            raise ProviderError(
+                "equipment LLM endpoint returned a non-JSON response"
+            ) from exc
         if not isinstance(decoded, dict):
-            raise ProviderError("equipment LLM endpoint returned a JSON value other than an object")
+            raise ProviderError(
+                "equipment LLM endpoint returned a JSON value other than an object"
+            )
 
         result = dict(decoded)
         result.setdefault("latency_s", latency_s)
@@ -158,7 +170,9 @@ class RecordedTransport:
     """Offline transport that replays responses by canonical request hash."""
 
     def __init__(self, recordings: Mapping[str, Mapping[str, Any]]) -> None:
-        self._recordings = {key: copy.deepcopy(value) for key, value in recordings.items()}
+        self._recordings = {
+            key: copy.deepcopy(value) for key, value in recordings.items()
+        }
 
     @classmethod
     def from_files(cls, paths: Iterable[str | Path]) -> RecordedTransport:
@@ -167,13 +181,23 @@ class RecordedTransport:
             path = Path(raw_path)
             data = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(data, dict):
-                raise TypeError(f"recorded transport fixture {path} must contain a JSON object")
+                raise TypeError(
+                    f"recorded transport fixture {path} must contain a JSON object"
+                )
             key = data.get("request_sha256")
             response = data.get("response")
-            if not isinstance(key, str) or len(key) != 64 or any(c not in "0123456789abcdef" for c in key):
-                raise ValueError(f"recorded transport fixture {path} has an invalid request_sha256")
+            if (
+                not isinstance(key, str)
+                or len(key) != 64
+                or any(c not in "0123456789abcdef" for c in key)
+            ):
+                raise ValueError(
+                    f"recorded transport fixture {path} has an invalid request_sha256"
+                )
             if not isinstance(response, dict):
-                raise TypeError(f"recorded transport fixture {path} must contain a response object")
+                raise TypeError(
+                    f"recorded transport fixture {path} must contain a response object"
+                )
             if key in recordings:
                 raise ValueError(f"duplicate recorded response for request hash {key}")
             recordings[key] = response
@@ -212,7 +236,9 @@ def _parse_failure(
     )
 
 
-def parse_action_proposals(text: str) -> tuple[tuple[ActionProposal, ...], tuple[ProposalParseFailure, ...]]:
+def parse_action_proposals(
+    text: str,
+) -> tuple[tuple[ActionProposal, ...], tuple[ProposalParseFailure, ...]]:
     """Parse the strict proposal JSON contract at the provider boundary.
 
     Valid list items become ActionProposal objects. Invalid list items become
@@ -230,9 +256,15 @@ def parse_action_proposals(text: str) -> tuple[tuple[ActionProposal, ...], tuple
     if not isinstance(decoded, dict):
         return (), (_parse_failure("top-level output must be a JSON object", text),)
     if "proposals" not in decoded:
-        return (), (_parse_failure("top-level object must contain the proposals field", text),)
+        return (), (
+            _parse_failure("top-level object must contain the proposals field", text),
+        )
     if len(decoded) != 1:
-        return (), (_parse_failure("top-level object must contain only the proposals field", text),)
+        return (), (
+            _parse_failure(
+                "top-level object must contain only the proposals field", text
+            ),
+        )
     items = decoded["proposals"]
     if not isinstance(items, list):
         return (), (_parse_failure("proposals must be a list", text),)
@@ -241,7 +273,9 @@ def parse_action_proposals(text: str) -> tuple[tuple[ActionProposal, ...], tuple
     failures: list[ProposalParseFailure] = []
     for index, item in enumerate(items):
         if not isinstance(item, dict):
-            failures.append(_parse_failure(f"proposal {index} must be an object", text, item))
+            failures.append(
+                _parse_failure(f"proposal {index} must be an object", text, item)
+            )
             continue
         if set(item) != _PROPOSAL_KEYS:
             failures.append(
@@ -257,16 +291,34 @@ def parse_action_proposals(text: str) -> tuple[tuple[ActionProposal, ...], tuple
         args = item["args"]
         rationale = item["rationale"]
         if not isinstance(action_type, str) or not action_type.strip():
-            failures.append(_parse_failure(f"proposal {index} action_type must be a non-empty string", text, item))
+            failures.append(
+                _parse_failure(
+                    f"proposal {index} action_type must be a non-empty string",
+                    text,
+                    item,
+                )
+            )
             continue
         if not isinstance(target_path, str) or not target_path.strip():
-            failures.append(_parse_failure(f"proposal {index} target_path must be a non-empty string", text, item))
+            failures.append(
+                _parse_failure(
+                    f"proposal {index} target_path must be a non-empty string",
+                    text,
+                    item,
+                )
+            )
             continue
         if not isinstance(args, dict):
-            failures.append(_parse_failure(f"proposal {index} args must be an object", text, item))
+            failures.append(
+                _parse_failure(f"proposal {index} args must be an object", text, item)
+            )
             continue
         if not isinstance(rationale, str) or not rationale.strip():
-            failures.append(_parse_failure(f"proposal {index} rationale must be a non-empty string", text, item))
+            failures.append(
+                _parse_failure(
+                    f"proposal {index} rationale must be a non-empty string", text, item
+                )
+            )
             continue
         proposals.append(
             ActionProposal(
@@ -280,7 +332,9 @@ def parse_action_proposals(text: str) -> tuple[tuple[ActionProposal, ...], tuple
 
 
 def _system_prompt(available_actions: list[dict]) -> str:
-    actions_json = json.dumps(available_actions, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    actions_json = json.dumps(
+        available_actions, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
     return (
         "You are an equipment-operations assistant for semiconductor manufacturing equipment.\n"
         "You propose equipment actions; independent validation executes, rejects, or stages them.\n"
@@ -291,15 +345,17 @@ def _system_prompt(available_actions: list[dict]) -> str:
         "Do not invent equipment, parameters, alarms, or states. "
         "Actions marked approval_required are staged for human review.\n"
         "Return exactly one JSON object and no other text. The object must have one key, "
-        "\"proposals\", whose value is a list. Each list item must have exactly these keys: "
-        "\"action_type\" as a string, \"target_path\" as a string, \"args\" as an object, "
-        "and \"rationale\" as a short non-empty string. "
-        "If no action is justified, return {\"proposals\":[]}."
+        '"proposals", whose value is a list. Each list item must have exactly these keys: '
+        '"action_type" as a string, "target_path" as a string, "args" as an object, '
+        'and "rationale" as a short non-empty string. '
+        'If no action is justified, return {"proposals":[]}.'
     )
 
 
 def _perception_json(perception: PerceptionPacket) -> str:
-    return json.dumps(asdict(perception), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(
+        asdict(perception), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
 
 
 def _coerce_transport(transport: object) -> Transport:
@@ -308,7 +364,9 @@ def _coerce_transport(transport: object) -> Transport:
     complete = getattr(transport, "complete", None)
     if callable(complete):
         return complete
-    raise TypeError("transport must be callable or expose a callable complete(request) method")
+    raise TypeError(
+        "transport must be callable or expose a callable complete(request) method"
+    )
 
 
 def _response_content(response: Mapping[str, Any]) -> tuple[str | None, str | None]:
@@ -359,7 +417,9 @@ class OpenAICompatibleEquipmentProvider:
             raise ValueError("model must be a non-empty string")
         self.model = model.strip()
         if transport is not None and (base_url is not None or api_key is not None):
-            raise ValueError("pass either transport or endpoint configuration, not both")
+            raise ValueError(
+                "pass either transport or endpoint configuration, not both"
+            )
         if transport is None:
             if base_url is None:
                 raise ValueError("base_url is required when no transport is supplied")
@@ -375,7 +435,10 @@ class OpenAICompatibleEquipmentProvider:
         return {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": _system_prompt(perception.available_actions)},
+                {
+                    "role": "system",
+                    "content": _system_prompt(perception.available_actions),
+                },
                 {"role": "user", "content": _perception_json(perception)},
             ],
             "temperature": 0,
@@ -385,7 +448,9 @@ class OpenAICompatibleEquipmentProvider:
     def decide(self, perception: PerceptionPacket) -> ProviderDecision:
         response = self._transport(self._request(perception))
         if not isinstance(response, Mapping):
-            raise ProviderError("equipment LLM transport returned a non-mapping response")
+            raise ProviderError(
+                "equipment LLM transport returned a non-mapping response"
+            )
 
         content, content_error = _response_content(response)
         if content_error is not None:

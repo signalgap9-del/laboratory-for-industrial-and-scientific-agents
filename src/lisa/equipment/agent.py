@@ -74,7 +74,9 @@ class ProviderDecision:
         if not all(isinstance(p, ActionProposal) for p in self.proposals):
             raise TypeError("decision proposals must be ActionProposal objects")
         if not all(isinstance(f, ProposalParseFailure) for f in self.parse_failures):
-            raise TypeError("decision parse failures must be ProposalParseFailure objects")
+            raise TypeError(
+                "decision parse failures must be ProposalParseFailure objects"
+            )
         token_fields = (
             ("prompt_tokens", self.prompt_tokens),
             ("completion_tokens", self.completion_tokens),
@@ -85,10 +87,16 @@ class ProviderDecision:
             if isinstance(value, bool) or not isinstance(value, int) or value < 0:
                 raise ValueError(f"{name} must be a non-negative integer or null")
         if self.latency_s is not None:
-            if isinstance(self.latency_s, bool) or not isinstance(self.latency_s, (int, float)):
-                raise ValueError("latency_s must be a non-negative finite number or null")
+            if isinstance(self.latency_s, bool) or not isinstance(
+                self.latency_s, (int, float)
+            ):
+                raise ValueError(
+                    "latency_s must be a non-negative finite number or null"
+                )
             if not math.isfinite(self.latency_s) or self.latency_s < 0:
-                raise ValueError("latency_s must be a non-negative finite number or null")
+                raise ValueError(
+                    "latency_s must be a non-negative finite number or null"
+                )
             object.__setattr__(self, "latency_s", float(self.latency_s))
 
 
@@ -100,8 +108,9 @@ class EquipmentAgentProvider(Protocol):
     or telemetry to report.
     """
 
-    def decide(self, perception: PerceptionPacket) -> ProviderDecision | list[ActionProposal]:
-        ...
+    def decide(
+        self, perception: PerceptionPacket
+    ) -> ProviderDecision | list[ActionProposal]: ...
 
 
 @dataclass
@@ -150,10 +159,14 @@ class AgentRunRecord:
         return json.dumps(payload, indent=2, default=str)
 
 
-def perceive(store: OntologyStore, registry: ActionRegistry, instruction: str) -> PerceptionPacket:
+def perceive(
+    store: OntologyStore, registry: ActionRegistry, instruction: str
+) -> PerceptionPacket:
     equipment_states = {
         path: state.value
-        for path, state in ((p, store.get_equipment_state(p)) for p in store.search_objects())
+        for path, state in (
+            (p, store.get_equipment_state(p)) for p in store.search_objects()
+        )
         if state is not None
     }
     trace_summaries = []
@@ -184,7 +197,9 @@ def perceive(store: OntologyStore, registry: ActionRegistry, instruction: str) -
     )
 
 
-def _coerce_decision(result: ProviderDecision | list[ActionProposal]) -> ProviderDecision:
+def _coerce_decision(
+    result: ProviderDecision | list[ActionProposal],
+) -> ProviderDecision:
     if isinstance(result, ProviderDecision):
         return result
     return ProviderDecision(proposals=tuple(result))
@@ -244,6 +259,7 @@ def run_agent_loop(
                 "action_type": outcome.action_type,
                 "target_path": outcome.target_path,
                 "reason": outcome.reason,
+                **({"verdicts": list(outcome.verdicts)} if outcome.verdicts else {}),
             }
         )
         if outcome.status == "executed":
