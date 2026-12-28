@@ -17,6 +17,8 @@ import re
 from dataclasses import dataclass, field
 from enum import Enum
 
+from .envelope import LinearConstraint
+
 
 class NodeType(Enum):
     """E120 containment levels."""
@@ -65,7 +67,11 @@ class ParameterDef:
             raise ValueError("sampling rate must be positive")
         if self.writable and (self.min_value is None or self.max_value is None):
             raise ValueError("writable parameters must declare an envelope")
-        if self.min_value is not None and self.max_value is not None and self.min_value >= self.max_value:
+        if (
+            self.min_value is not None
+            and self.max_value is not None
+            and self.min_value >= self.max_value
+        ):
             raise ValueError("envelope min must be below max")
 
 
@@ -83,12 +89,17 @@ class EquipmentNode:
     parameters: tuple[ParameterDef, ...] = ()
     description: str = ""
     children: tuple[str, ...] = field(default_factory=tuple)
+    envelope_constraints: tuple[LinearConstraint, ...] = ()
 
     def __post_init__(self) -> None:
         segments = self.path.split("/")
         if not all(_PATH_SEGMENT.match(s) for s in segments):
             raise ValueError(f"invalid E120 path: {self.path!r}")
-        expected_depth = {NodeType.EQUIPMENT: 1, NodeType.MODULE: 2, NodeType.SUBMODULE: 3}
+        expected_depth = {
+            NodeType.EQUIPMENT: 1,
+            NodeType.MODULE: 2,
+            NodeType.SUBMODULE: 3,
+        }
         if len(segments) != expected_depth[self.node_type]:
             raise ValueError(
                 f"{self.node_type.value} node must have depth {expected_depth[self.node_type]}, got {self.path!r}"
@@ -126,4 +137,22 @@ class EquipmentNode:
                 for p in self.parameters
             ],
             "children": list(self.children),
+            "envelope_constraints": [
+                {
+                    "name": c.name,
+                    "terms": [[var, coeff] for var, coeff in c.terms],
+                    "op": c.op,
+                    "bound": c.bound,
+                    "active_states": list(c.active_states)
+                    if c.active_states is not None
+                    else None,
+                    "provenance": {
+                        "kind": c.provenance.kind.value,
+                        "source": c.provenance.source,
+                        "declared_at_s": c.provenance.declared_at_s,
+                        "confidence": c.provenance.confidence,
+                    },
+                }
+                for c in self.envelope_constraints
+            ],
         }

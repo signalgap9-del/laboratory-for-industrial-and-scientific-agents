@@ -57,7 +57,9 @@ class OntologyStore:
             raise ValueError(f"duplicate node path {node.path!r}")
         parent = node.parent_path
         if parent is not None and parent not in self._nodes:
-            raise ValueError(f"parent {parent!r} must be registered before {node.path!r}")
+            raise ValueError(
+                f"parent {parent!r} must be registered before {node.path!r}"
+            )
         self._nodes[node.path] = node
         if parent is not None:
             p = self._nodes[parent]
@@ -67,6 +69,7 @@ class OntologyStore:
                 parameters=p.parameters,
                 description=p.description,
                 children=tuple(sorted(set(p.children) | {node.path})),
+                envelope_constraints=p.envelope_constraints,
             )
         if node.node_type is NodeType.EQUIPMENT:
             self._state.equipment_states.setdefault(node.path, EquipmentState.STANDBY)
@@ -163,7 +166,9 @@ class OntologyStore:
             "n_values": len(probe.values),
         }
 
-    def get_trace_values(self, equipment_path: str, parameter: str, limit: int = 200) -> list[float]:
+    def get_trace_values(
+        self, equipment_path: str, parameter: str, limit: int = 200
+    ) -> list[float]:
         windows = self._traces.get((equipment_path, parameter), [])
         values: list[float] = []
         for w in windows:
@@ -193,28 +198,69 @@ class OntologyStore:
     def get_setpoint(self, equipment_path: str, parameter: str) -> float | None:
         return self._state.setpoints.get((equipment_path, parameter))
 
+    def get_node(self, path: str) -> EquipmentNode | None:
+        """The immutable node object itself (authoring/validation surface)."""
+        return self._nodes.get(path)
+
+    def traced_parameters(self) -> list[tuple[str, str]]:
+        """(equipment_path, parameter) pairs that have any trace data."""
+        return sorted(self._traces.keys())
+
+    def setpoints(self) -> dict[tuple[str, str], float]:
+        """Current setpoint values, (equipment_path, parameter) keyed."""
+        return dict(self._state.setpoints)
+
     def snapshot(self) -> dict:
         """JSON-safe full snapshot for evidence logging."""
-        return json.loads(json.dumps({
-            "nodes": {p: n.self_describe() for p, n in sorted(self._nodes.items())},
-            "equipment_states": {p: s.value for p, s in sorted(self._state.equipment_states.items())},
-            "setpoints": {f"{k[0]}::{k[1]}": v for k, v in sorted(self._state.setpoints.items())},
-            "alarms": self.list_alarms(active_only=False),
-        }, default=str))
+        return json.loads(
+            json.dumps(
+                {
+                    "nodes": {
+                        p: n.self_describe() for p, n in sorted(self._nodes.items())
+                    },
+                    "equipment_states": {
+                        p: s.value
+                        for p, s in sorted(self._state.equipment_states.items())
+                    },
+                    "setpoints": {
+                        f"{k[0]}::{k[1]}": v
+                        for k, v in sorted(self._state.setpoints.items())
+                    },
+                    "alarms": self.list_alarms(active_only=False),
+                },
+                default=str,
+            )
+        )
 
     # --- internal mutation surface (used ONLY by actions.py after validation) ---
 
-    def _apply_setpoint(self, equipment_path: str, parameter: str, value: float, at_s: float) -> None:
+    def _apply_setpoint(
+        self, equipment_path: str, parameter: str, value: float, at_s: float
+    ) -> None:
         self._state.setpoints[(equipment_path, parameter)] = value
         self._state.event_log.append(
-            {"kind": "setpoint_applied", "path": equipment_path, "parameter": parameter, "value": value, "at_s": at_s}
+            {
+                "kind": "setpoint_applied",
+                "path": equipment_path,
+                "parameter": parameter,
+                "value": value,
+                "at_s": at_s,
+            }
         )
 
-    def _transition_state(self, equipment_path: str, target: EquipmentState, at_s: float) -> None:
+    def _transition_state(
+        self, equipment_path: str, target: EquipmentState, at_s: float
+    ) -> None:
         before = self._state.equipment_states[equipment_path]
         self._state.equipment_states[equipment_path] = target
         self._state.event_log.append(
-            {"kind": "state_transition", "path": equipment_path, "from": before.value, "to": target.value, "at_s": at_s}
+            {
+                "kind": "state_transition",
+                "path": equipment_path,
+                "from": before.value,
+                "to": target.value,
+                "at_s": at_s,
+            }
         )
 
     def _acknowledge_alarm(self, alarm_id: str, at_s: float) -> None:
@@ -227,7 +273,9 @@ class OntologyStore:
             raised_at_s=a.raised_at_s,
             acknowledged=True,
         )
-        self._state.event_log.append({"kind": "alarm_acknowledged", "alarm_id": alarm_id, "at_s": at_s})
+        self._state.event_log.append(
+            {"kind": "alarm_acknowledged", "alarm_id": alarm_id, "at_s": at_s}
+        )
 
     def _raise_alarm(self, alarm: Alarm) -> None:
         self._state.alarms[alarm.alarm_id] = alarm

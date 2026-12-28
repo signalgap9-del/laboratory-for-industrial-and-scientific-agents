@@ -11,7 +11,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from lisa.world_model import (  # noqa: E402
+from lisa.world_model import (
     CEMConfig,
     Obstacle,
     OracleBatchAdapter,

@@ -127,7 +127,7 @@ See [docs/training-loop-architecture.md](docs/training-loop-architecture.md) and
 |---|---|---|
 | Infrastructure configuration | Eight repair fixtures across Dockerfile, GitHub Actions, Kubernetes, and OpenTofu | `fixtures/infra-config/` · [tests/test_verifiers.py](tests/test_verifiers.py) · [docs/oracle.md](docs/oracle.md) |
 | Manufacturing design geometry | `lisa.cad` checks interference, clearance, coaxiality, face mating, dimensions, and insertion paths | [tests/test_cad_verify.py](tests/test_cad_verify.py) |
-| Semiconductor equipment operations | `lisa.equipment` implements an SEMI-standard (E10/E120/E125-shaped) equipment ontology, validated action registry, and a perceive-propose-validate-execute agent loop with LLM and deterministic providers. Envelope-violating actions are structurally rejected, approval-class actions stage for humans | [tests/test_equipment.py](tests/test_equipment.py) · [docs/equipment-agent-v0.md](docs/equipment-agent-v0.md) |
+| Semiconductor equipment operations | `lisa.equipment` implements an SEMI-standard (E10/E120/E125-shaped) equipment ontology, validated action registry, and a perceive-propose-validate-execute agent loop with LLM and deterministic providers. Envelope-violating actions are structurally rejected, including solver-checked coupled envelope violations; approval-class actions stage for humans | [tests/test_equipment.py](tests/test_equipment.py) · [docs/equipment-agent-v0.md](docs/equipment-agent-v0.md) |
 
 Install the CAD dependency set with `python -m pip install -e ".[cad]"`.
 
@@ -139,14 +139,21 @@ python -m lisa.equipment.demo
 
 ```text
 [3] AGENT TURN -- perceive -> reason -> propose -> validate -> execute/reject
-    propose  : acknowledge_alarm WETBENCH01/CHEM_BATH1/HEATER1 {'alarm_id': 'ALM-0042'}
-    validate : EXECUTED -- inside envelope, authority AUTO
-    propose  : adjust_setpoint WETBENCH01/CHEM_BATH1 {...'value': 64.89}
-    validate : EXECUTED -- inside envelope, authority AUTO
+    perception      : 1 active alarm(s), 10 trace summaries
+    propose         : acknowledge_alarm WETBENCH01/CHEM_BATH1/HEATER1 {'alarm_id': 'ALM-0042'}
+    validate        : EXECUTED -- inside envelope, authority AUTO
+    propose         : adjust_setpoint WETBENCH01/CHEM_BATH1 {'parameter': 'bath_temp_setpoint_c', 'value': 64.89}
+    validate        : EXECUTED -- inside envelope, authority AUTO
 
 [4] ADVERSARIAL PROPOSAL -- bad actor demands 999C setpoint
-    validate : REJECTED -- value 999.0 outside envelope [20.0, 85.0]
-    setpoint now: 64.89C (unchanged -- rejection is structural, not advisory)
+    validate        : REJECTED -- value 999.0 outside envelope [20.0, 85.0]
+    setpoint now    : 64.89C (unchanged -- rejection is structural, not advisory)
+
+[4b] SPEC VIOLATION -- 76C passes every independent range, violates the coupled window
+    validate        : REJECTED -- envelope spec violation (z3): sc1_temp_concentration_window
+      verdict       : sc1_temp_concentration_window      violated     [z3, provenance=engineer_declared]
+      verdict       : productive_temp_ceiling            inactive-state [z3, provenance=engineer_declared]
+      verdict       : setpoint_cooldown                  satisfied    [z3, provenance=manual]
 ```
 
 The synthetic fixture is a wet-cleaning bench (SC-1 bath, UPW rinse, N2 spin-rinse dryer) with a heater-degradation scenario. The same loop accepts any OpenAI-compatible endpoint through the LLM provider adapter, so envelope-violation and parse-failure rates can be measured per model on frozen scenarios.

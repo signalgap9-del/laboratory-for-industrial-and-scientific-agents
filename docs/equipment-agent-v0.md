@@ -113,11 +113,43 @@ in-envelope proposals, schema-violating output, and a well-formed envelope
 violation. They are synthetic and hand-authored for the deterministic
 wet-bench scenario.
 
+## Formal envelope gate (#98)
+
+Range checks are the floor, not the ceiling. `lisa.equipment.envelope` adds a
+formal specification layer validated after the action-type preconditions
+pass, for any action flagged `mutates_setpoint`:
+
+- **Coupled constraints** — linear arithmetic across parameters
+  (`sum(coeff_i * var_i) <op> bound`), expressing process-window
+  intersections that no set of independent ranges can capture. The demo's
+  violation case: 76C passes [20, 85] but violates the temperature-vs-
+  concentration coupling and is rejected.
+- **State-dependent activation** — constraints conditioned on the E10
+  equipment state (e.g. a tighter ceiling while PRODUCTIVE, inactive in
+  ENGINEERING).
+- **Temporal constraints** — cooldown/sequencing arithmetic over derived
+  variables (`_since_last_adjust_s::`), evaluated through the same kernel.
+- **Provenance** — every constraint carries a machine-readable origin
+  (manual / mined-from-history / engineer-declared). The spec-vs-implementation
+  gap is the known failure mode of applied formal verification: a wrong spec
+  proves the wrong thing, so where each constraint came from is first-class.
+- **Proof kernel** — z3 (optional `smt` extra) checks the post-action
+  assignment; unsat-core attribution names exactly the violated constraint
+  set. At validation time every variable is constant, so the solver is a
+  proof-carrying kernel rather than a search — the pure-python fallback
+  evaluates identical arithmetic and the backends are cross-checked for
+  agreement on a test matrix. `backend="strict"` fails closed when no solver
+  is available; unevaluated constraints (unbound telemetry) reject rather
+  than pass — a spec that cannot be evaluated is not a spec.
+
+Verdicts serialize into the run record's outcome evidence. Rejection reasons
+name the violated constraints and the solver that proved them.
+
 ## v0 action types
 
 | Action | Approval | Preconditions checked in code |
 |---|---|---|
-| `adjust_setpoint` | AUTO | parameter exists, writable, numeric value inside envelope, equipment not down |
+| `adjust_setpoint` | AUTO | parameter exists, writable, numeric value inside envelope, equipment not down, formal envelope gate satisfied |
 | `acknowledge_alarm` | AUTO | alarm currently active |
 | `transition_state` | APPROVAL_REQUIRED | target is equipment node, valid E10 state |
 | `request_maintenance` | AUTO | target in ontology, notes present |
@@ -133,6 +165,10 @@ for the evaluation harness follow-on.
 
 ## Follow-ons (not in v0)
 
-Golden-scenario evaluation harness with verdicts; multi-agent ensemble
+Golden-scenario evaluation harness with verdicts (#95); multi-agent ensemble
 (#39); PHM-2018 real-trace adapter; SECS/GEM transport adapter (`secsgem`,
-LGPL-flagged); scenario staging for approval-required actions.
+LGPL-flagged); scenario staging for approval-required actions. Envelope
+follow-ons beyond the #98 slice: nonlinear constraint fragments where the
+physics demands them, soft-constraint margins for advisory output, and
+mined-from-history constraint extraction feeding provenance-tracked
+proposals back into the spec.

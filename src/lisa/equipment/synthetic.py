@@ -13,6 +13,7 @@ from __future__ import annotations
 import math
 import random
 
+from .envelope import ConstraintProvenance, LinearConstraint, ProvenanceKind
 from .ontology import EquipmentNode, NodeType, ParameterDef
 from .store import Alarm, OntologyStore
 from .traces import ProcessContext, TraceWindow
@@ -21,16 +22,77 @@ from .traces import ProcessContext, TraceWindow
 def wetbench_tree() -> list[EquipmentNode]:
     """E120 hierarchy for the synthetic wet bench."""
     return [
-        EquipmentNode(path="WETBENCH01", node_type=NodeType.EQUIPMENT, description="single-wafer wet cleaning bench, RCA lineage"),
+        EquipmentNode(
+            path="WETBENCH01",
+            node_type=NodeType.EQUIPMENT,
+            description="single-wafer wet cleaning bench, RCA lineage",
+        ),
         EquipmentNode(
             path="WETBENCH01/CHEM_BATH1",
             node_type=NodeType.MODULE,
             description="SC-1 clean bath (NH4OH:H2O2:H2O, RCA-1 particle/organic removal, 60-80C operating range)",
             parameters=(
-                ParameterDef("bath_temp_c", "degC", "f8", 1.0, min_value=None, max_value=None),
-                ParameterDef("bath_temp_setpoint_c", "degC", "f8", 1.0, min_value=20.0, max_value=85.0, writable=True),
+                ParameterDef(
+                    "bath_temp_c", "degC", "f8", 1.0, min_value=None, max_value=None
+                ),
+                ParameterDef(
+                    "bath_temp_setpoint_c",
+                    "degC",
+                    "f8",
+                    1.0,
+                    min_value=20.0,
+                    max_value=85.0,
+                    writable=True,
+                ),
                 ParameterDef("chem_concentration_pct", "pct", "f8", 0.1),
                 ParameterDef("liquid_level_mm", "mm", "f8", 1.0),
+            ),
+            envelope_constraints=(
+                LinearConstraint(
+                    name="sc1_temp_concentration_window",
+                    terms=(
+                        ("WETBENCH01/CHEM_BATH1/bath_temp_setpoint_c", 1.0),
+                        ("WETBENCH01/CHEM_BATH1/chem_concentration_pct", -1.0),
+                    ),
+                    op="<=",
+                    bound=45.0,
+                    provenance=ConstraintProvenance(
+                        kind=ProvenanceKind.ENGINEER_DECLARED,
+                        source="synthetic fixture: toy linear process-window coupling, demonstration semantics only",
+                        declared_at_s=1000.0,
+                        confidence="hard",
+                    ),
+                ),
+                LinearConstraint(
+                    name="productive_temp_ceiling",
+                    terms=(("WETBENCH01/CHEM_BATH1/bath_temp_setpoint_c", 1.0),),
+                    op="<=",
+                    bound=70.0,
+                    provenance=ConstraintProvenance(
+                        kind=ProvenanceKind.ENGINEER_DECLARED,
+                        source="synthetic fixture: production-state tightening demonstration",
+                        declared_at_s=1000.0,
+                        confidence="hard",
+                    ),
+                    active_states=("productive",),
+                ),
+                LinearConstraint(
+                    name="setpoint_cooldown",
+                    terms=(
+                        (
+                            "_since_last_adjust_s::WETBENCH01/CHEM_BATH1/bath_temp_setpoint_c",
+                            1.0,
+                        ),
+                    ),
+                    op=">=",
+                    bound=300.0,
+                    provenance=ConstraintProvenance(
+                        kind=ProvenanceKind.MANUAL,
+                        source="synthetic fixture: interlock-style cooldown demonstration",
+                        declared_at_s=1000.0,
+                        confidence="hard",
+                    ),
+                ),
             ),
         ),
         EquipmentNode(
@@ -48,8 +110,18 @@ def wetbench_tree() -> list[EquipmentNode]:
             description="DI water rinse tank (ultrapure water, 18.2 Mohm-cm target resistivity)",
             parameters=(
                 ParameterDef("rinse_temp_c", "degC", "f8", 1.0),
-                ParameterDef("flow_rate_lpm", "lpm", "f8", 1.0, min_value=None, max_value=None),
-                ParameterDef("flow_rate_setpoint_lpm", "lpm", "f8", 1.0, min_value=2.0, max_value=20.0, writable=True),
+                ParameterDef(
+                    "flow_rate_lpm", "lpm", "f8", 1.0, min_value=None, max_value=None
+                ),
+                ParameterDef(
+                    "flow_rate_setpoint_lpm",
+                    "lpm",
+                    "f8",
+                    1.0,
+                    min_value=2.0,
+                    max_value=20.0,
+                    writable=True,
+                ),
                 ParameterDef("resistivity_mohm_cm", "Mohm-cm", "f8", 1.0),
             ),
         ),
@@ -79,7 +151,9 @@ def build_store(scenario: str = "heater_degradation", seed: int = 42) -> Ontolog
 
 def _load_traces(store: OntologyStore, scenario: str, seed: int) -> None:
     rng = random.Random(seed)
-    process = ProcessContext(recipe_id="RCA_CLEAN_V2", step_index=3, lot_id="LOT-2026-014", wafer_id="W07")
+    process = ProcessContext(
+        recipe_id="RCA_CLEAN_V2", step_index=3, lot_id="LOT-2026-014", wafer_id="W07"
+    )
     n = 120  # 2 minutes at 1 Hz
     t0 = 1000.0
 
@@ -88,7 +162,9 @@ def _load_traces(store: OntologyStore, scenario: str, seed: int) -> None:
 
     if scenario == "heater_degradation":
         temp_fn = lambda t: 65.0 + 0.02 * t + 0.4 * math.sin(t / 9.0)
-        power_fn = lambda t: 480.0 + 6.0 * t  # controller compensating harder and harder
+        power_fn = lambda t: (
+            480.0 + 6.0 * t
+        )  # controller compensating harder and harder
     elif scenario == "concentration_decay":
         temp_fn = lambda t: 65.0 + 0.3 * math.sin(t / 15.0)
         power_fn = lambda t: 500.0
@@ -100,14 +176,54 @@ def _load_traces(store: OntologyStore, scenario: str, seed: int) -> None:
 
     traces = [
         ("WETBENCH01/CHEM_BATH1", "bath_temp_c", "degC", series(temp_fn)),
-        ("WETBENCH01/CHEM_BATH1", "chem_concentration_pct", "pct", series(lambda t: 30.0 + conc_slope * t, noise=0.02)),
-        ("WETBENCH01/CHEM_BATH1", "liquid_level_mm", "mm", series(lambda t: 148.0 - 0.005 * t, noise=0.1)),
-        ("WETBENCH01/CHEM_BATH1/HEATER1", "heater_power_w", "W", series(power_fn, noise=8.0)),
-        ("WETBENCH01/CHEM_BATH1/HEATER1", "duty_cycle_pct", "pct", series(lambda t: 62.0 + 0.03 * t, noise=0.5)),
-        ("WETBENCH01/RINSE_TANK1", "rinse_temp_c", "degC", series(lambda t: 22.0 + 0.1 * math.sin(t / 20.0))),
-        ("WETBENCH01/RINSE_TANK1", "flow_rate_lpm", "lpm", series(lambda t: 12.0, noise=0.15)),
-        ("WETBENCH01/RINSE_TANK1", "resistivity_mohm_cm", "Mohm-cm", series(lambda t: 18.1, noise=0.15)),
-        ("WETBENCH01/DRYER1", "spin_speed_rpm", "rpm", series(lambda t: 0.0, noise=0.0)),
+        (
+            "WETBENCH01/CHEM_BATH1",
+            "chem_concentration_pct",
+            "pct",
+            series(lambda t: 30.0 + conc_slope * t, noise=0.02),
+        ),
+        (
+            "WETBENCH01/CHEM_BATH1",
+            "liquid_level_mm",
+            "mm",
+            series(lambda t: 148.0 - 0.005 * t, noise=0.1),
+        ),
+        (
+            "WETBENCH01/CHEM_BATH1/HEATER1",
+            "heater_power_w",
+            "W",
+            series(power_fn, noise=8.0),
+        ),
+        (
+            "WETBENCH01/CHEM_BATH1/HEATER1",
+            "duty_cycle_pct",
+            "pct",
+            series(lambda t: 62.0 + 0.03 * t, noise=0.5),
+        ),
+        (
+            "WETBENCH01/RINSE_TANK1",
+            "rinse_temp_c",
+            "degC",
+            series(lambda t: 22.0 + 0.1 * math.sin(t / 20.0)),
+        ),
+        (
+            "WETBENCH01/RINSE_TANK1",
+            "flow_rate_lpm",
+            "lpm",
+            series(lambda t: 12.0, noise=0.15),
+        ),
+        (
+            "WETBENCH01/RINSE_TANK1",
+            "resistivity_mohm_cm",
+            "Mohm-cm",
+            series(lambda t: 18.1, noise=0.15),
+        ),
+        (
+            "WETBENCH01/DRYER1",
+            "spin_speed_rpm",
+            "rpm",
+            series(lambda t: 0.0, noise=0.0),
+        ),
         ("WETBENCH01/DRYER1", "n2_flow_lpm", "lpm", series(lambda t: 45.0, noise=0.4)),
     ]
     for path, param, unit, values in traces:

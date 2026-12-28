@@ -8,7 +8,13 @@ Provides a self-contained, reproducible benchmark pairing:
   - machine-checkable JSON verdicts + SVG evaluation figures.
 """
 
-from .dataset import DatasetSplit, collect_episodes, decode_state, encode_state, split_episodes
+from .dataset import (
+    DatasetSplit,
+    collect_episodes,
+    decode_state,
+    encode_state,
+    split_episodes,
+)
 from .models import LatentWorldModel, TrainConfig, TrainHistory, train_world_model
 from .physics import PlanarArmConfig, PlanarArmOracle
 from .planner import CEMConfig, OracleBatchAdapter, plan_cem_step, run_closed_loop_plan
@@ -22,7 +28,12 @@ from .types import (
     SafetyEnvelope,
     WorldModelVerdict,
 )
-from .verify import evaluate_rollout, grade_world_model, run_benchmark, verify_energy_conservation
+from .verify import (
+    evaluate_rollout,
+    grade_world_model,
+    run_benchmark,
+    verify_energy_conservation,
+)
 
 __all__ = [
     "CEMConfig",
