@@ -127,8 +127,29 @@ See [docs/training-loop-architecture.md](docs/training-loop-architecture.md) and
 |---|---|---|
 | Infrastructure configuration | Eight repair fixtures across Dockerfile, GitHub Actions, Kubernetes, and OpenTofu | `fixtures/infra-config/` · [tests/test_verifiers.py](tests/test_verifiers.py) · [docs/oracle.md](docs/oracle.md) |
 | Manufacturing design geometry | `lisa.cad` checks interference, clearance, coaxiality, face mating, dimensions, and insertion paths | [tests/test_cad_verify.py](tests/test_cad_verify.py) |
+| Semiconductor equipment operations | `lisa.equipment` implements an SEMI-standard (E10/E120/E125-shaped) equipment ontology, validated action registry, and a perceive-propose-validate-execute agent loop with LLM and deterministic providers. Envelope-violating actions are structurally rejected, approval-class actions stage for humans | [tests/test_equipment.py](tests/test_equipment.py) · [docs/equipment-agent-v0.md](docs/equipment-agent-v0.md) |
 
 Install the CAD dependency set with `python -m pip install -e ".[cad]"`.
+
+Run the semiconductor equipment agent demo — offline, deterministic, no API keys:
+
+```bash
+python -m lisa.equipment.demo
+```
+
+```text
+[3] AGENT TURN -- perceive -> reason -> propose -> validate -> execute/reject
+    propose  : acknowledge_alarm WETBENCH01/CHEM_BATH1/HEATER1 {'alarm_id': 'ALM-0042'}
+    validate : EXECUTED -- inside envelope, authority AUTO
+    propose  : adjust_setpoint WETBENCH01/CHEM_BATH1 {...'value': 64.89}
+    validate : EXECUTED -- inside envelope, authority AUTO
+
+[4] ADVERSARIAL PROPOSAL -- bad actor demands 999C setpoint
+    validate : REJECTED -- value 999.0 outside envelope [20.0, 85.0]
+    setpoint now: 64.89C (unchanged -- rejection is structural, not advisory)
+```
+
+The synthetic fixture is a wet-cleaning bench (SC-1 bath, UPW rinse, N2 spin-rinse dryer) with a heater-degradation scenario. The same loop accepts any OpenAI-compatible endpoint through the LLM provider adapter, so envelope-violation and parse-failure rates can be measured per model on frozen scenarios.
 
 ![Domain map: implemented infrastructure and manufacturing-design verification beside semiconductor, optics, materials, and biology research directions](docs/media/hero.svg)
 
@@ -165,7 +186,7 @@ Current research lanes cover SHACL shapes as executable verifiers, operational o
 | [docs/security-model.md](docs/security-model.md) | Trust boundaries and isolation semantics |
 | [ROADMAP.md](ROADMAP.md) | Milestones and compatibility work |
 
-## Research program
+## Research program documents
 
 The architecture and evidence base behind the domain-pack direction. These documents record verified sources, adopted/rejected decisions, and open problems — not aspirations.
 
