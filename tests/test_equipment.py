@@ -218,3 +218,25 @@ def test_agent_loop_invalid_proposal_rejected_and_logged() -> None:
     assert record.outcomes[0]["status"] == "rejected"
     assert "envelope" in record.outcomes[0]["reason"]
     assert store.get_setpoint("WETBENCH01/CHEM_BATH1", "bath_temp_setpoint_c") == 65.0
+
+
+def test_structural_demo_narrative(capsys: pytest.CaptureFixture) -> None:
+    from lisa.equipment.demo import main as demo_main
+
+    demo_main()
+    out = capsys.readouterr().out
+    assert "SEMI E120 object model" in out
+    assert "propose         : adjust_setpoint" in out
+    assert "EXECUTED" in out
+    assert "REJECTED -- value 999.0 outside envelope" in out
+    assert "unchanged" in out
+    assert "proposals total : 2  executed=2" in out
+
+
+def test_structural_demo_deterministic(capsys: pytest.CaptureFixture) -> None:
+    from lisa.equipment.demo import main as demo_main
+
+    demo_main()
+    first = capsys.readouterr().out
+    demo_main()
+    assert capsys.readouterr().out == first
