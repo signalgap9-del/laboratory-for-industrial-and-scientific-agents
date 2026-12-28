@@ -17,11 +17,6 @@ from lisa.loop.pipeline import (
     eval_provenance_for_suite,
     run_training_loop,
 )
-from lisa.loop.recursion import (
-    RecursionResult,
-    RoundRecord,
-    run_recursive_loop,
-)
 from lisa.loop.ports import (
     CheckpointRef,
     EvalBackend,
@@ -30,6 +25,11 @@ from lisa.loop.ports import (
     SandboxBackend,
     ServingBackend,
     TrainingBackend,
+)
+from lisa.loop.recursion import (
+    RecursionResult,
+    RoundRecord,
+    run_recursive_loop,
 )
 from lisa.loop.spine import (
     DatasetProvenance,
@@ -56,7 +56,6 @@ __all__ = [
     "MockTrainingBackend",
     "RecursionResult",
     "RoundRecord",
-    "run_recursive_loop",
     "SandboxBackend",
     "ServingBackend",
     "SolverTrace",
@@ -67,5 +66,6 @@ __all__ = [
     "build_post_training_dataset",
     "collect_loop_inputs",
     "eval_provenance_for_suite",
+    "run_recursive_loop",
     "run_training_loop",
 ]

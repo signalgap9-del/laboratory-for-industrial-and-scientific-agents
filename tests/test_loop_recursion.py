@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from lisa.hashing import sha256_file
-from lisa.loop import LoopContaminationError, MockServingBackend, MockTrainingBackend
+from lisa.loop import LoopContaminationError
 from lisa.loop.ports import EvalReport
 from lisa.loop.recursion import run_recursive_loop
 from lisa.loop.spine import canonical_digest

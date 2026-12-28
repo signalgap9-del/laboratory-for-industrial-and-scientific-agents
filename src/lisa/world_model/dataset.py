@@ -160,7 +160,7 @@ def build_sequence_windows(
             continue
         enc = (encode_state(np.asarray(ep.states, dtype=np.float32)) - state_mean) / state_std
         act = np.asarray(ep.actions, dtype=np.float32) / action_scale
-        for start in range(0, ep.length - horizon + 1):
+        for start in range(ep.length - horizon + 1):
             s_windows.append(enc[start : start + horizon + 1])
             a_windows.append(act[start : start + horizon])
     return np.asarray(s_windows, dtype=np.float32), np.asarray(a_windows, dtype=np.float32)

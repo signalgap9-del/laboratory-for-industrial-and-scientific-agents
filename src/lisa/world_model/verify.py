@@ -224,7 +224,7 @@ def render_benchmark_svg(
         ax.add_patch(circ)
         ax.add_patch(plt.Circle((obs.x, obs.y), obs.radius, fill=False, edgecolor="#b91c1c", linewidth=1.2))
     for name in ("random", "wm-1step", "wm-multistep", "oracle-cem"):
-        if name in plan_groups and plan_groups[name]:
+        if plan_groups.get(name):
             p = plan_groups[name][0]
             traj = np.asarray(p.ee_trajectory)
             ax.plot(
