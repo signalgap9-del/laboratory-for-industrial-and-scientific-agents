@@ -21,6 +21,7 @@ Structured index of the architecture contracts, verified primary-literature anal
 ## 2. Equipment Operations, CNC Control & Semiconductor Manufacturing
 
 - **[cnc-equipment-agent-control-and-ontologies.md](cnc-equipment-agent-control-and-ontologies.md)** *(2026-12-31)*: L0–L1 signal/PLC control vs. L2 supervisory MCP/OPC UA/AAS agent operation, Haas CNC G-code safety-deletion proof, and exact ontology/KG boundaries across 2025–2026 papers
+- **[equipment-timeseries-ml-training-and-deployment.md](equipment-timeseries-ml-training-and-deployment.md)** *(2027-01-01)*: Verified CIRP/MSSP/IEEE canon on how FDC, tool-wear, and RUL models are actually trained and deployed: two-plane sampling architecture, T2/SPE canon, cross-condition generalization as the unsolved core, label economics, and production usage patterns
 - [precision-machining-and-process-lines.md](precision-machining-and-process-lines.md): Ultrasonic-assisted machining of SiC/ceramics/quartz, two-timescale CNC/PLC telemetry, continuous process-line dead-time control
 - [equipment-agent-v0.md](equipment-agent-v0.md) & [equipment-ai-system-architecture.md](equipment-ai-system-architecture.md): Implemented equipment-operations agent loop and system architecture
 - [control-hierarchies-and-realtime.md](control-hierarchies-and-realtime.md) & [vertical-integration-and-edit-stack.md](vertical-integration-and-edit-stack.md): L0–L5 control-hierarchy placement and deployment gates
