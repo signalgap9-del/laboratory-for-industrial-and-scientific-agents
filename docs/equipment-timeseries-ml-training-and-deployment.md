@@ -89,7 +89,19 @@ Transfer learning is the field's answer to new-machine cold start. Verified stat
 - Cross-machine transfer is the production-shaped problem: Qian et al., IEEE TIE 2023 ([doi:10.1109/tie.2023.3234142](https://doi.org/10.1109/tie.2023.3234142)) targets fine-grained class-wise alignment across machines, because global domain alignment alone fails when fault-class distributions differ between machines.
 - Caveat per project rules: most of this literature validates on bearings in rotating-machinery test rigs. Direct evidence for machine tools, and especially for ultrasonic hard-brittle machining, is thin. Treat bearing-rig transfer results as method evidence, not as process evidence.
 
-## 9. How production systems actually use these models
+## 9. The reliability-engineering canon: where lifetime labels actually come from
+
+Run-to-failure field data is scarce (section 8), so the mature discipline for generating lifetime evidence is accelerated testing, a 30-year-old statistical field whose canon is Meeker, Escobar, Lu, *Accelerated Degradation Tests: Modeling and Analysis*, Technometrics 1998 ([doi:10.1080/00401706.1998.10485191](https://doi.org/10.1080/00401706.1998.10485191), Iowa State/LSU statistics groups) and Escobar & Meeker, *A Review of Accelerated Test Models*, Statistical Science 2006 ([doi:10.1214/088342306000000321](https://doi.org/10.1214/088342306000000321)). The core ideas:
+
+- **Degradation beats failure-time counting.** Components reliable enough to rarely fail during testing still degrade measurably. A model linking degradation level to failure lets one infer the failure-time distribution from degradation measurements, which is exactly the health-indicator logic of section 2 with a statistical estimation theory underneath (mixed-effects nonlinear regression, maximum likelihood, simulation-based confidence intervals).
+- **Acceleration is extrapolation, and the authors say so honestly.** Units are tested at elevated temperature or stress and life at use conditions is predicted through physically motivated acceleration models. Escobar and Meeker state that the extrapolation is justified "correctly or incorrectly" on the basis of such models: model risk is the dominant risk of the method, which is why validation against field failures remains necessary.
+- **The stochastic standard is the Wiener degradation process** and its extensions, where accelerating stress enters through the drift coefficient; this is the model family behind most degradation-based reliability analysis in the current literature.
+- **Physics-plus-data fusion is the validated pattern for electronic and mechanical components**: the NASA power-MOSFET prognostics lineage (Celaya, Saxena, Saha, Goebel, PHM Society conferences) aged devices under thermal overstress, confirmed the die-attach degradation mechanism by finite-element simulation, and then compared data-driven (Gaussian process regression) and model-based (extended Kalman/particle filter) RUL algorithms on the same accelerated-aging data using standard prognostic metrics. This is the reference architecture for virtual reliability verification: physics simulation explains the mechanism, accelerated tests generate labels, filters and regression do the tracking.
+- **Test planning is part of the canon**: the Iowa State work includes methods for planning accelerated repeated-measures degradation tests (choice of stress levels and unit allocation optimizing estimation precision), because accelerated tests are expensive and their design determines what can be estimated at all.
+
+The connection to the rest of this document is direct: accelerated degradation testing is how the field manufactures the labeled trajectories that section 8 shows are otherwise unaffordable, and the Meeker-Escobar statistical machinery is the correct interpretation layer for them. The textbook reference is Meeker & Escobar, *Statistical Methods for Reliability Data* (Wiley), the standard graduate text for this material.
+
+## 10. How production systems actually use these models
 
 The deployment pattern, assembled from the verified evidence above and the production evidence in [semiconductor-equipment-ai-evidence.md](semiconductor-equipment-ai-evidence.md):
 
@@ -99,14 +111,14 @@ The deployment pattern, assembled from the verified evidence above and the produ
 4. **Model health is itself monitored**: drift across maintenance cycles is a named open problem in the VM reviews; the Micron deployment pattern adds the production rule that a retrained model is deployed only if it outperforms the incumbent on evaluation, with automatic fallback.
 5. **The diagnosis loop is two-layer**: fast online detection plus deep offline multivariate analysis for root cause (the MORDA/Qimonda pattern in the evidence doc). Engineers, not models, close the root-cause loop.
 
-## 10. Honest limits
+## 11. Honest limits
 
 - Most papers validate on one machine, one lab, one dataset. Production-validated systems (Intel MVFD, Micron scheduling) are rare enough to be individually citable.
 - Benchmark-to-production transfer is nonlinear, documented numerically in the scheduling literature in the evidence doc: double-digit benchmark gains compressing to low single digits on real factory data.
 - The ultrasonic hard-brittle niche is effectively unbuilt territory (section 7).
 - Sample economics dominate everything: run-to-failure trajectories are the scarcest resource in the domain because each costs a tool and machine time, and the PHM Europe 2012 benchmarking analysis shows the canonical public datasets sit below the threshold where purely data-driven modeling is reliable.
 
-## 11. Consequences for LISA
+## 12. Consequences for LISA
 
 1. **The two-plane data architecture is a domain-pack invariant**: low-rate standardized equipment state (MTConnect/OPC UA semantics) joined with high-rate DAQ-derived features. Domain packs should model both planes and their join explicitly.
 2. **The oracle substrate already exists in public**: NASA PCoE milling and the PHM 2010 challenge are citable, downloadable, run-to-failure datasets with microscope-verified labels. They are the honest substrate for verifiable equipment-ML experiments, with the PHM Europe 2012 small-sample warning baked into acceptance criteria.
