@@ -16,12 +16,14 @@ Structured index of the architecture contracts, verified primary-literature anal
 - [cross-agent-compatibility.md](cross-agent-compatibility.md): MCP and cross-agent integration (Claude Code, Codex, Devin)
 - [security-model.md](security-model.md) & [secure-deployment-architecture.md](secure-deployment-architecture.md): Threat model, isolation, and air-gapped deployment patterns
 - [verification-and-typelevel-enforcement.md](verification-and-typelevel-enforcement.md): Machine-enforced architectural and type-level invariants
+- **[agent-context-engineering-canon.md](agent-context-engineering-canon.md)** *(2027-01-01)*: Verified context-management canon (EMNLP 2026 compression survey F1/F2/F3 failure modes, 11-harness source-code anatomy, MemGPT/CoALA memory architectures) framed as agent reliability: epistemic vs behavioral axes and why domain agents are not coding agents
 - [maintainer-workflow.md](maintainer-workflow.md): Issue + PR governance and proposal discipline
 
 ## 2. Equipment Operations, CNC Control & Semiconductor Manufacturing
 
 - **[cnc-equipment-agent-control-and-ontologies.md](cnc-equipment-agent-control-and-ontologies.md)** *(2026-12-31)*: L0–L1 signal/PLC control vs. L2 supervisory MCP/OPC UA/AAS agent operation, Haas CNC G-code safety-deletion proof, and exact ontology/KG boundaries across 2025–2026 papers
 - **[equipment-timeseries-ml-training-and-deployment.md](equipment-timeseries-ml-training-and-deployment.md)** *(2027-01-01)*: Verified CIRP/MSSP/IEEE canon on how FDC, tool-wear, and RUL models are actually trained and deployed: two-plane sampling architecture, T2/SPE canon, cross-condition generalization as the unsolved core, label economics, and production usage patterns
+- **[equipment-ml-evaluation-protocols.md](equipment-ml-evaluation-protocols.md)** *(2027-01-01)*: Evaluation without self-deception: Kim AAAI 2022 point-adjust scandal, Tatbul NeurIPS 2018 range-based precision/recall, trajectory/condition-level split discipline, RUL asymmetric scoring and alpha-lambda, FAR-constrained FDC evaluation, and the open-source verification harness stack
 - [precision-machining-and-process-lines.md](precision-machining-and-process-lines.md): Ultrasonic-assisted machining of SiC/ceramics/quartz, two-timescale CNC/PLC telemetry, continuous process-line dead-time control
 - [equipment-agent-v0.md](equipment-agent-v0.md) & [equipment-ai-system-architecture.md](equipment-ai-system-architecture.md): Implemented equipment-operations agent loop and system architecture
 - [control-hierarchies-and-realtime.md](control-hierarchies-and-realtime.md) & [vertical-integration-and-edit-stack.md](vertical-integration-and-edit-stack.md): L0–L5 control-hierarchy placement and deployment gates
